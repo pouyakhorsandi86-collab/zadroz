@@ -1731,9 +1731,9 @@ function edPick(k, v, el) {
 const ALT_META = { 'اقتصادی': ['صرفه‌جویی هوشمند', .85], 'اصلی': ['پیشنهاد اصلی', 1], 'ویژه': ['ویژه و لوکس', 1.28] };
 function buildPackage(alt) {
   const [label, mult] = ALT_META[alt || 'اصلی'];
-  const w = state.wiz;
-  const vs = w.vendorSel || {};
-  const rows = w.services.map(s => {
+  const order = state.activeOrder;
+  const vs = order.vendorSel || {};
+  const rows = order.services.map(s => {
     const vi = vs[s] != null ? vs[s] : 0;
     return { svc: s, vendor: VENDORS[s][vi].n, price: Math.round(SVC_PRICE[s] * mult / 1e6) * 1e6, icon: SVC_ICON[s] };
   });
@@ -1759,8 +1759,8 @@ async function submitOrder() {
     holdUntil: Date.now() + 48 * 3600 * 1000,
     dateLabel: w.when === 'هنوز مطمئن نیستم' ? (w.date || 'هماهنگی بعدی') : w.when,
   };
+  const button = $('wizFoot').querySelector('button');
   if (orderApi) {
-    const button = $('wizFoot').querySelector('button');
     submittingOrder = true;
     if (button) button.disabled = true;
     try {
@@ -1779,14 +1779,29 @@ async function submitOrder() {
     }
   }
   state.orders = [o, ...state.orders.filter(order => order.code !== o.code)];
-  state.activeOrder = o;
+  if (curView === 'wizard' && state.wiz === w && button?.isConnected) {
+    openOrderPackage(o);
+  } else {
+    persistState();
+    if (curView === 'home') renderHome();
+    if (curView === 'events') renderEvents();
+  }
+  toast(orderApi ? 'سفارش آزمایشی در سرور ذخیره شد ✓' : 'سفارش آزمایشی در مرورگر ذخیره شد ✓');
+}
+
+function openOrderPackage(order) {
+  state.activeOrder = order;
   state.pkgAlt = 'اصلی';
   state.pkg = buildPackage('اصلی');
-  state.paid = false; holdExpired = false; state.holdLeft = Math.max(0, Math.ceil((o.holdUntil - Date.now()) / 1000));
-  if (!holdTimer) holdTimer = setInterval(tickHold, 1000);
+  state.paid = !!order.paid;
+  if (!state.paid && !order.holdUntil) order.holdUntil = Date.now() + 48 * 60 * 60 * 1000;
+  state.holdLeft = state.paid ? 0 : Math.max(0, Math.ceil((order.holdUntil - Date.now()) / 1000));
+  holdExpired = !state.paid && state.holdLeft === 0;
+  if (holdExpired) order.status = 'مهلت ظرفیت پایان یافته';
+  if (!state.paid && !holdExpired && !holdTimer) holdTimer = setInterval(tickHold, 1000);
   persistState();
-  navTo('package'); renderPackage();
-  toast(orderApi ? 'سفارش آزمایشی در سرور ذخیره شد ✓' : 'سفارش آزمایشی در مرورگر ذخیره شد ✓');
+  navTo('package');
+  renderPackage();
 }
 function fmtHold(t) {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
@@ -1986,8 +2001,10 @@ function openEvent(code) {
         <div style="min-width:0"><div class="tn">${esc(n)}</div><div class="tr">${esc(r)}</div></div></div>`).join('')}</div>
     ${past ? '' : `<div class="alert ok"><b>✓</b><span>همه‌ی تیم‌ها قرارداد مستقل با جریمه‌ی تأخیر دارند؛ در حادثه، جایگزینی تضمینی با تایید شما انجام می‌شود.</span></div>`}
     <div style="padding:4px 16px 30px">
+      ${o && !o.paid ? '<button id="eventPackage" class="btn btn-primary btn-block btn-sm">مشاهدهٔ پیشنهاد سفارش</button>' : ''}
       <button class="btn btn-ghost btn-block btn-sm" onclick="toast('پشتیبانی ۲۴/۷ — پاسخ زیر ۲ دقیقه')">🆘 مشکلی پیش آمد؟ پشتیبانی</button>
     </div>`;
+  $('eventPackage')?.addEventListener('click', () => openOrderPackage(o));
   hist.push(curView);
   showView('event');
 }
