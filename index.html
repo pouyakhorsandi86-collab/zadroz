@@ -1107,27 +1107,83 @@ const state = {
 };
 const hist = ['home'];
 let curView = 'home';
-const STORAGE_KEY = 'zadrooz-demo-state-v2';
+const STORAGE_KEY = 'zadrooz-demo-state-v3';
+const LEGACY_STORAGE_KEY = 'zadrooz-demo-state-v2';
 let paymentInProgress = false;
 
 function persistState() {
   try {
     const snapshot = {
+      schemaVersion: 3,
+      mergedLegacyV2: true,
       orders: state.orders,
       activeOrderCode: state.activeOrder ? state.activeOrder.code : null,
       notifs: state.notifs,
       past: state.past,
+      savedVendors: state.savedVendors || [],
+      savedAt: Date.now(),
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
   } catch (err) {
     // Storage may be unavailable in private/file contexts; the in-memory flow remains usable.
   }
 }
+
+function readSnapshot(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function mergeSnapshots(current, legacy) {
+  if (!current) return legacy;
+  if (!legacy) return current;
+
+  const orders = new Map((Array.isArray(current.orders) ? current.orders : []).map(order => [order.code, order]));
+  const legacyOnly = [];
+  for (const order of Array.isArray(legacy.orders) ? legacy.orders : []) {
+    const existing = orders.get(order.code);
+    if (!existing) {
+      legacyOnly.push(order);
+    } else if (order.paid && !existing.paid) {
+      orders.set(order.code, { ...existing, paid: true, status: order.status });
+    }
+  }
+
+  const notificationKey = ({ e, t, d, time }) => JSON.stringify([e, t, d, time]);
+  const notifs = new Map((Array.isArray(current.notifs) ? current.notifs : []).map(notif => [notificationKey(notif), notif]));
+  const legacyOnlyNotifs = [];
+  for (const notif of Array.isArray(legacy.notifs) ? legacy.notifs : []) {
+    const key = notificationKey(notif);
+    const existing = notifs.get(key);
+    if (!existing) {
+      legacyOnlyNotifs.push(notif);
+    } else if (!notif.unread) {
+      existing.unread = false;
+    }
+  }
+
+  return {
+    ...current,
+    orders: [...legacyOnly, ...orders.values()],
+    notifs: [...legacyOnlyNotifs, ...notifs.values()],
+    activeOrderCode: legacyOnly.some(order => order.code === legacy.activeOrderCode)
+      ? legacy.activeOrderCode
+      : current.activeOrderCode || legacy.activeOrderCode,
+    past: current.past || legacy.past,
+  };
+}
+
 function restoreState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
-    const saved = JSON.parse(raw);
+    const current = readSnapshot(STORAGE_KEY);
+    const legacy = current?.mergedLegacyV2 ? null : readSnapshot(LEGACY_STORAGE_KEY);
+    const saved = mergeSnapshots(current, legacy);
+    if (!saved) return;
+    state.savedVendors = Array.isArray(saved.savedVendors) ? saved.savedVendors : [];
     if (Array.isArray(saved.orders)) state.orders = saved.orders;
     if (Array.isArray(saved.notifs)) state.notifs = saved.notifs;
     if (saved.past && typeof saved.past === 'object') state.past = saved.past;
@@ -1148,6 +1204,7 @@ function restoreState() {
       state.pkg = buildPackage('اصلی');
       if (holdExpired && !state.activeOrder.paid) state.activeOrder.status = 'مهلت ظرفیت پایان یافته';
     }
+    if (legacy) persistState();
   } catch (err) {
     // Invalid or unavailable local storage must never prevent the demo from opening.
   }
