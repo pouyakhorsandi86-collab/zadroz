@@ -972,6 +972,7 @@ button:disabled{cursor:not-allowed;filter:saturate(.65)}
 
 <div id="toast"></div>
 
+<script src="zadroz-config.js"></script>
 <script>
 "use strict";
 /* ═══ helpers ═══ */
@@ -1109,6 +1110,29 @@ const hist = ['home'];
 let curView = 'home';
 const STORAGE_KEY = 'zadrooz-demo-state-v2';
 let paymentInProgress = false;
+const orderApi = window.ZADROOZ_CONFIG?.apiBase;
+
+async function requestOrders(options) {
+  const response = await fetch(orderApi + '/orders', {
+    ...options,
+    headers: options?.body ? { 'Content-Type': 'application/json' } : undefined,
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error('Orders API: ' + response.status);
+  return response.json();
+}
+
+async function loadServerOrders() {
+  try {
+    const { orders } = await requestOrders();
+    const localCodes = new Set(state.orders.map(order => order.code));
+    state.orders = [...orders.filter(order => !localCodes.has(order.code)), ...state.orders];
+    renderHome();
+    if (curView === 'events') renderEvents();
+  } catch {
+    toast('دریافت سفارش‌ها از سرور ممکن نبود. سفارش‌های ذخیره‌شده در این مرورگر نمایش داده می‌شوند.');
+  }
+}
 
 function persistState() {
   try {
@@ -1244,6 +1268,7 @@ window.addEventListener('load', () => {
   bindOtp(); renderNotifs(); renderHome();
   if (state.activeOrder && !state.paid && state.holdLeft > 0) holdTimer = setInterval(tickHold, 1000);
   showView('home');
+  if (orderApi) loadServerOrders();
   setTimeout(() => { $('view-splash').classList.add('off'); }, 900);
 });
 
@@ -1706,9 +1731,9 @@ function edPick(k, v, el) {
 const ALT_META = { 'اقتصادی': ['صرفه‌جویی هوشمند', .85], 'اصلی': ['پیشنهاد اصلی', 1], 'ویژه': ['ویژه و لوکس', 1.28] };
 function buildPackage(alt) {
   const [label, mult] = ALT_META[alt || 'اصلی'];
-  const w = state.wiz;
-  const vs = w.vendorSel || {};
-  const rows = w.services.map(s => {
+  const order = state.activeOrder;
+  const vs = order.vendorSel || {};
+  const rows = order.services.map(s => {
     const vi = vs[s] != null ? vs[s] : 0;
     return { svc: s, vendor: VENDORS[s][vi].n, price: Math.round(SVC_PRICE[s] * mult / 1e6) * 1e6, icon: SVC_ICON[s] };
   });
@@ -1717,10 +1742,13 @@ function buildPackage(alt) {
   const disc = Math.round((sub + mgmt) * 5 / 100);
   return { label, rows, sub, mgmt, disc, total: sub + mgmt - disc };
 }
-function submitOrder() {
+let submittingOrder = false;
+
+async function submitOrder() {
+  if (submittingOrder) return;
   const w = state.wiz;
   if (!w.services || !w.services.length) { toast('حداقل یک خدمت لازم است — پیش‌فرض ما را نگه دارید یا یکی انتخاب کنید'); return; }
-  const o = {
+  let o = {
     code: 'ZDR-۱۴۰۵-' + fa(String(Math.floor(1000 + Math.random() * 9000))),
     type: w.btype || w.type, btype: w.btype, style: w.style,
     when: w.when, date: w.date, city: w.city,
@@ -1731,15 +1759,49 @@ function submitOrder() {
     holdUntil: Date.now() + 48 * 3600 * 1000,
     dateLabel: w.when === 'هنوز مطمئن نیستم' ? (w.date || 'هماهنگی بعدی') : w.when,
   };
-  state.orders.unshift(o);
-  state.activeOrder = o;
+  const button = $('wizFoot').querySelector('button');
+  if (orderApi) {
+    submittingOrder = true;
+    if (button) button.disabled = true;
+    try {
+      w.requestId ??= crypto.randomUUID();
+      const { order } = await requestOrders({
+        method: 'POST',
+        body: JSON.stringify({ ...o, requestId: w.requestId }),
+      });
+      o = order;
+    } catch {
+      toast('ثبت سفارش در سرور تأیید نشد. دوباره تلاش کنید.');
+      return;
+    } finally {
+      submittingOrder = false;
+      if (button) button.disabled = false;
+    }
+  }
+  state.orders = [o, ...state.orders.filter(order => order.code !== o.code)];
+  if (curView === 'wizard' && state.wiz === w && button?.isConnected) {
+    openOrderPackage(o);
+  } else {
+    persistState();
+    if (curView === 'home') renderHome();
+    if (curView === 'events') renderEvents();
+  }
+  toast(orderApi ? 'سفارش آزمایشی در سرور ذخیره شد ✓' : 'سفارش آزمایشی در مرورگر ذخیره شد ✓');
+}
+
+function openOrderPackage(order) {
+  state.activeOrder = order;
   state.pkgAlt = 'اصلی';
   state.pkg = buildPackage('اصلی');
-  state.paid = false; holdExpired = false; state.holdLeft = 48 * 3600;  // سفارش جدید، Hold تازه
-  if (!holdTimer) holdTimer = setInterval(tickHold, 1000);
+  state.paid = !!order.paid;
+  if (!state.paid && !order.holdUntil) order.holdUntil = Date.now() + 48 * 60 * 60 * 1000;
+  state.holdLeft = state.paid ? 0 : Math.max(0, Math.ceil((order.holdUntil - Date.now()) / 1000));
+  holdExpired = !state.paid && state.holdLeft === 0;
+  if (holdExpired) order.status = 'مهلت ظرفیت پایان یافته';
+  if (!state.paid && !holdExpired && !holdTimer) holdTimer = setInterval(tickHold, 1000);
   persistState();
-  navTo('package'); renderPackage();
-  toast('سفارش جشن تولد شما کامل ثبت شد ✓ — پیشنهاد ما آماده است');
+  navTo('package');
+  renderPackage();
 }
 function fmtHold(t) {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
@@ -1939,8 +2001,10 @@ function openEvent(code) {
         <div style="min-width:0"><div class="tn">${esc(n)}</div><div class="tr">${esc(r)}</div></div></div>`).join('')}</div>
     ${past ? '' : `<div class="alert ok"><b>✓</b><span>همه‌ی تیم‌ها قرارداد مستقل با جریمه‌ی تأخیر دارند؛ در حادثه، جایگزینی تضمینی با تایید شما انجام می‌شود.</span></div>`}
     <div style="padding:4px 16px 30px">
+      ${o && !o.paid ? '<button id="eventPackage" class="btn btn-primary btn-block btn-sm">مشاهدهٔ پیشنهاد سفارش</button>' : ''}
       <button class="btn btn-ghost btn-block btn-sm" onclick="toast('پشتیبانی ۲۴/۷ — پاسخ زیر ۲ دقیقه')">🆘 مشکلی پیش آمد؟ پشتیبانی</button>
     </div>`;
+  $('eventPackage')?.addEventListener('click', () => openOrderPackage(o));
   hist.push(curView);
   showView('event');
 }
