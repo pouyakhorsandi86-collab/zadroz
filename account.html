@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حساب زادروز</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f1;color:#18271f;font:16px/1.7 Tahoma,sans-serif}
+main{width:min(900px,100%);margin:auto;padding:24px}a{color:#135944}
+section{margin:16px 0;padding:20px;border:1px solid #dedcd2;border-radius:12px;background:white}
+label{display:block;margin:10px 0}input,select,button{font:inherit;padding:8px 12px;border:1px solid #aeb8af;border-radius:6px}
+input{display:block;width:min(380px,100%);margin-top:4px}button{background:#17634e;color:#fff;cursor:pointer;margin:4px}
+button:disabled{opacity:.6;cursor:wait}article{padding:10px 0;border-top:1px solid #dedcd2}
+#message{min-height:1.7em}bdi{overflow-wrap:anywhere}
+</style>
+<main>
+<a href="/">بازگشت به زادروز</a>
+<h1>حساب زادروز</h1>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="login" hidden>
+<form id="auth-form">
+<h2 id="form-title">ورود</h2>
+<label>نام کاربری
+<input name="username" dir="ltr" autocomplete="username" maxlength="32" required>
+</label>
+<label>گذرواژه
+<input name="password" dir="ltr" type="password" autocomplete="current-password" maxlength="128" required>
+</label>
+<p id="signup-help" hidden>نام کاربری با حروف انگلیسی یا عدد و حداقل ۳ نویسه. گذرواژه دست‌کم ۱۲ نویسه باشد. سفارش‌های آزمایشی این مرورگر هنگام ساخت حساب به آن منتقل می‌شوند.</p>
+<button type="submit" id="auth-submit">ورود</button>
+<button type="button" id="auth-mode">ساخت حساب</button>
+</form>
+</section>
+<section id="account" hidden>
+<p id="who"></p>
+<a href="/?view=events">جشن‌های من</a>
+<button id="logout" type="button">خروج</button>
+</section>
+<section id="admin" hidden>
+<h2>مدیریت سفارش‌ها</h2>
+<button id="refresh" type="button">بارگیری دوباره</button>
+<div id="orders"></div>
+<button id="more" type="button" hidden>سفارش‌های قدیمی‌تر</button>
+</section>
+</main>
+<script src="/account.js" defer></script>
+</html>
