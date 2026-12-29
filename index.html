@@ -1122,11 +1122,24 @@ async function requestOrders(options) {
   return response.json();
 }
 
+const isServerOrder = order => /^ZDR-[a-f0-9-]{36}$/.test(order.code);
+const operationLabels = { new: 'جدید', reviewing: 'در حال بررسی', confirmed: 'هماهنگ‌شده', completed: 'انجام‌شده', cancelled: 'لغوشده' };
+const orderStatus = order => operationLabels[order.opsStatus] || order.status;
+let signedInAccount;
+let cachedServerOrders = [];
+
 async function loadServerOrders() {
   try {
-    const { orders } = await requestOrders();
-    const localCodes = new Set(state.orders.map(order => order.code));
-    state.orders = [...orders.filter(order => !localCodes.has(order.code)), ...state.orders];
+    const { orders, account } = await requestOrders();
+    signedInAccount = account;
+    const visibleOrders = new Map(state.orders.filter(isServerOrder).map(order => [order.code, order]));
+    const guestCache = new Map(cachedServerOrders.map(order => [order.code, order]));
+    state.orders = [...orders.map(order => {
+      const previous = visibleOrders.get(order.code) || (!account && guestCache.get(order.code));
+      return previous?.paid ? { ...order, paid: true, status: previous.status } : order;
+    }), ...state.orders.filter(order => !isServerOrder(order))];
+    cachedServerOrders = [];
+    if (curView === 'profile') renderProfile();
     renderHome();
     if (curView === 'events') renderEvents();
   } catch {
@@ -1137,7 +1150,7 @@ async function loadServerOrders() {
 function persistState() {
   try {
     const snapshot = {
-      orders: state.orders,
+      orders: [...state.orders.filter(order => !order.accountOrder), ...cachedServerOrders.filter(cached => !state.orders.some(order => order.code === cached.code))],
       activeOrderCode: state.activeOrder ? state.activeOrder.code : null,
       notifs: state.notifs,
       past: state.past,
@@ -1152,7 +1165,10 @@ function restoreState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const saved = JSON.parse(raw);
-    if (Array.isArray(saved.orders)) state.orders = saved.orders;
+    if (Array.isArray(saved.orders)) {
+      cachedServerOrders = orderApi ? saved.orders.filter(isServerOrder) : [];
+      state.orders = orderApi ? saved.orders.filter(order => !isServerOrder(order)) : saved.orders;
+    }
     if (Array.isArray(saved.notifs)) state.notifs = saved.notifs;
     if (saved.past && typeof saved.past === 'object') state.past = saved.past;
     state.activeOrder = state.orders.find(o => o.code === saved.activeOrderCode) || null;
@@ -1267,7 +1283,8 @@ window.addEventListener('load', () => {
   restoreState();
   bindOtp(); renderNotifs(); renderHome();
   if (state.activeOrder && !state.paid && state.holdLeft > 0) holdTimer = setInterval(tickHold, 1000);
-  showView('home');
+  const landingView = new URLSearchParams(location.search).get('view') === 'events' ? 'events' : 'home';
+  showView(landingView);
   if (orderApi) loadServerOrders();
   setTimeout(() => { $('view-splash').classList.add('off'); }, 900);
 });
@@ -1296,7 +1313,7 @@ function renderHome() {
       <div class="o-av">${SVC_ICON[o.services[0]] || '🎂'}</div>
       <div style="min-width:0"><div class="o-nm">${esc(o.type)} — ${esc(o.dateLabel || o.when)}</div>
       <div class="o-meta">${esc(o.city)} · ${esc(o.guestsLabel)}</div></div>
-      <span class="status-pill" style="background:#FFF3D0;color:#8A6A00"><i></i>${esc(o.status)}</span>
+      <span class="status-pill" style="background:#FFF3D0;color:#8A6A00"><i></i>${esc(orderStatus(o))}</span>
     </div>`);
   }
   rows.push(`<div class="order-card" onclick="openEvent('past')">
@@ -1354,7 +1371,7 @@ function renderProfile() {
     <div class="prof-hero">
       <div class="pav"><svg class="brand-cake" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cake"></use></svg></div>
       <div style="min-width:0"><div class="pn">کاربر زادروز</div>
-      <div class="pp">نسخه‌ی نمایشی — در محصول با شماره‌ی موبایل وارد می‌شوید</div></div>
+      <div class="pp">${signedInAccount ? esc(signedInAccount.username) : 'با حساب زادروز سفارش‌هایتان را روی چند دستگاه ببینید'}</div></div>
     </div>
     <div class="prof-stats">
       <div class="ps"><b>${fa(nEv)}</b><span>جشن‌های من</span></div>
@@ -1362,6 +1379,7 @@ function renderProfile() {
       <div class="ps"><b>${fa(PACKAGES.length)}</b><span>پکیج ویژه</span></div>
     </div>
     <div class="sec"><h2>حساب من</h2></div>
+    ${orderApi ? `<a class="btn btn-primary" href="/account">${signedInAccount ? 'مدیریت حساب' : 'ورود یا ساخت حساب'}</a>` : ''}
     <div class="menu">
       <div class="mi" onclick="tabGo('events')"><div class="mic">🗓</div>جشن‌های من<span class="arr">←</span></div>
       <div class="mi" onclick="tabGo('chat')"><div class="mic">🎂</div>دستیار هوشمند<span class="arr">←</span></div>
@@ -1956,7 +1974,7 @@ function renderEvents() {
       <div class="o-av">${SVC_ICON[o.services[0]] || '🎉'}</div>
       <div style="min-width:0"><div class="o-nm">${esc(o.type)} — ${esc(o.dateLabel || o.when)}</div>
       <div class="o-meta">${esc(o.city)} · ${esc(o.guestsLabel)} · ${esc(o.code)}</div></div>
-      <span class="status-pill" style="background:#FFF3D0;color:#8A6A00"><i></i>${esc(o.status)}</span>
+      <span class="status-pill" style="background:#FFF3D0;color:#8A6A00"><i></i>${esc(orderStatus(o))}</span>
     </div>`).join('');
   $('eventsBody').innerHTML = rows + `<div class="order-card" onclick="openEvent('past')">
     <div class="o-av">${state.past.icon}</div>
@@ -1974,7 +1992,9 @@ function openEvent(code) {
   const past = !o;
   const name = past ? state.past.name : `${o.type} — ${o.dateLabel}`;
   const status = past ? state.past.status : o.status;
-  const pill = past || status === 'تکمیل شده'
+  const pill = o?.opsStatus && operationLabels[o.opsStatus]
+    ? `<span class="status-pill">${esc(orderStatus(o))}</span>`
+    : past || status === 'تکمیل شده'
     ? '<span class="status-pill" style="background:#DFF4EC;color:#0E8A72">✓ تکمیل شده</span>'
     : status === 'در هماهنگی'
       ? '<span class="status-pill" style="background:#E1F5F0;color:#006C68"><i></i>در حال هماهنگی</span>'
@@ -2001,7 +2021,7 @@ function openEvent(code) {
         <div style="min-width:0"><div class="tn">${esc(n)}</div><div class="tr">${esc(r)}</div></div></div>`).join('')}</div>
     ${past ? '' : `<div class="alert ok"><b>✓</b><span>همه‌ی تیم‌ها قرارداد مستقل با جریمه‌ی تأخیر دارند؛ در حادثه، جایگزینی تضمینی با تایید شما انجام می‌شود.</span></div>`}
     <div style="padding:4px 16px 30px">
-      ${o && !o.paid ? '<button id="eventPackage" class="btn btn-primary btn-block btn-sm">مشاهدهٔ پیشنهاد سفارش</button>' : ''}
+      ${o && !o.paid && o.opsStatus !== 'cancelled' ? '<button id="eventPackage" class="btn btn-primary btn-block btn-sm">مشاهدهٔ پیشنهاد سفارش</button>' : ''}
       <button class="btn btn-ghost btn-block btn-sm" onclick="toast('پشتیبانی ۲۴/۷ — پاسخ زیر ۲ دقیقه')">🆘 مشکلی پیش آمد؟ پشتیبانی</button>
     </div>`;
   $('eventPackage')?.addEventListener('click', () => openOrderPackage(o));
