@@ -805,6 +805,27 @@ body:has(.modal.on){overflow:hidden}
 #app .c-sum .r b{text-align:left}
 #app #view-chat .c-inputrow input::placeholder{font-size:14px}
 #app #view-home .banner .banner-art img{height:auto}
+</style><style id="policyStyles">
+.policies{box-sizing:border-box;width:min(94vw,600px);max-width:100%;background:#fff;color:#174b49;border:0;border-radius:24px;box-shadow:0 12px 55px #00484726;font:400 15px/1.95 Vazirmatn,Tahoma,sans-serif;padding:0;margin:auto}
+dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);overflow:hidden}
+.policies::backdrop{background:#002f30a6}
+.policies header,.policies nav{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:14px 18px 8px}
+.policies small{color:#536967;font-size:13px}
+.policies h2,.policies h3,.policies h4,.policies p,.policies dl,.policies dd{margin:0}
+.policies h2{font-size:18px;color:#004847}
+.policies nav{padding:6px 12px 12px;border-bottom:1px solid #dcebe8;flex-wrap:wrap}
+.policies nav>*{flex:auto;text-align:center;white-space:nowrap}
+.policies button,.policies a{font:600 14px/1.6 Vazirmatn,Tahoma,sans-serif;color:#005b58;background:#e5f5f2;padding:8px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;min-height:44px;box-sizing:border-box;display:grid;place-items:center}
+.policies [aria-current="page"]{background:#006c68;color:white}
+.policies .policyText{overflow:auto;overscroll-behavior:contain;padding:16px 20px 26px}
+.policies h3{font-size:19px;color:#004847}
+.policies h4{font-size:16px;color:#00625d;margin:18px 0 3px}
+.policies .notice{margin-top:10px;background:#fff3ce;border-inline-start:4px solid #ffd166;border-radius:12px;padding:12px;color:#5e440d}
+.policies dl{display:grid;grid-template-columns:1fr auto;gap:10px 4px;padding:15px;margin-top:18px;background:#f0f9f7;border-radius:14px}
+.policies dd{font-weight:700}
+#app .policyLink{color:#00625d;background:transparent;border:0;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:6px;cursor:pointer}
+#app .policyLinks{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+@media(max-width:380px){.policies nav{display:grid;grid-template-columns:1fr 1fr}.policies header{padding:10px 12px}.policies .policyText{padding:12px 14px 22px}}
 </style></head>
 <body>
 <div id="app">
@@ -891,7 +912,7 @@ body:has(.modal.on){overflow:hidden}
   </div>
   <div id="searchResults"></div>
   <div class="sec" style="margin:16px 16px 4px">
-    <div><h2>دسته‌بندی خدمات تولد</h2><div class="sec-sub">تیم‌های طرف قرارداد زادروز در هر خدمت</div></div>
+    <div><h2>دسته‌بندی خدمات تولد</h2><div class="sec-sub">گروه‌های نمونه برای هر خدمت</div></div>
     <span class="tag">۶ دسته خدمت</span>
   </div>
   <div class="grid6" id="svcGrid"></div>
@@ -901,7 +922,7 @@ body:has(.modal.on){overflow:hidden}
   </div>
   <div class="ex-scroll" id="themes"></div>
   <div class="sec" style="margin:20px 16px 4px">
-    <div><h2>تأمین‌کنندگان معتبر زادروز</h2><div class="sec-sub">نمونه‌کار واقعی هر تیم — همه با قرارداد رسمی</div></div>
+    <div><h2>معرفی تیم‌های جشن</h2><div class="sec-sub">نمونهٔ خدمات و مشخصات تیم‌ها</div></div>
     <span class="tag">۱۸ تیم فعال</span>
   </div>
   <div class="ex-scroll" id="explore"></div>
@@ -916,8 +937,9 @@ body:has(.modal.on){overflow:hidden}
     <div class="foot-links">
       <button data-action="startWizard">سفارش سریع ۴ قدمی</button>
       <button data-action="navTo" data-arg="notifs">اعلان‌ها</button>
-      <button data-action="toast" data-arg="پشتیبانی ۲۴/۷ — پاسخ زیر ۲ دقیقه">پشتیبانی</button>
+      <button data-action="toast" data-arg="پشتیبانی در این نسخه آزمایشی است.">پشتیبانی</button>
     </div>
+    <div class="policyLinks"><button type="button" class="policyLink" data-action="policy" data-arg="terms">قوانین سفارش</button><button type="button" class="policyLink" data-action="policy" data-arg="privacy">حریم خصوصی</button></div>
     <div class="brand-signoff">
       <svg class="brand-signoff-cake" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cake"></use></svg>
       <span><b>زادروز</b><small>از ایده تا اجرای یک تولد بی‌دغدغه</small></span>
@@ -987,7 +1009,7 @@ body:has(.modal.on){overflow:hidden}
   <div class="page" style="padding-top:12px">
     <div class="holdbar" id="holdBox">
       <div style="font-size:18px">🔒</div>
-      <div class="ht">ظرفیت تیم‌های پیشنهادی <b>۴۸ ساعت</b> برای شما نگه داشته می‌شود.</div>
+      <div class="ht">مهلت پیشنهاد آزمایشی <b>۴۸ ساعت</b> است.</div>
       <div class="cd" id="holdCd">۴۸:۰۰:۰۰</div>
     </div>
     <div class="pkg-hero"><div class="doc91">پیش‌فاکتور جشن<img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjMwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyZWQiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZjg2OTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjQ0NWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3JlYW0iIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZWRjNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMjEwIiByeD0iNjYiIHJ5PSI3IiBmaWxsPSIjYmM3YzEzIiBvcGFjaXR5PSIuMjMiLz4KPHBhdGggZmlsbD0iI2ZmZmRmNCIgZD0iTTM3IDUwcTIgMTMgMTMgMTQtMTEgMi0xMyAxNC0yLTEyLTEzLTE0IDExLTIgMTMtMTRNMTk4IDEwMHExIDggOSA5LTggMS05IDEwLTEtOS05LTEwIDgtMSA5LTkiLz4KPGcgc3Ryb2tlPSIjMDA0ODQ3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik05NCAxNzVxMyAxOS05IDI5bTU4LTI5IDExIDI4Ii8+PHBhdGggZmlsbD0iIzAwODM3YyIgZD0iTTk0IDIwN0g3MXEtMS0xNCAxOS0xMFpNMTQ3IDIwN2gyM3EwLTEzLTE5LTEwWiIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNiAxMjAgMTM1KSI+CjxwYXRoIGQ9Ik01OSAxNDVRMjggMTUxIDIyIDEwN00xODAgMTQ0UTIwNSAxNTggMjE4IDEyOSIvPgo8cGF0aCBmaWxsPSIjZmZmOWVkIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yOSAxMTJRMTAgMTE2IDkgOTZxMC02IDctMS00LTE1IDQtMTBsNSAxMXE5LTEzIDggMFogTTIxMiAxMzRxLTctMTkgMC0xOWw1IDdxNi0xOSAxMC04bC0xIDhxMTItOCA3IDMtNyAxMi0yMSA5WiIvPgo8cGF0aCBmaWxsPSIjMDA4NTdlIiBkPSJNODAgODkgMTA4IDE0bDQ1IDcxWiIvPjxwYXRoIHN0cm9rZT0iI2ZmZjllOCIgc3Ryb2tlLXdpZHRoPSI4IiBkPSJNOTkgNDhsMTktN005MyA2OWwzNi0xMCIvPjxjaXJjbGUgZmlsbD0iI2ZmNTM2NCIgY3g9IjEwOCIgY3k9IjE2IiByPSIxMCIvPgo8cmVjdCB4PSI1MiIgeT0iODQiIHdpZHRoPSIxMzYiIGhlaWdodD0iOTUiIHJ4PSIyMCIgZmlsbD0idXJsKCNjcmVhbSkiLz4KPHBhdGggZmlsbD0idXJsKCNyZWQpIiBkPSJNNTIgMTEyUTQ2IDc1IDg0IDc1SDE1NVExOTIgNzUgMTg4IDExMFExODQgMTI0IDE3MSAxMTRRMTYzIDEwMyAxNTQgMTEyUTE0MyAxMjQgMTMzIDExMlExMjUgMTAzIDExNiAxMTVRMTA1IDEyNiA5NSAxMTJRODggMTAzIDgwIDExNFE2OSAxMjcgNTIgMTEyWiIvPgo8cGF0aCBzdHJva2U9IiNmZmY5ZWQiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTY5IDk0bDYtNG00NiA0IDctNW0zMyA1IDYgMyIvPjxwYXRoIHN0cm9rZT0iI2ZmZDE2NiIgZD0iTTk0IDkxbDcgNW00Mi04IDMgNiIvPgo8ZyBmaWxsPSIjMDAzZjQwIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI5MyIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTMzIiByPSIyLjYiIGZpbGw9IndoaXRlIi8+PGVsbGlwc2UgY3g9IjE0OCIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMyIgcj0iMi42IiBmaWxsPSJ3aGl0ZSIvPjxnIGZpbGw9IiNmZjg5OTEiPjxlbGxpcHNlIGN4PSI3OSIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PGVsbGlwc2UgY3g9IjE2MiIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PC9nPjwvZz4KPHBhdGggZmlsbD0iI2ZmNjM3NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTA5IDE0M1ExMjEgMTQ4IDEzMiAxNDNRMTI5IDE1OSAxMjAgMTU4UTExMSAxNTcgMTA5IDE0M1oiLz4KPHJlY3QgeD0iNDUiIHk9IjE2OCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMwMDk1OGMiLz4KPHBhdGggZmlsbD0iI2ZmNTM2NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTIwIDE3N3EtMzEtMjQtMjUgOCAxIDExIDI1LTIgMjcgMTUgMjUtNS0xLTE2LTI1LTFaIi8+PGNpcmNsZSBmaWxsPSIjZmZkMTY2IiBzdHJva2Utd2lkdGg9IjMiIGN4PSIxMjAiIGN5PSIxODAiIHI9IjciLz4KPC9nPjwvZz48L3N2Zz4="></div>
@@ -1000,7 +1022,7 @@ body:has(.modal.on){overflow:hidden}
       <div class="brk" id="pkBrk"></div>
     </div>
     <div style="height:12px"></div>
-    <button class="btn btn-primary btn-block" id="payGo" data-action="goCheckout">رزرو ظرفیت و ادامه</button>
+    <button class="btn btn-primary btn-block" id="payGo" data-action="goCheckout">بررسی پرداخت آزمایشی</button>
     <div style="height:9px"></div>
     <button class="btn btn-ghost btn-block" data-action="openSheet" data-arg="altSheet">دیدن گزینه‌های دیگر</button>
   </div>
@@ -1017,21 +1039,19 @@ body:has(.modal.on){overflow:hidden}
       <div class="doc91">خلاصهٔ پرداخت<img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjMwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyZWQiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZjg2OTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjQ0NWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3JlYW0iIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZWRjNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMjEwIiByeD0iNjYiIHJ5PSI3IiBmaWxsPSIjYmM3YzEzIiBvcGFjaXR5PSIuMjMiLz4KPHBhdGggZmlsbD0iI2ZmZmRmNCIgZD0iTTM3IDUwcTIgMTMgMTMgMTQtMTEgMi0xMyAxNC0yLTEyLTEzLTE0IDExLTIgMTMtMTRNMTk4IDEwMHExIDggOSA5LTggMS05IDEwLTEtOS05LTEwIDgtMSA5LTkiLz4KPGcgc3Ryb2tlPSIjMDA0ODQ3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik05NCAxNzVxMyAxOS05IDI5bTU4LTI5IDExIDI4Ii8+PHBhdGggZmlsbD0iIzAwODM3YyIgZD0iTTk0IDIwN0g3MXEtMS0xNCAxOS0xMFpNMTQ3IDIwN2gyM3EwLTEzLTE5LTEwWiIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNiAxMjAgMTM1KSI+CjxwYXRoIGQ9Ik01OSAxNDVRMjggMTUxIDIyIDEwN00xODAgMTQ0UTIwNSAxNTggMjE4IDEyOSIvPgo8cGF0aCBmaWxsPSIjZmZmOWVkIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yOSAxMTJRMTAgMTE2IDkgOTZxMC02IDctMS00LTE1IDQtMTBsNSAxMXE5LTEzIDggMFogTTIxMiAxMzRxLTctMTkgMC0xOWw1IDdxNi0xOSAxMC04bC0xIDhxMTItOCA3IDMtNyAxMi0yMSA5WiIvPgo8cGF0aCBmaWxsPSIjMDA4NTdlIiBkPSJNODAgODkgMTA4IDE0bDQ1IDcxWiIvPjxwYXRoIHN0cm9rZT0iI2ZmZjllOCIgc3Ryb2tlLXdpZHRoPSI4IiBkPSJNOTkgNDhsMTktN005MyA2OWwzNi0xMCIvPjxjaXJjbGUgZmlsbD0iI2ZmNTM2NCIgY3g9IjEwOCIgY3k9IjE2IiByPSIxMCIvPgo8cmVjdCB4PSI1MiIgeT0iODQiIHdpZHRoPSIxMzYiIGhlaWdodD0iOTUiIHJ4PSIyMCIgZmlsbD0idXJsKCNjcmVhbSkiLz4KPHBhdGggZmlsbD0idXJsKCNyZWQpIiBkPSJNNTIgMTEyUTQ2IDc1IDg0IDc1SDE1NVExOTIgNzUgMTg4IDExMFExODQgMTI0IDE3MSAxMTRRMTYzIDEwMyAxNTQgMTEyUTE0MyAxMjQgMTMzIDExMlExMjUgMTAzIDExNiAxMTVRMTA1IDEyNiA5NSAxMTJRODggMTAzIDgwIDExNFE2OSAxMjcgNTIgMTEyWiIvPgo8cGF0aCBzdHJva2U9IiNmZmY5ZWQiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTY5IDk0bDYtNG00NiA0IDctNW0zMyA1IDYgMyIvPjxwYXRoIHN0cm9rZT0iI2ZmZDE2NiIgZD0iTTk0IDkxbDcgNW00Mi04IDMgNiIvPgo8ZyBmaWxsPSIjMDAzZjQwIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI5MyIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTMzIiByPSIyLjYiIGZpbGw9IndoaXRlIi8+PGVsbGlwc2UgY3g9IjE0OCIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMyIgcj0iMi42IiBmaWxsPSJ3aGl0ZSIvPjxnIGZpbGw9IiNmZjg5OTEiPjxlbGxpcHNlIGN4PSI3OSIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PGVsbGlwc2UgY3g9IjE2MiIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PC9nPjwvZz4KPHBhdGggZmlsbD0iI2ZmNjM3NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTA5IDE0M1ExMjEgMTQ4IDEzMiAxNDNRMTI5IDE1OSAxMjAgMTU4UTExMSAxNTcgMTA5IDE0M1oiLz4KPHJlY3QgeD0iNDUiIHk9IjE2OCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMwMDk1OGMiLz4KPHBhdGggZmlsbD0iI2ZmNTM2NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTIwIDE3N3EtMzEtMjQtMjUgOCAxIDExIDI1LTIgMjcgMTUgMjUtNS0xLTE2LTI1LTFaIi8+PGNpcmNsZSBmaWxsPSIjZmZkMTY2IiBzdHJva2Utd2lkdGg9IjMiIGN4PSIxMjAiIGN5PSIxODAiIHI9IjciLz4KPC9nPjwvZz48L3N2Zz4="></div><div class="sumline"><span class="muted">جشن تولد شما</span><span id="coEvent">—</span></div>
       <div class="sumline"><span class="muted">پکیج پیشنهادی</span><span id="coPkg">—</span></div>
       <div class="sumline"><span class="muted">تخفیف اولین سفارش</span><span style="color:var(--ok)" id="coDisc">—</span></div>
-      <div class="sumline t"><span>مبلغ قابل پرداخت</span><span id="coTotal">—</span></div>
+      <div class="sumline t"><span>مبلغ نمونه</span><span id="coTotal">—</span></div>
     </div>
     <div style="height:12px"></div>
     <div class="contract-line" role="button" tabindex="0" aria-controls="coDetails" aria-expanded="false" data-action="toggleContract">
-      <b>⏱ تعهد قراردادی:</b>
-      <span style="flex:1">اجرای <b>سر وقت</b> در تاریخ و ساعت مقرر — با جریمه‌ی تأخیر و جایگزینی تضمینی در حادثه. <span style="color:var(--info)">جزئیات ▾</span></span>
+      <b>پرداخت آزمایشی</b>
+      <span style="flex:1">مبلغی از حساب شما کم نمی‌شود. <span style="color:var(--info)">جزئیات ▾</span></span>
     </div>
-    <div class="contract-details" id="coDetails">
-      شرح خدمات و متریال مطابق جزئیات پکیج؛ قرارداد مستقل هر تیم با تاریخ، ساعت و متریال؛ هماهنگی کامل با زادروز — شما هیچ تیمی را شخصاً هماهنگ نمی‌کنید؛ در صورت بروز مشکل جایگزینی با تایید شما و مدیر عملیات؛ تسویه‌ی تیم‌ها فقط پس از تایید اجرا و مهلت اعتراض.
-    </div>
-    <div style="height:14px"></div>
+    <div class="contract-details" id="coDetails">مبلغ بالا برآورد نمونه است. تأیید این مرحله فقط وضعیت سفارش را روی این دستگاه تغییر می‌دهد. تیمی رزرو نمی‌شود.</div>
+    <div class="policyLinks"><button type="button" class="policyLink" data-action="policy" data-arg="cancellation">شرایط لغو</button><button type="button" class="policyLink" data-action="policy" data-arg="refund">بازپرداخت</button></div>
     <button class="btn btn-primary btn-block" data-action="openOtp">ادامه به پرداخت آزمایشی</button>
     <div style="height:9px"></div>
     <button class="btn btn-ghost btn-block" data-action="openEvents">بعداً پرداخت می‌کنم</button>
-    <div style="font-size:10px;color:var(--taupe);line-height:1.9;margin-top:12px;text-align:center">نمونه تعاملی است؛ درگاه پرداخت واقعی هنوز متصل نشده است.</div>
+    <div style="font-size:10px;color:var(--taupe);line-height:1.9;margin-top:12px;text-align:center"><button type="button" class="policyLink" data-action="policy" data-arg="terms">قوانین سفارش و حریم خصوصی</button></div>
   </div>
 </section>
 
@@ -1043,7 +1063,7 @@ body:has(.modal.on){overflow:hidden}
     <p class="muted" style="font-size:15px;line-height:2;margin:8px 0">جزئیات سفارش رو در «جشن‌های من» ببین.</p>
     <div class="order-code">کد سفارش <span id="orderCode">ZDR-۱۴۰۵-۰۰۰۱</span></div>
     <div class="card pad auto-steps">
-      <div class="doc91">مراحل بعدی جشن<img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjMwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyZWQiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZjg2OTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjQ0NWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3JlYW0iIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZWRjNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMjEwIiByeD0iNjYiIHJ5PSI3IiBmaWxsPSIjYmM3YzEzIiBvcGFjaXR5PSIuMjMiLz4KPHBhdGggZmlsbD0iI2ZmZmRmNCIgZD0iTTM3IDUwcTIgMTMgMTMgMTQtMTEgMi0xMyAxNC0yLTEyLTEzLTE0IDExLTIgMTMtMTRNMTk4IDEwMHExIDggOSA5LTggMS05IDEwLTEtOS05LTEwIDgtMSA5LTkiLz4KPGcgc3Ryb2tlPSIjMDA0ODQ3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik05NCAxNzVxMyAxOS05IDI5bTU4LTI5IDExIDI4Ii8+PHBhdGggZmlsbD0iIzAwODM3YyIgZD0iTTk0IDIwN0g3MXEtMS0xNCAxOS0xMFpNMTQ3IDIwN2gyM3EwLTEzLTE5LTEwWiIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNiAxMjAgMTM1KSI+CjxwYXRoIGQ9Ik01OSAxNDVRMjggMTUxIDIyIDEwN00xODAgMTQ0UTIwNSAxNTggMjE4IDEyOSIvPgo8cGF0aCBmaWxsPSIjZmZmOWVkIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yOSAxMTJRMTAgMTE2IDkgOTZxMC02IDctMS00LTE1IDQtMTBsNSAxMXE5LTEzIDggMFogTTIxMiAxMzRxLTctMTkgMC0xOWw1IDdxNi0xOSAxMC04bC0xIDhxMTItOCA3IDMtNyAxMi0yMSA5WiIvPgo8cGF0aCBmaWxsPSIjMDA4NTdlIiBkPSJNODAgODkgMTA4IDE0bDQ1IDcxWiIvPjxwYXRoIHN0cm9rZT0iI2ZmZjllOCIgc3Ryb2tlLXdpZHRoPSI4IiBkPSJNOTkgNDhsMTktN005MyA2OWwzNi0xMCIvPjxjaXJjbGUgZmlsbD0iI2ZmNTM2NCIgY3g9IjEwOCIgY3k9IjE2IiByPSIxMCIvPgo8cmVjdCB4PSI1MiIgeT0iODQiIHdpZHRoPSIxMzYiIGhlaWdodD0iOTUiIHJ4PSIyMCIgZmlsbD0idXJsKCNjcmVhbSkiLz4KPHBhdGggZmlsbD0idXJsKCNyZWQpIiBkPSJNNTIgMTEyUTQ2IDc1IDg0IDc1SDE1NVExOTIgNzUgMTg4IDExMFExODQgMTI0IDE3MSAxMTRRMTYzIDEwMyAxNTQgMTEyUTE0MyAxMjQgMTMzIDExMlExMjUgMTAzIDExNiAxMTVRMTA1IDEyNiA5NSAxMTJRODggMTAzIDgwIDExNFE2OSAxMjcgNTIgMTEyWiIvPgo8cGF0aCBzdHJva2U9IiNmZmY5ZWQiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTY5IDk0bDYtNG00NiA0IDctNW0zMyA1IDYgMyIvPjxwYXRoIHN0cm9rZT0iI2ZmZDE2NiIgZD0iTTk0IDkxbDcgNW00Mi04IDMgNiIvPgo8ZyBmaWxsPSIjMDAzZjQwIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI5MyIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTMzIiByPSIyLjYiIGZpbGw9IndoaXRlIi8+PGVsbGlwc2UgY3g9IjE0OCIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMyIgcj0iMi42IiBmaWxsPSJ3aGl0ZSIvPjxnIGZpbGw9IiNmZjg5OTEiPjxlbGxpcHNlIGN4PSI3OSIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PGVsbGlwc2UgY3g9IjE2MiIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PC9nPjwvZz4KPHBhdGggZmlsbD0iI2ZmNjM3NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTA5IDE0M1ExMjEgMTQ4IDEzMiAxNDNRMTI5IDE1OSAxMjAgMTU4UTExMSAxNTcgMTA5IDE0M1oiLz4KPHJlY3QgeD0iNDUiIHk9IjE2OCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMwMDk1OGMiLz4KPHBhdGggZmlsbD0iI2ZmNTM2NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTIwIDE3N3EtMzEtMjQtMjUgOCAxIDExIDI1LTIgMjcgMTUgMjUtNS0xLTE2LTI1LTFaIi8+PGNpcmNsZSBmaWxsPSIjZmZkMTY2IiBzdHJva2Utd2lkdGg9IjMiIGN4PSIxMjAiIGN5PSIxODAiIHI9IjciLz4KPC9nPjwvZz48L3N2Zz4="></div>
+      <div class="doc91">نمونهٔ مراحل بعدی جشن<img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjMwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyZWQiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZjg2OTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjQ0NWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3JlYW0iIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZWRjNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMjEwIiByeD0iNjYiIHJ5PSI3IiBmaWxsPSIjYmM3YzEzIiBvcGFjaXR5PSIuMjMiLz4KPHBhdGggZmlsbD0iI2ZmZmRmNCIgZD0iTTM3IDUwcTIgMTMgMTMgMTQtMTEgMi0xMyAxNC0yLTEyLTEzLTE0IDExLTIgMTMtMTRNMTk4IDEwMHExIDggOSA5LTggMS05IDEwLTEtOS05LTEwIDgtMSA5LTkiLz4KPGcgc3Ryb2tlPSIjMDA0ODQ3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik05NCAxNzVxMyAxOS05IDI5bTU4LTI5IDExIDI4Ii8+PHBhdGggZmlsbD0iIzAwODM3YyIgZD0iTTk0IDIwN0g3MXEtMS0xNCAxOS0xMFpNMTQ3IDIwN2gyM3EwLTEzLTE5LTEwWiIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNiAxMjAgMTM1KSI+CjxwYXRoIGQ9Ik01OSAxNDVRMjggMTUxIDIyIDEwN00xODAgMTQ0UTIwNSAxNTggMjE4IDEyOSIvPgo8cGF0aCBmaWxsPSIjZmZmOWVkIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yOSAxMTJRMTAgMTE2IDkgOTZxMC02IDctMS00LTE1IDQtMTBsNSAxMXE5LTEzIDggMFogTTIxMiAxMzRxLTctMTkgMC0xOWw1IDdxNi0xOSAxMC04bC0xIDhxMTItOCA3IDMtNyAxMi0yMSA5WiIvPgo8cGF0aCBmaWxsPSIjMDA4NTdlIiBkPSJNODAgODkgMTA4IDE0bDQ1IDcxWiIvPjxwYXRoIHN0cm9rZT0iI2ZmZjllOCIgc3Ryb2tlLXdpZHRoPSI4IiBkPSJNOTkgNDhsMTktN005MyA2OWwzNi0xMCIvPjxjaXJjbGUgZmlsbD0iI2ZmNTM2NCIgY3g9IjEwOCIgY3k9IjE2IiByPSIxMCIvPgo8cmVjdCB4PSI1MiIgeT0iODQiIHdpZHRoPSIxMzYiIGhlaWdodD0iOTUiIHJ4PSIyMCIgZmlsbD0idXJsKCNjcmVhbSkiLz4KPHBhdGggZmlsbD0idXJsKCNyZWQpIiBkPSJNNTIgMTEyUTQ2IDc1IDg0IDc1SDE1NVExOTIgNzUgMTg4IDExMFExODQgMTI0IDE3MSAxMTRRMTYzIDEwMyAxNTQgMTEyUTE0MyAxMjQgMTMzIDExMlExMjUgMTAzIDExNiAxMTVRMTA1IDEyNiA5NSAxMTJRODggMTAzIDgwIDExNFE2OSAxMjcgNTIgMTEyWiIvPgo8cGF0aCBzdHJva2U9IiNmZmY5ZWQiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTY5IDk0bDYtNG00NiA0IDctNW0zMyA1IDYgMyIvPjxwYXRoIHN0cm9rZT0iI2ZmZDE2NiIgZD0iTTk0IDkxbDcgNW00Mi04IDMgNiIvPgo8ZyBmaWxsPSIjMDAzZjQwIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI5MyIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTMzIiByPSIyLjYiIGZpbGw9IndoaXRlIi8+PGVsbGlwc2UgY3g9IjE0OCIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMyIgcj0iMi42IiBmaWxsPSJ3aGl0ZSIvPjxnIGZpbGw9IiNmZjg5OTEiPjxlbGxpcHNlIGN4PSI3OSIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PGVsbGlwc2UgY3g9IjE2MiIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PC9nPjwvZz4KPHBhdGggZmlsbD0iI2ZmNjM3NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTA5IDE0M1ExMjEgMTQ4IDEzMiAxNDNRMTI5IDE1OSAxMjAgMTU4UTExMSAxNTcgMTA5IDE0M1oiLz4KPHJlY3QgeD0iNDUiIHk9IjE2OCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMwMDk1OGMiLz4KPHBhdGggZmlsbD0iI2ZmNTM2NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTIwIDE3N3EtMzEtMjQtMjUgOCAxIDExIDI1LTIgMjcgMTUgMjUtNS0xLTE2LTI1LTFaIi8+PGNpcmNsZSBmaWxsPSIjZmZkMTY2IiBzdHJva2Utd2lkdGg9IjMiIGN4PSIxMjAiIGN5PSIxODAiIHI9IjciLz4KPC9nPjwvZz48L3N2Zz4="></div>
       <div class="ns"><div class="n-ic">📄</div><div>صدور قرارداد هر تیم با تعهد سر وقت</div></div>
       <div class="ns"><div class="n-ic">🧑‍💼</div><div>تخصیص مدیر جشن و معرفی نقطه‌ی تماس یکتا</div></div>
       <div class="ns"><div class="n-ic">🗓</div><div>ساخت برنامه‌ی زمانی و اعلان وضعیت در «جشن‌های من»</div></div>
@@ -1121,7 +1141,7 @@ body:has(.modal.on){overflow:hidden}
   <div class="sheet">
     <div class="sheet-grab"></div>
     <h3 style="font-size:15.5px">گزینه‌های دیگر</h3>
-    <p class="muted" style="font-size:11px;margin:5px 0 6px">همه‌ی گزینه‌ها با همان تعهد قراردادی و حفظ ظرفیت.</p>
+    <p class="muted" style="font-size:11px;margin:5px 0 6px">انتخاب گزینه‌ها برای مقایسهٔ قیمت‌های نمونه است.</p>
     <div id="altList"></div>
   </div>
 </div>
@@ -1144,6 +1164,62 @@ body:has(.modal.on){overflow:hidden}
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="policyDialog" class="policies" aria-labelledby="policyTitle" dir="rtl">
+  <header>
+    <div><small>زادروز · نسخهٔ آزمایشی</small><h2 id="policyTitle">قوانین و حریم خصوصی</h2></div>
+    <button type="button" data-action="closePolicy" aria-label="بستن قوانین">بستن</button>
+  </header>
+  <nav aria-label="موضوع قوانین">
+    <button data-action="policy" data-arg="terms">سفارش</button>
+    <button data-action="policy" data-arg="cancellation">لغو</button>
+    <button data-action="policy" data-arg="refund">بازپرداخت</button>
+    <button data-action="policy" data-arg="privacy">حریم خصوصی</button>
+  </nav>
+  <div class="policyText" tabindex="0" role="region" aria-live="polite" aria-label="متن قوانین">
+    <article id="terms">
+      <h3>شرایط ثبت سفارش</h3>
+      <p class="notice">در این نسخه می‌توانید برنامه‌ریزی جشن را امتحان کنید. تیمی رزرو نمی‌شود و قراردادی برای برگزاری جشن شکل نمی‌گیرد.</p>
+      <h4>پیش از ثبت</h4>
+      <p>نوع جشن، زمان، شهر، تعداد مهمان‌ها، بودجه و خدمات را مرور کنید. برای تغییر گزینه‌ها، در خلاصهٔ سفارش «ویرایش» را بزنید. از اطلاعات نمونه استفاده کنید.</p>
+      <h4>پس از ثبت</h4>
+      <p>سفارش آزمایشی با یک کد در «جشن‌های من» نمایش داده می‌شود. قیمت‌ها، تخفیف‌ها و مشخصات تیم‌ها نمونه‌اند. شمارش معکوس ۴۸ ساعته فقط مهلت ادامهٔ این پیشنهاد آزمایشی است.</p>
+      <h4>پرداخت آزمایشی</h4>
+      <p>در صفحهٔ تأیید، مبلغ پیشنهادی را می‌بینید. تأیید پرداخت فقط وضعیت نمایشی سفارش را در دستگاه شما تغییر می‌دهد. اطلاعات کارت یا رمز بانکی وارد نکنید.</p>
+    </article>
+    <article id="cancellation">
+      <h3>انصراف و لغو سفارش</h3>
+      <p class="notice">انصراف در نسخهٔ آزمایشی هزینه‌ای ندارد. سفارشی برای اجرا به تیم‌ها ارسال نمی‌شود.</p>
+      <h4>پیش از ثبت سفارش</h4>
+      <p>با دکمهٔ بازگشت، انتخاب‌ها را اصلاح کنید یا از فرایند سفارش خارج شوید. تا وقتی «ثبت سفارش» را نزنید، سفارشی به سرور فرستاده نمی‌شود.</p>
+      <h4>بعد از ثبت و پیش از پرداخت</h4>
+      <p>برای توقف، در صفحهٔ تأیید «بعداً پرداخت می‌کنم» را بزنید. اگر پنجرهٔ پرداخت باز است، ابتدا «انصراف» را بزنید. پس از پایان مهلت پیشنهاد، امکان ادامهٔ پرداخت آن بسته می‌شود.</p>
+      <h4>بعد از پرداخت آزمایشی</h4>
+      <p>نیازی به لغو رزرو ندارید. می‌توانید سفارش دیگری بسازید. توقف فرایند یا پایان مهلت، سابقهٔ سفارش را حذف نمی‌کند.</p>
+    </article>
+    <article id="refund">
+      <h3>بازپرداخت و هزینهٔ لغو</h3>
+      <p class="notice">این نسخه به درگاه بانکی متصل نیست. مبلغی از شما دریافت نمی‌شود و بازپرداخت بانکی هم انجام نمی‌شود.</p>
+      <dl><dt>مبلغ واقعی دریافت‌شده</dt><dd>۰ تومان</dd><dt>هزینهٔ لغو</dt><dd>۰ تومان</dd><dt>مبلغ قابل بازگشت</dt><dd>۰ تومان</dd></dl>
+      <h4>اگر پیام برداشت بانکی دریافت کردید</h4>
+      <p>تراکنش را در برنامهٔ رسمی بانک بررسی کنید و برای پیگیری از راه ارتباطی رسمی بانک استفاده کنید. کد سفارش آزمایشی رسید بانکی نیست. رمز، کد تأیید یا شمارهٔ کامل کارت را برای کسی نفرستید.</p>
+    </article>
+    <article id="privacy">
+      <h3>حریم خصوصی</h3>
+      <p class="notice">برای امتحان زادروز از اطلاعات نمونه استفاده کنید. نام کامل کودک، نشانی دقیق، اطلاعات بانکی یا کد تأیید واقعی را وارد نکنید.</p>
+      <h4>چه اطلاعاتی و چرا ذخیره می‌شود؟</h4>
+      <p>برای ساخت پیشنهاد و نمایش سفارش‌ها، نوع و زمان جشن، شهر، تعداد مهمان‌ها، بودجه، سبک، خدمات و تیم‌های انتخابی همراه با کد سفارش و شناسهٔ نشست در سرور ذخیره می‌شوند. در نسخهٔ فعلی متن جست‌وجو و پیام چت به سرور ارسال نمی‌شود. گزینه‌های انتخابی هنگام ثبت سفارش ارسال می‌شوند.</p>
+      <h4>دسترسی و اشتراک‌گذاری</h4>
+      <p>نمایش سفارش‌ها به نشست همین مرورگر یا اپ وابسته است. افراد دارای دسترسی به دستگاه یا زیرساخت سرور ممکن است به این اطلاعات دسترسی داشته باشند. در نسخهٔ آزمایشی، مشخصات سفارش برای تیم‌های برگزاری یا درگاه پرداخت فرستاده نمی‌شود.</p>
+      <h4>مدت نگهداری</h4>
+      <p>کوکی نشست هنگام ایجاد برای ۳۰ روز تنظیم می‌شود. مرورگر یا اپ یک نسخه از سفارش‌ها، وضعیت پرداخت آزمایشی و اعلان‌ها را روی دستگاه نگه می‌دارد. این نسخه ممکن است پس از انقضای کوکی هم باقی بماند. برای حذف خودکار داده‌های سرور و نسخه‌های پشتیبان هنوز زمان مشخصی تعیین نشده است.</p>
+      <h4>کنترل اطلاعات</h4>
+      <p>پیش از ثبت، از «ویرایش» استفاده کنید. برای پاک‌کردن نسخهٔ محلی، داده‌های سایت را در مرورگر یا فضای ذخیره‌سازی اپ را در تنظیمات اندروید پاک کنید. با این کار ممکن است دسترسی به سفارش‌های قبلی را از دست بدهید. این کار داده‌های سرور و پشتیبان‌ها را حذف نمی‌کند.</p>
+      <h4>گزارش خطا</h4>
+      <p>برای پیگیری اشکال، برنامه زمان، دستهٔ خطا، نوع مسیر، وضعیت و شناسهٔ تصادفی ثبت می‌کند. متن سفارش، کوکی و کد تأیید در گزارش خطای برنامه ثبت نمی‌شوند.</p>
+    </article>
+  </div>
+</dialog>
 
 <script src="zadroz-config.js"></script>
 <script>
@@ -1276,7 +1352,7 @@ const state = {
   notifs: [
     { e:'🎂', t:'به زادروز خوش آمدید', d:'جشن تولدتان را همین‌جا بسازید — با دستیار هوشمند یا انتخاب تیم‌ها.', time:'اکنون', unread:true },
     { e:'🎁', t:'تخفیف اولین سفارش تولد فعال شد', d:'۵٪ تخفیف به‌صورت خودکار در فاکتور نهایی اعمال می‌شود.', time:'امروز', unread:true },
-    { e:'🛡', t:'۱۸ تیم همکار احراز شده‌اند', d:'هر تیم با قرارداد رسمی زادروز و تعهد اجرای سر وقت کار می‌کند.', time:'امروز', unread:false },
+    { e:'🛡', t:'۱۸ گروه نمونه برای جشن شما', d:'در هر دسته، خدمات گروه‌ها را مقایسه کنید.', time:'امروز', unread:false },
   ],
   past: { name:'تولد ۷۰ سالگی پدر', date:'۵ آبان ۱۴۰۵', meta:'۴۵ مهمان · باغ تالار دریا، تهران', icon:'🎂', status:'تکمیل شده' },
 };
@@ -1382,7 +1458,7 @@ function restoreState() {
       };
       state.pkgAlt = 'اصلی';
       state.pkg = buildPackage('اصلی');
-      if (holdExpired && !state.activeOrder.paid) state.activeOrder.status = 'مهلت ظرفیت پایان یافته';
+      if (holdExpired && !state.activeOrder.paid) state.activeOrder.status = 'مهلت پیشنهاد پایان یافته';
     }
   } catch (err) {
     console.warn('ZADROOZ_STORAGE_READ_FAILED');
@@ -1434,8 +1510,20 @@ function goBack() {
  if(page==='events')renderEvents();
  if(page==='profile')renderProfile();
 }
-// Android delegates the back gesture to the existing web navigation.
+function showPolicy(topic) {
+  const dialog = $('policyDialog');
+  const articles = [...dialog.querySelectorAll('article')];
+  if (!articles.some(item => item.id === topic)) return;
+  articles.forEach(item => { item.hidden = item.id !== topic; });
+  dialog.querySelectorAll('nav button').forEach(button => {
+    if (button.dataset.arg === topic) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  if (!dialog.open) dialog.showModal();
+  dialog.querySelector('.policyText').scrollTop = 0;
+}
 window.zadroozBack = function () {
+  if ($('policyDialog').open) { $('policyDialog').close(); return true; }
   const modal = document.querySelector('.modal.on');
   if (modal) closeSheet(modal.id);
   else if (curView === 'home' || curView === 'splash') return false;
@@ -1458,6 +1546,8 @@ document.addEventListener('click', e => {
   if (!el || el.disabled) return;
   const {action, arg, extra} = el.dataset;
   switch (action) {
+    case 'policy': showPolicy(arg); break;
+    case 'closePolicy': $('policyDialog').close(); break;
     case 'catContinue': catContinue(); break;
     case 'chatPick': chatPick(arg, extra); break;
     case 'chatReset': chatReset(); break;
@@ -1584,7 +1674,7 @@ function renderHome() {
       <div class="ex-art" style="background:${x.g}"><img src="${PHOTOS[x.svc][0]}" alt="نمونه‌کار ${esc(v.n)}" loading="lazy" data-fallback="remove"></div>
       <div class="ex-body"><div class="en">${esc(v.n)}</div>
       <div class="ec">${esc(x.svc)}</div>
-      <div class="er">⭐️ ${fa(v.r)} · قرارداد رسمی ✓</div></div>
+      <div class="er">⭐️ ${fa(v.r)} · گروه نمونه</div></div>
     </div>`;
   }).join('');
   renderPackages();
@@ -1661,8 +1751,9 @@ function renderProfile() {
       <div class="mi" data-action="navTo" data-arg="notifs"><div class="mic">🔔</div>اعلان‌ها<span class="arr">←</span></div>
     </div>
     <div class="menu">
-      <div class="mi" data-action="toast" data-arg="پشتیبانی ۲۴/۷ — پاسخ زیر ۲ دقیقه"><div class="mic">🆘</div>پشتیبانی ۲۴/۷<span class="arr">←</span></div>
-      <div class="mi" data-action="toast" data-arg="قرارداد هر تیم در «وضعیت جشن» در دسترس است"><div class="mic">📄</div>قراردادها و اسناد<span class="arr">←</span></div>
+      <div class="mi" data-action="toast" data-arg="پشتیبانی در این نسخه آزمایشی است."><div class="mic">🆘</div>پشتیبانی<span class="arr">←</span></div>
+      <button class="mi" style="width:100%;text-align:right" data-action="policy" data-arg="terms"><div class="mic">📄</div>قوانین سفارش، لغو و بازپرداخت<span class="arr">←</span></button>
+      <button class="mi" style="width:100%;text-align:right" data-action="policy" data-arg="privacy"><div class="mic">🛡</div>حریم خصوصی<span class="arr">←</span></button>
       <div class="mi" data-action="toast" data-arg="زادروز — پلتفرم هوشمند برگزاری تولد"><div class="mic">🎈</div>درباره زادروز<span class="arr">←</span></div>
     </div>
     <div style="height:8px"></div>
@@ -1700,7 +1791,7 @@ function renderCat() {
   const type = state.catType;
   $('catTitle').textContent = 'تیم‌های زادروز';
   $('catHeading').textContent = 'تیم‌های برگزاری جشن';
-  $('catNote').textContent = 'همه‌ی تیم‌ها قرارداد رسمی با زادروز دارند و توسط ما هماهنگ می‌شوند — انتخاب شما پیشنهاد اولیه است و مدیر جشن نهایی‌اش می‌کند.';
+  $('catNote').textContent = 'گروه‌ها را برای مقایسهٔ پیشنهادها انتخاب کنید. رزرو در این نسخه آزمایشی است.';
   const secs = CAT_SECTIONS[type] || SVC_META.map(([n]) => n);
   $('catSections').innerHTML = secs.map((svc, i) => `
     <div class="cat-sec">
@@ -1711,7 +1802,7 @@ function renderCat() {
           <img class="v-img" src="${PHOTOS[svc][vi % PHOTOS[svc].length]}" alt="نمونه‌کار ${esc(v.n)}" loading="lazy" data-action="openVendorSheet" data-arg="${esc(svc)}" data-extra="${esc(vi)}">
           <div style="min-width:0"><div class="v-nm">${esc(v.n)}</div>
           <div class="v-sp">${esc(v.sp)}</div>
-          <div class="v-meta">⭐️ ${fa(v.r)} · ${fa(v.y)} سال سابقه · قرارداد رسمی ✓</div></div>
+          <div class="v-meta">⭐️ ${fa(v.r)} · ${fa(v.y)} سال سابقه · گروه نمونه</div></div>
           <div class="v-actions">
             <button class="v-info" data-action="openVendorSheet" data-arg="${esc(svc)}" data-extra="${esc(vi)}">درباره گروه</button>
             <button class="v-pick" data-action="toggleVendor" data-arg="${esc(svc)}" data-extra="${esc(vi)}">${sel ? 'انتخاب شد ✓' : 'انتخاب'}</button>
@@ -1881,9 +1972,9 @@ function openVendorSheet(svc, vi) {
     </div>
     <p style="font-size:12px;line-height:2.1;margin-top:12px">${esc(v.d)}</p>
     <div class="chip-row" style="margin-top:10px">
-      <span class="tag ok">قرارداد رسمی ✓</span><span class="tag ok">احراز شده ✓</span><span class="tag warn">تعهد اجرای سر وقت ✓</span>
+      <span class="tag ok">گروه نمونه</span>
     </div>
-    <p style="font-size:10.5px;color:var(--taupe);line-height:2;margin-top:12px">در سفارش شما، همین گروه با قرارداد مستقل و تضمین جایگزینی توسط زادروز هماهنگ می‌شود — شما با هیچ تیمی مستقیم قرارداد نمی‌بندید.</p>
+    <p style="font-size:10.5px;color:var(--taupe);line-height:2;margin-top:12px">انتخاب گروه در این نسخه آزمایشی است و برای تیم پیامی ارسال نمی‌شود.</p>
     <div style="height:14px"></div>
     <button class="btn btn-primary btn-block" data-action="startVendor" data-arg="${esc(svc)}" data-extra="${esc(vi)}">شروع سفارش با این گروه</button>
     <div style="height:9px"></div>
@@ -2018,8 +2109,8 @@ function renderSummary() {
         <div class="sedit">${EDITABLE[k] || k === 'services' ? 'ویرایش' : ''}</div>
       </div>`;
     }).join('')}</div>`;
-  $('wizFoot').innerHTML = `<button class="btn btn-primary btn-block" data-action="submitOrder">ثبت سفارش <span>←</span></button>
-    <div style="font-size:10.5px;color:var(--taupe);text-align:center;line-height:2;margin-top:9px">پرداخت بعد از دیدن پیشنهاد و قیمت نهایی انجام می‌شود.</div>`;
+  $('wizFoot').innerHTML = `<div class="policyLinks"><button type="button" class="policyLink" data-action="policy" data-arg="terms">قوانین سفارش</button><button type="button" class="policyLink" data-action="policy" data-arg="privacy">حریم خصوصی</button></div><button class="btn btn-primary btn-block" data-action="submitOrder">ثبت سفارش <span>←</span></button>
+    <div style="font-size:10.5px;color:var(--taupe);text-align:center;line-height:2;margin-top:9px">سفارش آزمایشی ذخیره می‌شود. رزرو واقعی انجام نمی‌شود.</div>`;
 }
 let edKey = null;
 function openEdit(k) {
@@ -2082,7 +2173,7 @@ async function submitOrder() {
     holdUntil: Date.now() + 48 * 3600 * 1000,
     dateLabel: w.when === 'هنوز مطمئن نیستم' ? (w.date || 'هماهنگی بعدی') : w.when,
   };
-  const button = $('wizFoot').querySelector('button');
+  const button = $('wizFoot').querySelector('[data-action="submitOrder"]');
   if (orderApi) {
     submittingOrder = true;
     if (button) button.disabled = true;
@@ -2127,7 +2218,7 @@ function openOrderPackage(order) {
   if (!state.paid && !order.holdUntil) order.holdUntil = Date.now() + 48 * 60 * 60 * 1000;
   state.holdLeft = state.paid ? 0 : Math.max(0, Math.ceil((order.holdUntil - Date.now()) / 1000));
   holdExpired = !state.paid && state.holdLeft === 0;
-  if (holdExpired) order.status = 'مهلت ظرفیت پایان یافته';
+  if (holdExpired) order.status = 'مهلت پیشنهاد پایان یافته';
   if (!state.paid && !holdExpired && !holdTimer) holdTimer = setInterval(tickHold, 1000);
   persistState();
   navTo('package');
@@ -2149,11 +2240,11 @@ function tickHold() {
   if (cd) cd.textContent = fmtHold(state.holdLeft);
   if (state.holdLeft <= 0 && !holdExpired) {
     holdExpired = true;
-    state.activeOrder.status = 'مهلت ظرفیت پایان یافته';
+    state.activeOrder.status = 'مهلت پیشنهاد پایان یافته';
     clearInterval(holdTimer); holdTimer = null;
     persistState();
     if (curView === 'package') renderPackage();
-    toast('مهلت نگه‌داری ظرفیت پایان یافت — برای ثبت سفارش تازه دوباره برنامه‌ریزی کنید');
+    toast('مهلت پیشنهاد پایان یافت — برای ثبت سفارش تازه دوباره برنامه‌ریزی کنید');
   }
 }
 function renderPackage() {
@@ -2161,16 +2252,16 @@ function renderPackage() {
   const hb = $('holdBox');
   const holdIsExpired = !state.paid && (holdExpired || state.holdLeft <= 0);
   if (hb) hb.innerHTML = state.paid
-    ? `<div style="font-size:18px">✓</div><div class="ht"><b>پرداخت آزمایشی ثبت شد</b> — وضعیت سفارش در حال هماهنگی است.</div>`
+    ? `<div style="font-size:18px">✓</div><div class="ht"><b>پرداخت آزمایشی ثبت شد</b> — وجهی پرداخت نشده است.</div>`
     : holdIsExpired
-      ? `<div style="font-size:18px">⌛</div><div class="ht"><b>مهلت نگه‌داری ظرفیت پایان یافته</b> — برای ادامه، سفارش تازه‌ای ثبت کنید.</div>`
-      : `<div style="font-size:18px">🔒</div><div class="ht">ظرفیت تیم‌های پیشنهادی <b>۴۸ ساعت</b> برای شما نگه داشته می‌شود.</div><div class="cd" id="holdCd">${fmtHold(state.holdLeft)}</div>`;
+      ? `<div style="font-size:18px">⌛</div><div class="ht"><b>مهلت پیشنهاد پایان یافته</b> — برای ادامه، سفارش تازه‌ای ثبت کنید.</div>`
+      : `<div style="font-size:18px">🔒</div><div class="ht">مهلت پیشنهاد آزمایشی <b>۴۸ ساعت</b> است.</div><div class="cd" id="holdCd">${fmtHold(state.holdLeft)}</div>`;
   const pay = $('payGo');
   const expired = !state.paid && (holdExpired || state.holdLeft <= 0);
   if (pay) {
     if (state.paid) { pay.disabled = true; pay.style.opacity = '.62'; pay.textContent = 'پرداخت آزمایشی ثبت شد ✓'; }
-    else if (expired) { pay.disabled = true; pay.style.opacity = '.55'; pay.textContent = 'مهلت رزرو به پایان رسیده'; }
-    else { pay.disabled = false; pay.style.opacity = ''; pay.textContent = 'رزرو ظرفیت و ادامه'; }
+    else if (expired) { pay.disabled = true; pay.style.opacity = '.55'; pay.textContent = 'مهلت پیشنهاد به پایان رسیده'; }
+    else { pay.disabled = false; pay.style.opacity = ''; pay.textContent = 'بررسی پرداخت آزمایشی'; }
   }
   $('pkName').textContent = `پکیج ${p.label} — ${o.type}`;
   $('pkTotal').textContent = toman(p.total);
@@ -2205,7 +2296,7 @@ function pickAlt(k) {
 function goCheckout() {
   if (!state.activeOrder || !state.pkg) { toast('ابتدا یک سفارش ثبت کنید'); return; }
   if (state.paid) { openEvent(); toast('پرداخت آزمایشی این سفارش ثبت شده است — وضعیت جشن'); return; }
-  if (holdExpired || state.holdLeft <= 0) { toast('مهلت نگه‌داری ظرفیت پایان یافته است'); renderPackage(); return; }
+  if (holdExpired || state.holdLeft <= 0) { toast('مهلت پیشنهاد پایان یافته است'); renderPackage(); return; }
   const p = state.pkg, o = state.activeOrder;
   $('coEvent').textContent = `${o.type} — ${o.dateLabel}`;
   $('coPkg').textContent = `پکیج ${p.label}`;
@@ -2256,7 +2347,7 @@ function confirmOtp() {
   }
   if (!state.activeOrder || holdExpired || state.holdLeft <= 0) {
     closeSheet('otpModal');
-    toast('مهلت نگه‌داری ظرفیت پایان یافته است');
+    toast('مهلت پیشنهاد پایان یافته است');
     return;
   }
   paymentInProgress = true;
@@ -2267,13 +2358,13 @@ function confirmOtp() {
   setTimeout(() => {
     const o = state.activeOrder;
     if (!o || state.paid) { paymentInProgress = false; return; }
-    o.status = 'در هماهنگی';
+    o.status = 'پرداخت آزمایشی';
     o.paid = true;
     state.paid = true;
     paymentInProgress = false;
     clearInterval(holdTimer); holdTimer = null;
     $('orderCode').textContent = o.code;
-    state.notifs.unshift({ e:'📄', t:'سفارش جشن تولد ثبت شد', d:'پرداخت آزمایشی ثبت شد؛ قرارداد تیم‌ها و تخصیص مدیر جشن در جریان است.', time:'اکنون', unread:true });
+    state.notifs.unshift({ e:'📄', t:'سفارش جشن تولد ثبت شد', d:'پرداخت آزمایشی ثبت شد. جزئیات را در جشن‌های من ببینید.', time:'اکنون', unread:true });
     persistState();
     renderNotifs(); renderHome();
     renderPackage();
@@ -2309,8 +2400,8 @@ function openEvent(code) {
   const status = past ? state.past.status : o.status;
   const pill = past || status === 'تکمیل شده'
     ? '<span class="status-pill" style="background:#DFF4EC;color:#0E8A72">✓ تکمیل شده</span>'
-    : status === 'در هماهنگی'
-      ? '<span class="status-pill" style="background:#E1F5F0;color:#006C68"><i></i>در حال هماهنگی</span>'
+    : o.paid
+      ? '<span class="status-pill" style="background:#E1F5F0;color:#006C68"><i></i>پرداخت آزمایشی</span>'
       : '<span class="status-pill due91"><i></i>در انتظار پرداخت</span>';
   $('eventBody').innerHTML = `
     <div class="ev-hero">
@@ -2318,24 +2409,24 @@ function openEvent(code) {
       <div class="esp">${past ? esc(state.past.meta) : esc(`${o.city} · ${o.guestsLabel}`)+'<bdi class="code91">'+esc(o.code)+'</bdi>'}</div>
     </div>
     <div class="nextcard"><div style="font-size:20px">🔔</div>
-      <div style="flex:1"><b>${past?'جشن برگزار شد':'قدم بعدی'}</b><span>${past?'ممنون که با ما جشن گرفتی!':o.paid?'برنامه و وضعیت هماهنگی تیم‌ها رو اینجا ببین.':'پیشنهاد جشن رو بررسی کن و در صورت تأیید، به پرداخت آزمایشی برو.'}</span></div>
+      <div style="flex:1"><b>${past?'جشن برگزار شد':'قدم بعدی'}</b><span>${past?'ممنون که با ما جشن گرفتی!':o.paid?'این برنامه نمونه است و برای تیم‌ها ارسال نشده.':'پیشنهاد جشن رو بررسی کن و در صورت تأیید، به پرداخت آزمایشی برو.'}</span></div>
     </div>
     ${past ? '' : `<div class="manager-card"><div class="av">🧑‍💼</div>
       <div><div class="nm">مدیر جشن: ${esc(o.manager)}</div>
       <div class="rl">هماهنگی تیم‌های جشن</div></div>
       <button data-action="toast" data-arg="در محصول واقعی، چت مستقیم با مدیر جشن باز می‌شود">پیام</button></div>`}
-    <div class="sec" style="margin:16px 16px 10px"><h2>برنامهٔ جشن</h2></div>
+    <div class="sec" style="margin:16px 16px 10px"><h2>نمونهٔ برنامهٔ جشن</h2></div>
     <div class="card pad" style="margin:0 16px"><div class="timeline">${runOfShow(past).map(x => `
       <div class="tl ${x.st}"><div class="tl-ic">${x.st === 'done' ? '✓' : x.st === 'now' ? '•' : '○'}</div>
       <div><div class="tt">${esc(x.t)}</div><div class="td">${esc(x.d)}</div></div></div>`).join('')}</div></div>
-    <div class="sec" style="margin:16px 16px 10px"><h2>تیم‌های سفارش شما</h2><span class="tag ok">همه احرازشده</span></div>
-    <div style="padding:0 16px">${(past ? [['🎂','شیرینی‌سرای گلستان','کیک و شیرینی — اجرا تایید شد']] : o.services.map(s => [SVC_ICON[s], vendorNameOf(o, s), s + ' — قرارداد با تعهد سر وقت']))
+    <div class="sec" style="margin:16px 16px 10px"><h2>تیم‌های سفارش شما</h2><span class="tag ok">نمونه</span></div>
+    <div style="padding:0 16px">${(past ? [['🎂','شیرینی‌سرای گلستان','کیک و شیرینی — اجرا تایید شد']] : o.services.map(s => [SVC_ICON[s], vendorNameOf(o, s), s + ' — پیشنهاد آزمایشی']))
       .map(([e, n, r]) => `<div class="team-row"><div class="te2">${e}</div>
         <div style="min-width:0"><div class="tn">${esc(n)}</div><div class="tr">${esc(r)}</div></div></div>`).join('')}</div>
-    ${past ? '' : `<div class="alert ok"><b>✓</b><span>همه‌ی تیم‌ها قرارداد مستقل با جریمه‌ی تأخیر دارند؛ در حادثه، جایگزینی تضمینی با تایید شما انجام می‌شود.</span></div>`}
+    <div class="policyLinks"><button type="button" class="policyLink" data-action="policy" data-arg="cancellation">شرایط لغو</button><button type="button" class="policyLink" data-action="policy" data-arg="refund">بازپرداخت</button></div>
     <div style="padding:4px 16px 30px">
       ${o && !o.paid ? '<button id="eventPackage" class="btn btn-primary btn-block btn-sm">مشاهدهٔ پیشنهاد سفارش</button>' : ''}
-      <button class="btn btn-ghost btn-block btn-sm" data-action="toast" data-arg="پشتیبانی ۲۴/۷ — پاسخ زیر ۲ دقیقه">🆘 مشکلی پیش آمد؟ پشتیبانی</button>
+      <button class="btn btn-ghost btn-block btn-sm" data-action="toast" data-arg="پشتیبانی در این نسخه آزمایشی است.">🆘 مشکلی پیش آمد؟ پشتیبانی</button>
     </div>`;
   $('eventPackage')?.addEventListener('click', () => openOrderPackage(o));
   hist.push(curView);
@@ -2348,9 +2439,9 @@ function runOfShow(past) {
     { t:'اجرا و تأیید نهایی', d:'با رضایت شما بسته شد', st:'done' },
   ];
   return [
-    { t:'ثبت کامل سفارش', d:'پرونده‌ی شما ساخته و ظرفیت برای ۴۸ ساعت نگه داشته شد', st:'done' },
-    { t:'صدور قرارداد هر تیم', d:'با تعهد اجرای سر وقت — در جریان', st:'now' },
-    { t:'تخصیص مدیر جشن', d:'خانم صالحی — معرفی تا ۲۴ ساعت آینده', st:'now' },
+    { t:'ثبت کامل سفارش', d:'پیشنهاد آزمایشی ۴۸ ساعت اعتبار دارد', st:'done' },
+    { t:'صدور قرارداد هر تیم', d:'در نسخهٔ آزمایشی قراردادی صادر نمی‌شود', st:'now' },
+    { t:'تخصیص مدیر جشن', d:'نمونهٔ معرفی مسئول هماهنگی جشن', st:'now' },
     { t:'برنامه‌ی نهایی جشن تولد', d:'برنامهٔ اجرا با ساعت دقیق — پس از هماهنگی محل', st:'next' },
     { t:'اجرا', d:'شما فقط جشن را می‌بینید', st:'next' },
   ];

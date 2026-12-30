@@ -24,6 +24,18 @@ test('Android and web share the UI and order API, with isolated guest sessions',
   const [line] = await once(child.stdout, 'data');
   const origin = line.toString().match(/http:\/\/127\.0\.0\.1:\d+/)[0];
   const html = await readFile('index.html', 'utf8');
+  for (const topic of ['terms','cancellation','refund','privacy']) {
+    const response = await fetch(origin + '/' + topic);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('set-cookie'), null);
+    const text = await response.text();
+    const article = text.match(/<article[\s\S]*?<\/article>/)[0];
+    assert.ok(article.startsWith('<article id="' + topic + '">'));
+    assert.ok(html.includes(article));
+    assert.doesNotMatch(text, /<script/i);
+    const head = await fetch(origin + '/' + topic, {method:'HEAD'});
+    assert.equal(Number(head.headers.get('content-length')),Buffer.byteLength(text));
+  }
   const session = async path => {
     const page = await fetch(origin + path);
     assert.equal(page.status, 200);

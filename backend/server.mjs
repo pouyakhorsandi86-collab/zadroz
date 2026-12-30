@@ -1,3 +1,4 @@
+import { policyPages } from './policies.mjs';
 import { recordFailure } from './diagnostics.mjs';
 import { contentPolicy, setSecurityHeaders } from './security.mjs';
 import { createServer } from 'node:http';
@@ -11,6 +12,7 @@ const port = Number(process.env.PORT ?? defaultPort);
 const secure = environment === 'production' || process.env.ZADROOZ_SECURE_COOKIE === '1' ? '; Secure' : '';
 const html = await readFile(new URL('../index.html', import.meta.url));
 const policy = contentPolicy(html);
+const publicPolicies = policyPages(html);
 const db = openDatabase();
 const sessionPattern = new RegExp('(?:^|;\\s*)' + cookieName + '=([^;]+)');
 db.exec('CREATE TABLE IF NOT EXISTS orders (session TEXT NOT NULL, request_id TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY (session, request_id)) STRICT');
@@ -97,6 +99,12 @@ createServer(async (req, res) => {
   const cookie = (req.headers.cookie || '').match(sessionPattern)?.[1];
   const session = token.test(cookie || '') ? cookie : null;
   try {
+    if ((req.method === 'GET' || req.method === 'HEAD') && publicPolicies.has(pathname)) {
+      const page = publicPolicies.get(pathname);
+      res.writeHead(200, { 'Content-Type':'text/html; charset=utf-8', 'Content-Length':page.length });
+      res.end(req.method === 'HEAD' ? undefined : page);
+      return;
+    }
     if (req.method === 'GET' && ['/', '/index.html', '/app', '/app/'].includes(pathname)) {
       if (!session) {
         res.setHeader('Set-Cookie', cookieName + '=' + randomBytes(32).toString('hex') +
