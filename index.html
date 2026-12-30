@@ -680,7 +680,7 @@ button,input,textarea,select{font-family:inherit}
 #app .topbar :is(.icon-btn,.tb-title){color:#005652}
 #app .v-pick.on{background:#ffd166;color:#004847}
 @media(max-width:359px){#view-chat .services90{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><meta name="zadrooz-build" content="91"><style>
+</style><meta name="zadrooz-build" content="92"><style>
 /* Zadrooz customer views */
 :root{--surface:#fff;--paper:#fff6e9;--ink:#004847;--taupe:#466360;--ok:#006650;--danger:#a52742;--yellow:#ffd166;--line-soft:#e4eeeb;--sh-sm:0 3px 14px #003d3810}
 #app :is(button,input,textarea,select){font-family:Vazirmatn,Tahoma,sans-serif}
@@ -826,7 +826,154 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 #app .policyLink{color:#00625d;background:transparent;border:0;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:6px;cursor:pointer}
 #app .policyLinks{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 @media(max-width:380px){.policies nav{display:grid;grid-template-columns:1fr 1fr}.policies header{padding:10px 12px}.policies .policyText{padding:12px 14px 22px}}
-</style></head>
+</style><style>
+/* Shared visual identity */
+#app{--unified-shadow:0 3px 12px #00484709,0 1px 2px #00484705}
+#app .view:not(#view-splash){background:#fff6eb}
+#app .view .page::after{content:none!important;display:none!important}
+#app .topbar,#app #view-wizard .wiz-head{background:#fff;border-bottom:1px solid #f0e9de;box-shadow:none;backdrop-filter:none}
+#app .topbar{height:66px}
+#app .topbar .tb-title{font-size:17px;font-weight:700;color:#004847}
+#app #view-wizard .wiz-head{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:10px 16px 0;max-width:none;margin:0}
+#app .wiz-head::before{content:'سفارش جشن';grid-area:1/2;font-size:17px;font-weight:700;color:#004847}
+#app #view-wizard .wiz-progress{grid-area:2/1/3/-1;margin:0;height:4px;background:#d9eee9}
+#app #view-wizard .wiz-progress i{background:#006c68}
+#app .wiz-head .wiz-step{grid-area:1/3;color:#005e5b;background:#e2f4f0;padding:4px 12px;border-radius:12px}
+#app .topbar .icon-btn,#app #view-wizard .wiz-back{height:44px;width:44px;padding:0;background:#f0f8f6;box-shadow:none;border:0;border-radius:14px;display:grid;place-items:center;color:#006c68}
+#app #view-wizard .wiz-back{grid-area:1/1}
+#app .topbar [data-action=goBack],#app #view-wizard .wiz-back,#app .c-inputrow button.send{font-size:0!important;display:flex;align-items:center;justify-content:center;gap:0}
+#app [data-action=goBack]::before,#app .wiz-back::before,#app button.send::before{content:'';width:12px;height:12px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-4px}
+#app button.send::before{transform:rotate(-135deg);margin-left:4px}
+#app .wiz-foot:empty{display:none}
+#app .wiz-foot{border-radius:18px 18px 0 0}
+#app .wiz-q{margin-top:18px;font-size:19px}
+#app :is(.btn,.bbtn,.v-pick,.v-info,.manager-card button,#confirm90){border-radius:14px!important;font-weight:700;box-shadow:none}
+#app .btn-block,#app #confirm90{min-height:50px;font-size:15px}
+#app .btn-primary,#app .v-pick:not(.on),#app .manager-card button,#app .empty91 button,#app #confirm90{background:#006c68!important;color:white!important}
+#app .btn-ghost,#app .v-info{background:#e5f4f0!important;color:#005c58!important;border:0}
+#app .btn:disabled{background:#dce9e5!important;color:#476361!important}
+#app .sec h2,#app .cat-h1,#app .doc91{font-size:17px;font-weight:700}
+#app .sec h2::before,#app .cat-h1::before{content:'';display:inline-block;width:5px;height:16px;vertical-align:-2px;border-radius:6px;background:#ffbd3d;margin-left:8px}
+#app .sec-sub,#app .cat-note{font-size:13px!important;color:#526c69;line-height:1.85}
+#app .grid6,#app #view-chat .services90,#app .chip-row:has(>.svc-chip){gap:10px}
+#app .card,#app .menu,#app .order-card,#app .notif,#app .v-card,#app .empty91,#app .manager-card,#app .c-sum,#app .team-row{border:1px solid #efeae2;border-radius:18px;box-shadow:var(--unified-shadow)}
+#app .notif.unread{border-inline-start:4px solid #ffbf33}
+#app #view-home .svc-tile,#app #view-chat .services90 button,#app .svc-chip,#app .tile,#app #view-chat .c-chips .chip{border-radius:16px;border:1px solid #efeae2;background:#fff;color:#004847;box-shadow:var(--unified-shadow);font-size:14px!important;font-weight:600}
+#app #view-home .svc-tile,#app #view-chat .services90 button,#app .svc-chip{padding:10px 4px;min-height:110px;gap:6px;justify-content:center}
+#app :is(.svc-tile,.svc-chip,.services90) .brand3d{width:50px!important;height:50px!important;object-fit:contain}
+#app .svc-tile .stn{font-size:14px!important}
+#app #view-chat .services90 button[aria-pressed=true],#app .svc-chip.on,#app .tile.opt{background:#ebf8f4;box-shadow:inset 0 0 0 2px #006c68}
+#app .c-a{background:#006c68;color:#fff;border:0;box-shadow:none;border-radius:18px 5px 18px 18px;padding:15px;font-weight:600}
+#app #view-chat .c-a{color:white!important;background:#006c68!important}
+#app .c-chips .chip{min-height:66px}
+#app .prof-hero .pn{font-size:17px!important}
+#app .prof-hero .pp{font-size:13px!important;color:#e3f7f4!important}
+#app .empty91{margin:12px auto;max-width:440px;flex-direction:column;padding:28px 16px;text-align:center;background:#fff}
+#app .empty91 img{width:105px}
+#app .empty91 button{margin:16px auto 0;padding:10px 24px;min-height:48px}
+#app .sample91{max-width:440px;margin:10px auto;text-align:center}
+#app .policyLink{font-size:13px;text-decoration:none;border-radius:12px;padding:6px 12px;background:#e6f4f0;min-height:40px}
+#app .policyLinks{margin:10px 0}
+#app .doc91{background:#ffdb82}
+#app #view-cat .banner.alt{background:#ffd166;color:#004847;box-shadow:none}
+#app #view-cat .banner.alt :is(p,h1){color:#004847!important}
+#app #view-cat .banner.alt .bbtn{color:white;background:#006c68}
+#app #view-cat .banner.alt .banner-art img{width:100%}
+@media(min-width:950px){#app #view-wizard .wiz-head{padding-inline:30px}#app .wiz-head .wiz-step{margin-left:10px}}
+
+#app .zEmpty .arc{width:100%;position:absolute;top:0;right:0}
+#app .zEmpty .scene{position:relative;height:301px}
+#app .zEmpty .scene:before{content:'';position:absolute;inset:85px 33px 10px;background:linear-gradient(#ffdb77,#ffedbe);border-radius:50%}
+#app .zEmpty .scene:after{content:'';position:absolute;width:135px;height:14px;bottom:14px;left:71px;border-radius:50%;background:#70430022;filter:blur(3px)}
+#app .zEmpty .scene .zCake{width:173px;position:absolute;left:51px;bottom:19px;z-index:2;transform:rotate(-5deg);filter:drop-shadow(0 6px 2px #733e0717)}
+#app .zEmpty .scene .zConf{top:56px}
+#app .zEmpty .ball{position:absolute;width:38px;height:47px;border-radius:52% 48% 49% 51%/46% 46% 54% 54%;background:radial-gradient(ellipse at 30% 24%,#ffcfce,#ff7487 25%,#f34463 68%,#c2254a);top:94px;left:5px;transform:rotate(-17deg)}
+#app .zEmpty .ball:after{content:'';position:absolute;top:98%;left:50%;height:79px;width:11px;border-left:1px solid #548885;border-radius:50%}
+#app .zEmpty .ball.b1{top:144px;left:30px;background:radial-gradient(ellipse at 30% 24%,#fff6cb,#ffda62 30%,#ef9b1c);transform:scale(.72) rotate(13deg)}
+#app .zEmpty .ball.b2{top:99px;left:auto;right:8px;background:radial-gradient(ellipse at 30% 24%,#c0fff6,#39d2bc 25%,#00887d);transform:rotate(16deg) scale(1.18)}
+#app .view:not(#view-splash){background:#fff9f0}
+#app .topbar{justify-content:space-between}
+#app .topbar .tb-title{text-align:center;justify-content:center}
+#app .topbar .tb-title:last-child{margin-left:54px}
+#app .topbar .tb-title:first-child{margin-right:54px}
+#app .stepBadge,#app .zCount{background:#e6f6f1;color:#00635e;border-radius:13px;padding:6px 11px;font-size:13px;font-weight:700}
+#app .zSteps,#app #view-wizard .wiz-head .zSteps{display:flex;gap:6px;height:5px;background:none}
+#app #view-wizard .wiz-head .zSteps{margin-bottom:-11px}
+#app .zSteps i{height:5px;flex:1;border-radius:10px;background:#e6e9df}
+#app #view-wizard .wiz-head .zSteps i:not(.done):not(.current){background:#e6e9df}
+#app .zSteps i.done{background:#00877c}
+#app .zSteps i.current{background:#ffc545}
+#app #view-chat .zQuestion,#app .prof-hero,#app .ev-hero{background:linear-gradient(115deg,#00877c,#00534f)!important;border-radius:24px;color:white;box-shadow:0 6px 14px #006c681a}
+#app #view-chat .zQuestion,#app .zHero{width:100%;max-width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px;gap:8px;position:relative;overflow:hidden;line-height:1.65}
+#app .zQuestion:before,#app .zHero:before{content:'';position:absolute;width:170px;height:170px;left:-39px;top:-45px;border-radius:100%;background:#ffffff15;box-shadow:0 0 0 16px #ffffff0b,0 0 0 34px #ffffff07}
+#app .zQuestion b,#app .zHero b{display:block;font-size:18px}
+#app .zQuestion small{color:#ffdc84;font-weight:700}
+#app .zQuestion .zCake{width:clamp(72px,25vw,100px);filter:drop-shadow(0 6px 3px #00383244)}
+#app .zConf{position:absolute;inset:0;pointer-events:none}
+#app .zConf i{position:absolute;font:bold 12px Arial}
+#app .zQuestion .zConf{width:125px;right:auto}
+#app .zHeading{color:#004847;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700}
+#app .zHeading small{font-size:13px;color:#51716d;font-weight:500}
+#app .zArt{display:grid;place-items:center;width:64px;height:64px;border-radius:50%}
+#app .zArt svg{width:58px;height:58px;filter:drop-shadow(0 3px 2px #61241f13)}
+#app #view-chat .zTypes .chip,#app .zTypes .tile{position:relative;flex-direction:column;gap:8px;font-size:15px!important;min-height:124px;border-radius:21px}
+#app .zTypes button:before{content:'‹';direction:ltr;position:absolute;left:12px;top:10px;color:#61958f;font:bold 20px Arial}
+#app #view-chat .zTypes .chip:last-child,#app .zTypes .tile:last-child{grid-column:1/-1;flex-direction:row;min-height:46px;padding:8px}
+#app #view-chat .zServices.c-a{background:none!important;box-shadow:none;border:none;max-width:100%;padding:0;width:100%}
+#app .zHero,#app .doc91,#app #view-home .banner{background:linear-gradient(105deg,#ffcc59,#ffe49b);color:#004847}
+#app .zHero{border-radius:22px;margin:0 0 13px}
+#app .zHero .zCake{width:65px}
+#app .zHero span{font-size:13px}
+#app #wizBody>.zHero{margin-top:20px}
+#app #wizBody>.zHeading{margin-bottom:12px}
+#app .zHint{text-align:center;font-size:13px;color:#486560;margin:0 0 8px}
+#app #view-chat .services90,#app .chip-row:has(>.svc-chip){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app #view-chat .services90 button,#app .svc-chip{position:relative;border-radius:20px;min-height:114px;gap:4px;padding:9px 4px;font-size:13px!important}
+#app :is(.svc-tile,.svc-chip,.services90) .brand3d{width:62px!important;height:62px!important;border-radius:50%}
+#app #view-chat .services90 button{min-height:106px;padding:6px 4px}
+#app .services90 button:before,#app .svc-chip:before{content:'';position:absolute;right:9px;top:9px;border:1.5px solid #dbe9e4;border-radius:50%;width:19px;height:19px;line-height:17px;font-size:13px}
+#app #view-chat .services90 button[aria-pressed=true]:before,#app .svc-chip.on:before{content:'✓';background:#00756d;color:white;border-color:transparent}
+#app .zEmpty{max-width:430px;text-align:center;position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(#fff1c8,white 62%);border:1px solid #f3e8d3;box-shadow:0 8px 18px #65470009;padding:0 18px 22px;margin:0 auto}
+#app .zEmpty .scene{width:275px;direction:ltr;margin:auto}
+#app .zEmpty h2{margin:13px 0 6px;font-size:21px}
+#app .zEmpty p{margin:0 0 22px;color:#526e6a;font-size:14px;line-height:2}
+#app .sample91 summary{display:flex;gap:10px;align-items:center;background:white;padding:14px;border-radius:16px;border:1px solid #f4eadd;font-size:14px}
+#app .sample91 summary:after{content:'‹';direction:ltr;margin-right:auto;font:bold 20px Arial}
+#app .sample91[open] summary:after{transform:rotate(-90deg)}
+#app .sample91 .order-card{text-align:right}
+#app .btn.btn-primary,#app #confirm90,#app .v-pick:not(.on){background:linear-gradient(110deg,#007c74,#00625e)!important;border-radius:16px!important;box-shadow:0 5px 10px #006c6812}
+#app .btn.btn-primary:disabled{background:#dce9e5!important}
+#app .tabbar{bottom:0;width:100%;max-width:720px;border-radius:0;box-shadow:0 -5px 14px #00302c05;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:white}
+#app .tabbar .tb{font-size:12px;min-height:54px;justify-content:center}
+#app .tabbar .tb.act{background:#ffdb80;border-radius:17px;box-shadow:none}
+#app #view-chat .chat-body{padding-bottom:180px;padding-top:16px}
+#app .c-inputrow{bottom:calc(85px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:688px;border:1px solid #e6e9df;border-radius:18px;padding:6px 13px 6px 6px;box-shadow:0 0 0 9px #fff9f0}
+#app .c-inputrow input{background:none;border:0;padding:6px}
+#app .c-inputrow button.send{background:#006c68;border-radius:14px}
+#app #view-chat .c-inputrow button.send:before{transform:rotate(-135deg)}
+#app .c-inputrow:has(input:focus){border-color:#00877c}
+#app .prof-stats .ps,#app .auto-steps,#app .sheet,#app .pkg-hero{box-shadow:var(--unified-shadow)}
+#app .mi .mic,#app .n-ic{border-radius:14px}
+#app .sheet{border-radius:26px 26px 0 0}
+#app .v-card.sel,#app .chip.on{border-color:#00756d;background:#effbf6}
+@media(min-width:600px){
+ #app #view-chat .services90,#app .chip-row:has(>.svc-chip){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app #view-chat .zTypes,#app .tile-grid.zTypes{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1024px){
+ #app .c-inputrow{bottom:16px;width:min(680px,calc(100vw - 380px))}
+ #app #view-chat .chat-body{padding-bottom:110px}
+ #app .zEmpty .scene{margin-top:18px}
+ #app .sheet{border-radius:26px}
+}
+@media(max-width:350px){
+ #app .zEmpty{padding-inline:6px}
+ #app .zHero{padding:12px}
+ #app .tabbar .tb{font-size:11px}
+ #app .zHero b,#app .zQuestion b{font-size:16px}
+}
+</style>
+</head>
 <body>
 <div id="app">
 
@@ -976,12 +1123,12 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 <section class="view" id="view-chat">
   <div class="topbar">
     <button class="icon-btn" aria-label="بازگشت" data-action="goBack">→</button>
-    <div class="tb-title"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjMwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyZWQiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZjg2OTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjQ0NWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3JlYW0iIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZWRjNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMjEwIiByeD0iNjYiIHJ5PSI3IiBmaWxsPSIjYmM3YzEzIiBvcGFjaXR5PSIuMjMiLz4KPHBhdGggZmlsbD0iI2ZmZmRmNCIgZD0iTTM3IDUwcTIgMTMgMTMgMTQtMTEgMi0xMyAxNC0yLTEyLTEzLTE0IDExLTIgMTMtMTRNMTk4IDEwMHExIDggOSA5LTggMS05IDEwLTEtOS05LTEwIDgtMSA5LTkiLz4KPGcgc3Ryb2tlPSIjMDA0ODQ3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik05NCAxNzVxMyAxOS05IDI5bTU4LTI5IDExIDI4Ii8+PHBhdGggZmlsbD0iIzAwODM3YyIgZD0iTTk0IDIwN0g3MXEtMS0xNCAxOS0xMFpNMTQ3IDIwN2gyM3EwLTEzLTE5LTEwWiIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNiAxMjAgMTM1KSI+CjxwYXRoIGQ9Ik01OSAxNDVRMjggMTUxIDIyIDEwN00xODAgMTQ0UTIwNSAxNTggMjE4IDEyOSIvPgo8cGF0aCBmaWxsPSIjZmZmOWVkIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yOSAxMTJRMTAgMTE2IDkgOTZxMC02IDctMS00LTE1IDQtMTBsNSAxMXE5LTEzIDggMFogTTIxMiAxMzRxLTctMTkgMC0xOWw1IDdxNi0xOSAxMC04bC0xIDhxMTItOCA3IDMtNyAxMi0yMSA5WiIvPgo8cGF0aCBmaWxsPSIjMDA4NTdlIiBkPSJNODAgODkgMTA4IDE0bDQ1IDcxWiIvPjxwYXRoIHN0cm9rZT0iI2ZmZjllOCIgc3Ryb2tlLXdpZHRoPSI4IiBkPSJNOTkgNDhsMTktN005MyA2OWwzNi0xMCIvPjxjaXJjbGUgZmlsbD0iI2ZmNTM2NCIgY3g9IjEwOCIgY3k9IjE2IiByPSIxMCIvPgo8cmVjdCB4PSI1MiIgeT0iODQiIHdpZHRoPSIxMzYiIGhlaWdodD0iOTUiIHJ4PSIyMCIgZmlsbD0idXJsKCNjcmVhbSkiLz4KPHBhdGggZmlsbD0idXJsKCNyZWQpIiBkPSJNNTIgMTEyUTQ2IDc1IDg0IDc1SDE1NVExOTIgNzUgMTg4IDExMFExODQgMTI0IDE3MSAxMTRRMTYzIDEwMyAxNTQgMTEyUTE0MyAxMjQgMTMzIDExMlExMjUgMTAzIDExNiAxMTVRMTA1IDEyNiA5NSAxMTJRODggMTAzIDgwIDExNFE2OSAxMjcgNTIgMTEyWiIvPgo8cGF0aCBzdHJva2U9IiNmZmY5ZWQiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTY5IDk0bDYtNG00NiA0IDctNW0zMyA1IDYgMyIvPjxwYXRoIHN0cm9rZT0iI2ZmZDE2NiIgZD0iTTk0IDkxbDcgNW00Mi04IDMgNiIvPgo8ZyBmaWxsPSIjMDAzZjQwIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI5MyIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTMzIiByPSIyLjYiIGZpbGw9IndoaXRlIi8+PGVsbGlwc2UgY3g9IjE0OCIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMyIgcj0iMi42IiBmaWxsPSJ3aGl0ZSIvPjxnIGZpbGw9IiNmZjg5OTEiPjxlbGxpcHNlIGN4PSI3OSIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PGVsbGlwc2UgY3g9IjE2MiIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PC9nPjwvZz4KPHBhdGggZmlsbD0iI2ZmNjM3NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTA5IDE0M1ExMjEgMTQ4IDEzMiAxNDNRMTI5IDE1OSAxMjAgMTU4UTExMSAxNTcgMTA5IDE0M1oiLz4KPHJlY3QgeD0iNDUiIHk9IjE2OCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMwMDk1OGMiLz4KPHBhdGggZmlsbD0iI2ZmNTM2NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTIwIDE3N3EtMzEtMjQtMjUgOCAxIDExIDI1LTIgMjcgMTUgMjUtNS0xLTE2LTI1LTFaIi8+PGNpcmNsZSBmaWxsPSIjZmZkMTY2IiBzdHJva2Utd2lkdGg9IjMiIGN4PSIxMjAiIGN5PSIxODAiIHI9IjciLz4KPC9nPjwvZz48L3N2Zz4=" alt="">دستیار زادروز</div>
-    <span class="tag ok" style="flex-shrink:0">● آنلاین</span>
+    <div class="tb-title">دستیار زادروز</div>
+    <span class="stepBadge" id="chatStep"></span>
   </div>
   <div class="chat-body" id="chatBody" aria-live="polite"></div>
   <div class="c-inputrow">
-    <input id="chatInput" maxlength="150" placeholder="پیام‌تان را بنویسید…" autocomplete="off">
+    <input id="chatInput" maxlength="150" placeholder="یا خودت برام بنویس…" autocomplete="off">
     <button class="send" data-action="chatSendText" aria-label="ارسال پیام">←</button>
   </div>
 </section>
@@ -989,8 +1136,8 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 <!-- ═══════ WIZARD (۴ قدم) ═══════ -->
 <section class="view" id="view-wizard">
   <div class="wiz-head">
-    <button class="wiz-back" data-action="wizBack">→ برگشت</button>
-    <div class="wiz-progress"><i id="wizProg" style="width:20%"></i></div>
+    <button class="wiz-back" aria-label="بازگشت" data-action="wizBack">→</button>
+    <div class="wiz-progress zSteps" id="wizProg"></div>
     <div class="wiz-step" id="wizStep">قدم ۱ از ۴</div>
   </div>
   <div class="page" style="padding-top:4px">
@@ -1247,7 +1394,7 @@ const CATS = [
 ];
 /* انواع جشن تولد — جایگزین انتخاب «نوع مراسم» در ویزارد و دستیار (فیلد ADD) */
 const BDAY_TYPES = [
-  ['تولد کودک', '🎈'], ['تولد بزرگسال', '🥂'], ['تولد سالمند', '🎂'], ['قند و شیر نوزاد', '👶'],
+  ['تولد کودک', '🎈'], ['تولد بزرگسال', '🥂'], ['تولد سالمند', '🎂'], ['جشن سورپرایزی', '🎁'], ['قند و شیر نوزاد', '👶'],
 ];
 /* سبک و تم جشن — پرسش جدید دستیار طبق دستور §۷.۲ (فیلد ADD) */
 const STYLES = [
@@ -1473,7 +1620,7 @@ function showView(v) {
   window.scrollTo({ top: 0 });
   updateTabbar(v);
 }
-const TABS = ['home','events','profile'];
+const TABS = ['home','chat','events','profile'];
 function updateTabbar(v) {
   const t = $('tabbar');
   if (t) {
@@ -1658,6 +1805,21 @@ window.addEventListener('load', () => {
 });
 
 /* ═══ home — پلتفرم هوشمند برگزاری تولد ═══ */
+const brandCake = `<img class="zCake" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjMwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyZWQiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZjg2OTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjQ0NWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3JlYW0iIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZWRjNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMjEwIiByeD0iNjYiIHJ5PSI3IiBmaWxsPSIjYmM3YzEzIiBvcGFjaXR5PSIuMjMiLz4KPHBhdGggZmlsbD0iI2ZmZmRmNCIgZD0iTTM3IDUwcTIgMTMgMTMgMTQtMTEgMi0xMyAxNC0yLTEyLTEzLTE0IDExLTIgMTMtMTRNMTk4IDEwMHExIDggOSA5LTggMS05IDEwLTEtOS05LTEwIDgtMSA5LTkiLz4KPGcgc3Ryb2tlPSIjMDA0ODQ3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik05NCAxNzVxMyAxOS05IDI5bTU4LTI5IDExIDI4Ii8+PHBhdGggZmlsbD0iIzAwODM3YyIgZD0iTTk0IDIwN0g3MXEtMS0xNCAxOS0xMFpNMTQ3IDIwN2gyM3EwLTEzLTE5LTEwWiIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNiAxMjAgMTM1KSI+CjxwYXRoIGQ9Ik01OSAxNDVRMjggMTUxIDIyIDEwN00xODAgMTQ0UTIwNSAxNTggMjE4IDEyOSIvPgo8cGF0aCBmaWxsPSIjZmZmOWVkIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yOSAxMTJRMTAgMTE2IDkgOTZxMC02IDctMS00LTE1IDQtMTBsNSAxMXE5LTEzIDggMFogTTIxMiAxMzRxLTctMTkgMC0xOWw1IDdxNi0xOSAxMC04bC0xIDhxMTItOCA3IDMtNyAxMi0yMSA5WiIvPgo8cGF0aCBmaWxsPSIjMDA4NTdlIiBkPSJNODAgODkgMTA4IDE0bDQ1IDcxWiIvPjxwYXRoIHN0cm9rZT0iI2ZmZjllOCIgc3Ryb2tlLXdpZHRoPSI4IiBkPSJNOTkgNDhsMTktN005MyA2OWwzNi0xMCIvPjxjaXJjbGUgZmlsbD0iI2ZmNTM2NCIgY3g9IjEwOCIgY3k9IjE2IiByPSIxMCIvPgo8cmVjdCB4PSI1MiIgeT0iODQiIHdpZHRoPSIxMzYiIGhlaWdodD0iOTUiIHJ4PSIyMCIgZmlsbD0idXJsKCNjcmVhbSkiLz4KPHBhdGggZmlsbD0idXJsKCNyZWQpIiBkPSJNNTIgMTEyUTQ2IDc1IDg0IDc1SDE1NVExOTIgNzUgMTg4IDExMFExODQgMTI0IDE3MSAxMTRRMTYzIDEwMyAxNTQgMTEyUTE0MyAxMjQgMTMzIDExMlExMjUgMTAzIDExNiAxMTVRMTA1IDEyNiA5NSAxMTJRODggMTAzIDgwIDExNFE2OSAxMjcgNTIgMTEyWiIvPgo8cGF0aCBzdHJva2U9IiNmZmY5ZWQiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTY5IDk0bDYtNG00NiA0IDctNW0zMyA1IDYgMyIvPjxwYXRoIHN0cm9rZT0iI2ZmZDE2NiIgZD0iTTk0IDkxbDcgNW00Mi04IDMgNiIvPgo8ZyBmaWxsPSIjMDAzZjQwIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI5MyIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTMzIiByPSIyLjYiIGZpbGw9IndoaXRlIi8+PGVsbGlwc2UgY3g9IjE0OCIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMyIgcj0iMi42IiBmaWxsPSJ3aGl0ZSIvPjxnIGZpbGw9IiNmZjg5OTEiPjxlbGxpcHNlIGN4PSI3OSIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PGVsbGlwc2UgY3g9IjE2MiIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PC9nPjwvZz4KPHBhdGggZmlsbD0iI2ZmNjM3NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTA5IDE0M1ExMjEgMTQ4IDEzMiAxNDNRMTI5IDE1OSAxMjAgMTU4UTExMSAxNTcgMTA5IDE0M1oiLz4KPHJlY3QgeD0iNDUiIHk9IjE2OCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMwMDk1OGMiLz4KPHBhdGggZmlsbD0iI2ZmNTM2NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTIwIDE3N3EtMzEtMjQtMjUgOCAxIDExIDI1LTIgMjcgMTUgMjUtNS0xLTE2LTI1LTFaIi8+PGNpcmNsZSBmaWxsPSIjZmZkMTY2IiBzdHJva2Utd2lkdGg9IjMiIGN4PSIxMjAiIGN5PSIxODAiIHI9IjciLz4KPC9nPjwvZz48L3N2Zz4=">`;
+const partyDots = `<div class="zConf" aria-hidden="true"><i style="left:7%;top:21%;color:#ff637c;transform:rotate(0deg)">✦</i><i style="left:26%;top:9%;color:#ffc634;transform:rotate(36deg)">●</i><i style="left:69%;top:16%;color:#30c8aa;transform:rotate(72deg)">❯</i><i style="left:86%;top:29%;color:#ffa356;transform:rotate(108deg)">✦</i><i style="left:13%;top:63%;color:#ff637c;transform:rotate(144deg)">✦</i><i style="left:92%;top:70%;color:#ffc634;transform:rotate(180deg)">●</i><i style="left:32%;top:85%;color:#30c8aa;transform:rotate(216deg)">❯</i><i style="left:76%;top:81%;color:#ffa356;transform:rotate(252deg)">✦</i><i style="left:54%;top:6%;color:#ff637c;transform:rotate(288deg)">✦</i><i style="left:18%;top:38%;color:#ffc634;transform:rotate(324deg)">●</i><i style="left:95%;top:45%;color:#30c8aa;transform:rotate(360deg)">❯</i><i style="left:6%;top:82%;color:#ffa356;transform:rotate(396deg)">✦</i></div>`;
+const partyArt = [
+  `<span class="zArt" aria-hidden="true" style="background:#fff1c8"><svg viewBox="0 0 64 64"><g stroke="#005852" stroke-width="1.8"><path d="M14 29L33 58L48 28M32 21L33 58" fill="none"/><ellipse cx="16" cy="26" rx="11" ry="14" fill="#ff7586"/><ellipse cx="47" cy="26" rx="11" ry="14" fill="#ffc852"/><ellipse cx="31" cy="18" rx="12" ry="15" fill="#40c9ab"/></g><path stroke="white" stroke-width="3" stroke-linecap="round" d="M10 23l1 -3M25 14l2 -4M50 20l2 3"/></svg></span>`,
+  `<span class="zArt" aria-hidden="true" style="background:#d9f7ef"><svg viewBox="0 0 64 64"><g stroke="#005852" stroke-width="2.2" stroke-linejoin="round"><path d="M6 57L20 20L43 43Z" fill="#ffd166"/><path d="M18 26L36 46L26 49L14 37Z" fill="#fc6477"/><path d="M28 22Q40 2 26 6M41 35Q64 24 56 41M36 28L49 14" fill="none"/><path d="M44 4l4 5 7 -2 -2 7 5 4 -8 1 -3 6 -3 -7 -6 -3 6 -3Z" fill="#37cead"/></g><circle cx="13" cy="12" r="3" fill="#ff6680"/><circle cx="54" cy="51" r="3" fill="#ffc834"/></svg></span>`,
+  `<span class="zArt" aria-hidden="true" style="background:#ffede7"><svg viewBox="0 0 64 64"><g stroke="#005852" stroke-width="2" stroke-linejoin="round"><path fill="#ffc74e" d="M10 29h44v22H10z"/><path fill="#ff7785" d="M9 37V26Q9 20 15 20H49Q55 20 55 26V36Q49 42 44 35Q38 30 33 40Q26 46 21 35Q15 42 9 37Z"/><path d="M5 52H59M32 20V10M21 20V13M43 20V13" stroke-width="3" stroke-linecap="round"/></g><g fill="#ffad25"><circle cx="32" cy="6" r="3"/><circle cx="21" cy="9" r="3"/><circle cx="43" cy="9" r="3"/></g></svg></span>`,
+  `<span class="zArt" aria-hidden="true" style="background:#fff4d8"><svg viewBox="0 0 64 64"><g stroke="#005852" stroke-width="2" stroke-linejoin="round"><path fill="#ff7080" d="M10 24h44v31H10z"/><path fill="#ffd166" d="M7 19h50v11H7zM27 19h10v36H27z"/><path fill="#48d2b4" d="M32 19C3 22 15 -8 32 19C50 -7 60 23 32 19Z"/></g></svg></span>`
+];
+function stageBar(step) {
+  return Array.from({length:4},(_,i)=>`<i class="${i<step?'done':i===step?'current':''}"></i>`).join('');
+}
+function serviceIntro(count) {
+  return `<div class="zHero"><div><b>چه خدماتی لازم داری؟</b><span>هر چندتا که دوست داری انتخاب کن.</span></div>${brandCake}</div>
+    <div class="zHeading">خدمات جشن<span class="zCount" aria-live="polite">${fa(count)} انتخاب</span></div>`;
+}
 function noOrders91(){
  return '<div class="empty91"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjMwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyZWQiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZjg2OTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjQ0NWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3JlYW0iIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZWRjNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMjEwIiByeD0iNjYiIHJ5PSI3IiBmaWxsPSIjYmM3YzEzIiBvcGFjaXR5PSIuMjMiLz4KPHBhdGggZmlsbD0iI2ZmZmRmNCIgZD0iTTM3IDUwcTIgMTMgMTMgMTQtMTEgMi0xMyAxNC0yLTEyLTEzLTE0IDExLTIgMTMtMTRNMTk4IDEwMHExIDggOSA5LTggMS05IDEwLTEtOS05LTEwIDgtMSA5LTkiLz4KPGcgc3Ryb2tlPSIjMDA0ODQ3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik05NCAxNzVxMyAxOS05IDI5bTU4LTI5IDExIDI4Ii8+PHBhdGggZmlsbD0iIzAwODM3YyIgZD0iTTk0IDIwN0g3MXEtMS0xNCAxOS0xMFpNMTQ3IDIwN2gyM3EwLTEzLTE5LTEwWiIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNiAxMjAgMTM1KSI+CjxwYXRoIGQ9Ik01OSAxNDVRMjggMTUxIDIyIDEwN00xODAgMTQ0UTIwNSAxNTggMjE4IDEyOSIvPgo8cGF0aCBmaWxsPSIjZmZmOWVkIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yOSAxMTJRMTAgMTE2IDkgOTZxMC02IDctMS00LTE1IDQtMTBsNSAxMXE5LTEzIDggMFogTTIxMiAxMzRxLTctMTkgMC0xOWw1IDdxNi0xOSAxMC04bC0xIDhxMTItOCA3IDMtNyAxMi0yMSA5WiIvPgo8cGF0aCBmaWxsPSIjMDA4NTdlIiBkPSJNODAgODkgMTA4IDE0bDQ1IDcxWiIvPjxwYXRoIHN0cm9rZT0iI2ZmZjllOCIgc3Ryb2tlLXdpZHRoPSI4IiBkPSJNOTkgNDhsMTktN005MyA2OWwzNi0xMCIvPjxjaXJjbGUgZmlsbD0iI2ZmNTM2NCIgY3g9IjEwOCIgY3k9IjE2IiByPSIxMCIvPgo8cmVjdCB4PSI1MiIgeT0iODQiIHdpZHRoPSIxMzYiIGhlaWdodD0iOTUiIHJ4PSIyMCIgZmlsbD0idXJsKCNjcmVhbSkiLz4KPHBhdGggZmlsbD0idXJsKCNyZWQpIiBkPSJNNTIgMTEyUTQ2IDc1IDg0IDc1SDE1NVExOTIgNzUgMTg4IDExMFExODQgMTI0IDE3MSAxMTRRMTYzIDEwMyAxNTQgMTEyUTE0MyAxMjQgMTMzIDExMlExMjUgMTAzIDExNiAxMTVRMTA1IDEyNiA5NSAxMTJRODggMTAzIDgwIDExNFE2OSAxMjcgNTIgMTEyWiIvPgo8cGF0aCBzdHJva2U9IiNmZmY5ZWQiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTY5IDk0bDYtNG00NiA0IDctNW0zMyA1IDYgMyIvPjxwYXRoIHN0cm9rZT0iI2ZmZDE2NiIgZD0iTTk0IDkxbDcgNW00Mi04IDMgNiIvPgo8ZyBmaWxsPSIjMDAzZjQwIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI5MyIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTMzIiByPSIyLjYiIGZpbGw9IndoaXRlIi8+PGVsbGlwc2UgY3g9IjE0OCIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMyIgcj0iMi42IiBmaWxsPSJ3aGl0ZSIvPjxnIGZpbGw9IiNmZjg5OTEiPjxlbGxpcHNlIGN4PSI3OSIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PGVsbGlwc2UgY3g9IjE2MiIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PC9nPjwvZz4KPHBhdGggZmlsbD0iI2ZmNjM3NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTA5IDE0M1ExMjEgMTQ4IDEzMiAxNDNRMTI5IDE1OSAxMjAgMTU4UTExMSAxNTcgMTA5IDE0M1oiLz4KPHJlY3QgeD0iNDUiIHk9IjE2OCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMwMDk1OGMiLz4KPHBhdGggZmlsbD0iI2ZmNTM2NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTIwIDE3N3EtMzEtMjQtMjUgOCAxIDExIDI1LTIgMjcgMTUgMjUtNS0xLTE2LTI1LTFaIi8+PGNpcmNsZSBmaWxsPSIjZmZkMTY2IiBzdHJva2Utd2lkdGg9IjMiIGN4PSIxMjAiIGN5PSIxODAiIHI9IjciLz4KPC9nPjwvZz48L3N2Zz4="><div>هنوز سفارشی نداری<button class="btn btn-ghost" data-action="openChat">شروع جشن تازه</button></div></div>';
 }
@@ -1843,13 +2005,13 @@ function catDefault() {
 
 /* ═══ چت دستیار هوشمند زادروز — تخصصی جشن تولد (§۷.۲: نوع، زمان، شهر، مهمان، بودجه، سبک و تم) ═══ */
 const CHAT_STAGES = [
-  { key:'btype', q:'سلام! 👋 من دستیار هوشمند زادروز هستم. چه جشن تولدی در فکرتان است؟', opts: BDAY_TYPES.map(([n, e]) => [n, e]) },
+  { key:'btype', q:'قراره برای کی جشن بگیریم؟', opts: BDAY_TYPES.map(([n, e]) => [n, e]) },
   { key:'when', q:'عالی! تقریباً کی می‌خواهید برگزار شود؟', opts: WHEN.map(([n, e]) => [n, e]) },
   { key:'city', q:'کجا برگزار می‌شود؟', opts: CITIES.map(c => [c, '📍']) },
   { key:'guests', q:'حدوداً چند مهمان دارید؟ دقیق بودنش مهم نیست 🙂', opts: GUESTS.map(g => [g, '👥']).concat([['مطمئن نیستم — بعداً', '🤷']]) },
   { key:'budget', q:'و بودجه؟ پیشنهاد سیستم را حساب کنم یا عدد مشخصی دارید؟', opts: BUDGETS.map(([b, e]) => [b, e]) },
   { key:'style', q:'چه سبک و تمی برای جشن دوست دارید؟', opts: STYLES.map(([n, e]) => [n, e]) },
-  {key:'services',q:'چه خدماتی برای جشن می‌خواهید؟',opts:SVC_META.map(([n])=>[n,''])},
+  {key:'services',q:'چه خدماتی لازم داری؟',opts:SVC_META.map(([n])=>[n,''])},
 ];
 function toggleChatService90(i){
  const c=state.chat;
@@ -1858,7 +2020,7 @@ function toggleChatService90(i){
  c.chosen=list.includes(item)?list.filter(x=>x!==item):[...list,item];
  const button=document.getElementById('service90-'+i);
  button.setAttribute('aria-pressed',String(c.chosen.includes(item)));
- $('confirm90').textContent='تأیید خدمات ('+fa(c.chosen.length)+')';
+ $('chatBody').querySelector('.zCount').textContent=fa(c.chosen.length)+' انتخاب';
 }
 function confirmChat90(){
  const c=state.chat;
@@ -1875,16 +2037,19 @@ function openChat() {
 function chatStage() { return CHAT_STAGES[state.chat.stage]; }
 function renderChat() {
   const c = state.chat, body = $('chatBody');
-  let html = `<div class="meter90" role="progressbar" aria-label="پیشرفت جشن" aria-valuenow="${c.stage}" aria-valuemin="0" aria-valuemax="${CHAT_STAGES.length}"><span style="width:${100*c.stage/CHAT_STAGES.length}%"></span></div>`;
+  const group = [0,1,1,2,2,2,3,4][c.stage];
+  $('chatStep').textContent = group === 4 ? 'مرور' : fa(group+1)+' از ۴';
+  let html = `<div class="zSteps" role="progressbar" aria-label="پیشرفت جشن" aria-valuenow="${c.stage}" aria-valuemin="0" aria-valuemax="${CHAT_STAGES.length}">${stageBar(group)}</div>`;
   if (c.stage < CHAT_STAGES.length) {
     const st = chatStage();
     if (c.typing) html += `<div class="c-typing"><i></i><i></i><i></i></div>`;
     else if(st.key==='services'){
-     html+=`<div class="c-msg c-a">${esc(st.q)}</div><div class="services90">${SVC_META.map(([n],i)=>`<button id="service90-${i}" aria-pressed="${!!c.chosen?.includes(n)}" data-action="toggleChatService90" data-arg="${esc(i)}">${serviceArt90[n]}${esc(n)}</button>`).join('')}</div><button class="btn btn-primary" id="confirm90" data-action="confirmChat90">تأیید خدمات (${fa(c.chosen?.length||0)})</button>`;
+     html+=`<div class="zServices c-a">${serviceIntro(c.chosen?.length || 0)}</div><div class="services90">${SVC_META.map(([n],i)=>`<button id="service90-${i}" aria-pressed="${!!c.chosen?.includes(n)}" data-action="toggleChatService90" data-arg="${esc(i)}">${serviceArt90[n]}${esc(n)}</button>`).join('')}</div><button class="btn btn-primary" id="confirm90" data-action="confirmChat90">بررسی سفارش ←</button>`;
     }
-    else html += `<div class="c-msg c-a">${esc(st.q)}</div>
-      <div class="c-msg c-chips">${st.opts.map(([v, e]) =>
-        `<button class="chip" data-action="chatPick" data-arg="${esc(v)}" data-extra="${esc(e)}">${e} ${v}</button>`).join('')}</div>`;
+    else html += `<div class="c-msg c-a zQuestion"><div>${c.stage===0?'<small>سلام، خوش اومدی!</small>':''}<b>${esc(st.q)}</b></div>${brandCake}${partyDots}</div>
+      ${c.stage===0?'<div class="zHeading">نوع جشن<small>یک گزینه رو انتخاب کن</small></div>':''}
+      <div class="c-msg c-chips ${c.stage===0?'zTypes':''}">${st.opts.map(([v, e],i) =>
+        `<button class="chip" data-action="chatPick" data-arg="${esc(v)}" data-extra="${esc(e)}">${c.stage===0 ? partyArt[i]||e : e} ${esc(v)}</button>`).join('')}</div>`;
   } else {
     const a = c.ans;
     html += `<div class="c-msg c-a">خلاصهٔ جشن رو بررسی کن.</div>
@@ -1989,7 +2154,7 @@ function vsStartOrder(svc, vi) {
 
 /* ═══ wizard — ۴ قدم، هر صفحه یک تصمیم ═══ */
 const STEP_LABELS = ['قدم ۱ از ۴','قدم ۲ از ۴','قدم ۳ از ۴','قدم ۴ از ۴','تأیید نهایی'];
-const STEP_PROG = [20, 40, 60, 80, 100];
+
 function startWizard() {
   state.wiz = { step: 0, type: 'تولد', btype: null, when: null, city: null, guests: null, budget: 'پیشنهاد سیستم',
     services: null, vendorSel: state.pendingVendor || {} };
@@ -2011,7 +2176,7 @@ function wizContinue() {
 }
 function renderWiz() {
   const w = state.wiz;
-  $('wizProg').style.width = STEP_PROG[w.step] + '%';
+  $('wizProg').innerHTML = stageBar(w.step);
   $('wizStep').textContent = STEP_LABELS[w.step];
   const foot = $('wizFoot');
   if (w.step === 0) {
@@ -2020,8 +2185,8 @@ function renderWiz() {
       <div class="wiz-q">چه جشن تولدی است؟</div>
       <div class="wiz-hint">نوع جشن تولد را انتخاب کنید — بقیه را ما از همین می‌سازیم.</div>
       ${vs.length ? `<div class="smart-note">✦ <span>تیم انتخابی شما (${esc(VENDORS[vs[0]][w.vendorSel[vs[0]]].n)}) حفظ می‌شود و در پیشنهاد نهایی قرار می‌گیرد.</span></div>` : ''}
-      <div class="tile-grid">${BDAY_TYPES.map(([t, e]) =>
-        `<button class="tile ${w.btype === t ? 'opt' : ''}" data-action="pickBType" data-arg="${esc(t)}"><span class="te">${e}</span>${t}</button>`).join('')}</div>`;
+      <div class="tile-grid zTypes">${BDAY_TYPES.map(([t, e],i) =>
+        `<button class="tile ${w.btype === t ? 'opt' : ''}" data-action="pickBType" data-arg="${esc(t)}">${partyArt[i]||e}${t}</button>`).join('')}</div>`;
     foot.innerHTML = '';
   }
   if (w.step === 1) {
@@ -2053,11 +2218,10 @@ function renderWiz() {
     const def = DEFAULTS_BY_TYPE[w.type] || [];
     if (!w.services) w.services = [...def];
     $('wizBody').innerHTML = `
-      <div class="wiz-q">چه خدماتی لازم دارید؟</div>
-      <div class="smart-note">✦ <span>بر اساس <b>جشن تولد${w.btype ? ' (' + esc(w.btype) + ')' : ''}</b>، این‌ها را برای شما انتخاب کردیم — همان‌ها که برای تولد ضروری‌اند. هر کدام را نخواهید، روشن کنید تا حذف شود؛ بعداً هم می‌شود اضافه کرد.</span></div>
+      ${serviceIntro(w.services.length)}
       <div class="chip-row">${SVC_META.map(([n, e]) =>
-        `<button class="svc-chip ${w.services.includes(n) ? 'on' : ''}" data-action="toggleSvc" data-arg="${esc(n)}"><span class="sce">${serviceArt90[n]||e}</span>${n}</button>`).join('')}</div>`;
-    foot.innerHTML = footBtn(true, 'ادامه به تأیید نهایی');
+        `<button class="svc-chip ${w.services.includes(n) ? 'on' : ''}" aria-pressed="${w.services.includes(n)}" data-action="toggleSvc" data-arg="${esc(n)}"><span class="sce">${serviceArt90[n]||e}</span>${n}</button>`).join('')}</div>`;
+    foot.innerHTML = '<p class="zHint">قبل از ثبت سفارش می‌تونی انتخاب‌هات رو تغییر بدی.</p>' + footBtn(true, 'بررسی سفارش');
   }
   if (w.step === 4) renderSummary();
   window.scrollTo({ top: 0 });
@@ -2075,6 +2239,8 @@ function toggleSvc(n, el) {
   const w = state.wiz, i = w.services.indexOf(n);
   if (i >= 0) w.services.splice(i, 1); else w.services.push(n);
   el.classList.toggle('on');
+  el.setAttribute('aria-pressed',String(w.services.includes(n)));
+  $('wizBody').querySelector('.zCount').textContent=fa(w.services.length)+' انتخاب';
 }
 
 /* ═══ summary / confirm ═══ */
@@ -2373,6 +2539,16 @@ function confirmOtp() {
 }
 
 /* ═══ events / event detail (ساده و عمودی) ═══ */
+function emptyEvents() {
+  return `<div class="zEmpty">
+    <div aria-hidden="true"><svg class="arc" viewBox="0 0 330 80"><path d="M-3 0 Q165 93 333 0" stroke="#116965" stroke-width="1.4" fill="none"/><path transform="translate(15 8.875) rotate(24.5)" d="M-11 -1H11L0 20Z" fill="#ff637c"/><path transform="translate(52 25.093333333333334) rotate(18.333333333333336)" d="M-11 -1H11L0 20Z" fill="#ffc735"/><path transform="translate(89 36.748333333333335) rotate(12.166666666666666)" d="M-11 -1H11L0 20Z" fill="#12aa97"/><path transform="translate(126 43.84) rotate(6.0)" d="M-11 -1H11L0 20Z" fill="#ff637c"/><path transform="translate(163 46.36833333333334) rotate(-0.16666666666666785)" d="M-11 -1H11L0 20Z" fill="#ffc735"/><path transform="translate(200 44.333333333333336) rotate(-6.333333333333336)" d="M-11 -1H11L0 20Z" fill="#12aa97"/><path transform="translate(237 37.735000000000014) rotate(-12.5)" d="M-11 -1H11L0 20Z" fill="#ff637c"/><path transform="translate(274 26.573333333333334) rotate(-18.666666666666664)" d="M-11 -1H11L0 20Z" fill="#ffc735"/><path transform="translate(311 10.84833333333334) rotate(-24.833333333333336)" d="M-11 -1H11L0 20Z" fill="#12aa97"/></svg>
+      <div class="scene">${partyDots}<div class="balloons"><div class="ball b0"></div><div class="ball b1"></div><div class="ball b2"></div></div>${brandCake}</div>
+    </div>
+    <h2>هنوز جشنی ثبت نکردی</h2>
+    <p>از انتخاب کیک تا چیدمان جشن،<br>قدم‌به‌قدم کنارت هستیم.</p>
+    <button class="btn btn-primary btn-block" data-action="openChat">شروع برنامه‌ریزی جشن <span aria-hidden="true">←</span></button>
+  </div>`;
+}
 function openEvents() { navTo('events'); renderEvents(); }
 function renderEvents() {
   const rows = state.orders.map(o =>
@@ -2382,7 +2558,7 @@ function renderEvents() {
       <div class="o-meta">${esc(o.city)} · ${esc(o.guestsLabel)}<bdi class="code91">${esc(o.code)}</bdi></div></div>
       <span class="status-pill ${o.paid?'':'due91'}" ><i></i>${esc(o.status)}</span>
     </div>`).join('');
-  $('eventsBody').innerHTML = (rows||noOrders91()) + `<details class="sample91"><summary>نمونهٔ جشن برگزارشده</summary><div class="order-card" role="button" tabindex="0" data-action="openEvent" data-arg="past">
+  $('eventsBody').innerHTML = (rows||emptyEvents()) + `<details class="sample91"><summary><svg class="ui-icon" aria-hidden="true"><use href="#i-calendar"></use></svg>دیدن یک نمونه جشن برگزارشده</summary><div class="order-card" role="button" tabindex="0" data-action="openEvent" data-arg="past">
     <div class="o-av">${esc(state.past.icon)}</div>
     <div style="min-width:0"><div class="o-nm">${esc(state.past.name)}</div>
     <div class="o-meta">${esc(state.past.date)} · ${esc(state.past.meta)}</div></div>
