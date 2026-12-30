@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -27,6 +28,20 @@ test('Android and web share the UI and order API, with isolated guest sessions',
     const page = await fetch(origin + path);
     assert.equal(page.status, 200);
     assert.equal(await page.text(), html);
+    const policy = page.headers.get('content-security-policy');
+    const scripts = policy.split('; ').find(rule => rule.startsWith('script-src '));
+    assert.doesNotMatch(scripts, /unsafe-inline|unsafe-eval/);
+    for (const rule of ["default-src 'none'", "script-src-attr 'none'", "connect-src 'self'",
+                        "frame-ancestors 'none'", "base-uri 'none'", "form-action 'none'"]) {
+      assert.ok(policy.split('; ').includes(rule));
+    }
+    assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
+    for (const [, body] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      const digest = createHash('sha256').update(body.replace(/\r\n?/g, '\n')).digest('base64');
+      assert.ok(scripts.includes("'sha256-" + digest + "'"));
+    }
+    assert.equal(page.headers.get('x-frame-options'), 'DENY');
+    assert.equal(page.headers.get('referrer-policy'), 'no-referrer');
     const config = new URL(html.match(/<script src="([^"]*zadroz-config.js)"/)[1], page.url);
     assert.match(await (await fetch(config)).text(), /apiBase: "\/api\/v1"/);
     return page.headers.get('set-cookie').split(';')[0];

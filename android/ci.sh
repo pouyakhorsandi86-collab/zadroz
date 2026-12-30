@@ -11,6 +11,8 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$out" "$tmp/android"
 rm -f "$out/zadrooz-debug.apk" "$out/SHA256SUMS"
 node --test tests/*.mjs
+javac -d "$tmp/tests" android/src/NetworkPolicy.java tests/NetworkPolicyTest.java
+java -ea -cp "$tmp/tests" ir.zadrooz.app.NetworkPolicyTest
 cp -R android/{AndroidManifest.xml,build.sh,r8.pro,res,src} "$tmp/android/"
 cd "$tmp"
 check_apk() {
@@ -21,6 +23,15 @@ check_apk() {
     grep -F "package: name='$package' " <<<"$info"
     grep -Fx "application-label:'زادروز'" <<<"$info"
     grep -F "launchable-activity: name='ir.zadrooz.app.MainActivity'" <<<"$info"
+    local network
+    network=$("$bt/aapt" dump xmltree "$apk" res/xml/network_security_config.xml)
+    grep -F 'cleartextTrafficPermitted=(type 0x12)0x0' <<<"$network"
+    if [[ "$package" == ir.zadrooz.app ]]; then
+        if grep -Eq 'domain-config|cleartextTrafficPermitted=.*0xffffffff' <<<"$network"; then
+            echo 'Release network policy must not permit cleartext exceptions' >&2
+            exit 1
+        fi
+    fi
     if unzip -Z1 "$apk" | grep -Ei '\.(p12|jks|keystore|key|pass|pfx)$'; then
         echo 'Unexpected signing material in APK' >&2
         exit 1

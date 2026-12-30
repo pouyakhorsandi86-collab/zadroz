@@ -1,3 +1,4 @@
+import { contentPolicy, setSecurityHeaders } from './security.mjs';
 import { createServer } from 'node:http';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -8,6 +9,7 @@ const host = process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT ?? defaultPort);
 const secure = environment === 'production' || process.env.ZADROOZ_SECURE_COOKIE === '1' ? '; Secure' : '';
 const html = await readFile(new URL('../index.html', import.meta.url));
+const policy = contentPolicy(html);
 const db = openDatabase();
 const sessionPattern = new RegExp('(?:^|;\\s*)' + cookieName + '=([^;]+)');
 db.exec('CREATE TABLE IF NOT EXISTS orders (session TEXT NOT NULL, request_id TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY (session, request_id)) STRICT');
@@ -82,7 +84,7 @@ async function parseOrder(req) {
 
 createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
+  setSecurityHeaders(res, policy);
   const pathname = req.url.split('?')[0];
   const cookie = (req.headers.cookie || '').match(sessionPattern)?.[1];
   const session = token.test(cookie || '') ? cookie : null;

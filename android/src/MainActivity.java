@@ -11,6 +11,7 @@ import android.widget.*;
 import android.window.OnBackInvokedDispatcher;
 
 public final class MainActivity extends Activity {
+    private final NetworkPolicy policy = new NetworkPolicy(BuildConfig.START);
     private WebView web;
     private Button retry;
     private ProgressBar progress;
@@ -43,7 +44,16 @@ public final class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest req) {
-                return !BuildConfig.START.equals(req.getUrl().toString());
+                return !req.isForMainFrame() || !allowed(req);
+            }
+            private boolean allowed(WebResourceRequest req) {
+                return !req.isRedirect() && policy.allows(req.getUrl().toString(),
+                    req.getMethod(), req.isForMainFrame());
+            }
+            @Override public WebResourceResponse shouldInterceptRequest(WebView w, WebResourceRequest req) {
+                if (allowed(req)) return null;
+                return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden",
+                    java.util.Collections.emptyMap(), new java.io.ByteArrayInputStream(new byte[0]));
             }
             @Override public void onReceivedError(WebView w, WebResourceRequest req, WebResourceError error) {
                 if (req.isForMainFrame()) fail();
