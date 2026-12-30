@@ -5,3 +5,10 @@
 *.jks
 *.keystore
 *.p12
+*.pfx
+*.key
+*.pass
+*.pwd
+*password*.txt
+*encrypted-key-backup.zip
+keystore.properties
