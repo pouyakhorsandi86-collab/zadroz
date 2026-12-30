@@ -20,3 +20,15 @@ test('shared UI has no legacy order form or orphaned order actions', () => {
     assert.ok(registered.has(action), 'Missing handler for ' + action);
   }
 });
+
+test('each team has its own photo across results, cards and details', () => {
+  const photos = JSON.parse(html.match(/^const TEAM_PHOTOS = (.+);$/m)[1]);
+  const teams = Object.values(photos).flat();
+  assert.equal(teams.length, 18);
+  assert.equal(new Set(teams).size, teams.length);
+  for (const uri of teams) assert.ok(/^data:image\/(jpeg|webp);base64,/.test(uri));
+  for (const className of ['team-thumb', 'v-img', 'vp-hero']) {
+    assert.ok(html.includes('class="' + className + '"') &&
+        html.split('class="' + className + '"')[1].split('>')[0].includes('TEAM_PHOTOS[svc]'));
+  }
+});
