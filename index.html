@@ -680,7 +680,7 @@ button,input,textarea,select{font-family:inherit}
 #app .topbar :is(.icon-btn,.tb-title){color:#005652}
 #app .v-pick.on{background:#ffd166;color:#004847}
 @media(max-width:359px){#view-chat .services90{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><meta name="zadrooz-build" content="92"><style>
+</style><meta name="zadrooz-build" content="93"><style>
 /* Zadrooz customer views */
 :root{--surface:#fff;--paper:#fff6e9;--ink:#004847;--taupe:#466360;--ok:#006650;--danger:#a52742;--yellow:#ffd166;--line-soft:#e4eeeb;--sh-sm:0 3px 14px #003d3810}
 #app :is(button,input,textarea,select){font-family:Vazirmatn,Tahoma,sans-serif}
@@ -971,6 +971,27 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
  #app .zHero{padding:12px}
  #app .tabbar .tb{font-size:11px}
  #app .zHero b,#app .zQuestion b{font-size:16px}
+}
+
+/* Keep page containers stationary so fixed controls stay anchored. */
+@media (prefers-reduced-motion:no-preference){
+  #app .view.on:not(#view-splash){animation:zFade .22s ease}
+  #app :is(.banner,.prof-hero,.ev-hero,.pkg-hero,.zEmpty,.zHero,.zQuestion,.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile){
+    animation:zAppear .36s cubic-bezier(.2,.8,.25,1) backwards;
+  }
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile){
+    animation-delay:calc(90ms + var(--z-order,0) * 45ms);
+  }
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):active{transform:scale(.97)}
+  #app :is(.svc-chip,.services90 button).zPicked::before{animation:zPop .28s ease-out}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(2){--z-order:1}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(3){--z-order:2}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(4){--z-order:3}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(5){--z-order:4}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(6){--z-order:5}
+  @keyframes zFade{from{opacity:0}}
+  @keyframes zAppear{from{opacity:0;translate:0 12px}}
+  @keyframes zPop{from{transform:scale(.3)}65%{transform:scale(1.18)}to{transform:scale(1)}}
 }
 </style>
 </head>
@@ -1705,7 +1726,7 @@ document.addEventListener('click', e => {
     case 'confirmOtp': confirmOtp(); break;
     case 'currentEvent': openEvent(); break;
     case 'edPick': edPick(arg, extra, el); break;
-    case 'edToggleSvc': el.classList.toggle('on'); edToggleSvc(arg); break;
+    case 'edToggleSvc': edToggleSvc(arg); serviceFeedback(el, el.classList.toggle('on')); break;
     case 'finishEdit': closeSheet('editSheet');renderSummary(); break;
     case 'goBack': goBack(); break;
     case 'goCheckout': goCheckout(); break;
@@ -2013,14 +2034,22 @@ const CHAT_STAGES = [
   { key:'style', q:'چه سبک و تمی برای جشن دوست دارید؟', opts: STYLES.map(([n, e]) => [n, e]) },
   {key:'services',q:'چه خدماتی لازم داری؟',opts:SVC_META.map(([n])=>[n,''])},
 ];
+function serviceFeedback(button, selected, container, total) {
+  button.setAttribute('aria-pressed', String(selected));
+  button.classList.toggle('zPicked', selected);
+  const count = container?.querySelector('.zCount');
+  if (count) count.textContent = fa(total) + ' انتخاب';
+  if (!window.matchMedia('(prefers-reduced-motion:no-preference)').matches || !button.animate) return;
+  if (selected) button.animate([{transform:'scale(.96)'},{transform:'scale(1.025)',offset:.55},{transform:'scale(1)'}], {duration:320,easing:'ease-out'});
+  if (count) count.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],250);
+}
 function toggleChatService90(i){
  const c=state.chat;
  if(chatStage()?.key!=='services'||!SVC_META[i])return;
  const item=SVC_META[i][0],list=c.chosen||[];
  c.chosen=list.includes(item)?list.filter(x=>x!==item):[...list,item];
  const button=document.getElementById('service90-'+i);
- button.setAttribute('aria-pressed',String(c.chosen.includes(item)));
- $('chatBody').querySelector('.zCount').textContent=fa(c.chosen.length)+' انتخاب';
+ serviceFeedback(button, c.chosen.includes(item), $('chatBody'), c.chosen.length);
 }
 function confirmChat90(){
  const c=state.chat;
@@ -2239,8 +2268,7 @@ function toggleSvc(n, el) {
   const w = state.wiz, i = w.services.indexOf(n);
   if (i >= 0) w.services.splice(i, 1); else w.services.push(n);
   el.classList.toggle('on');
-  el.setAttribute('aria-pressed',String(w.services.includes(n)));
-  $('wizBody').querySelector('.zCount').textContent=fa(w.services.length)+' انتخاب';
+  serviceFeedback(el, w.services.includes(n), $('wizBody'), w.services.length);
 }
 
 /* ═══ summary / confirm ═══ */
@@ -2285,7 +2313,7 @@ function openEdit(k) {
   $('edTitle').textContent = 'ویرایش: ' + SUM_FIELDS.find(f => f[0] === k)[1];
   if (k === 'services') {
     $('edChips').innerHTML = SVC_META.map(([n, e]) =>
-      `<button class="svc-chip ${state.wiz.services.includes(n) ? 'on' : ''}" data-action="edToggleSvc" data-arg="${esc(n)}"><span class="sce">${serviceArt90[n]||e}</span>${n}</button>`).join('');
+      `<button class="svc-chip ${state.wiz.services.includes(n) ? 'on' : ''}" aria-pressed="${state.wiz.services.includes(n)}" data-action="edToggleSvc" data-arg="${esc(n)}"><span class="sce">${serviceArt90[n]||e}</span>${n}</button>`).join('');
   } else {
     $('edChips').innerHTML = (EDITABLE[k] || []).map(v =>
       `<button class="chip ${sumValue(k) === v ? 'on' : ''}" data-action="edPick" data-arg="${esc(k)}" data-extra="${esc(v)}">${v}</button>`).join('');
