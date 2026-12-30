@@ -225,26 +225,16 @@ button{cursor:pointer;border:none;background:none;color:inherit}
 .foot-links button{font-size:11px;color:var(--taupe);background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--gborder);border-radius:99px;padding:8px 16px;font-weight:600}
 .empty-mini{padding:26px 20px;text-align:center;font-size:12px;color:var(--taupe);line-height:2.1}
 
-/* ── Wizard ── */
-.wiz-head{padding:16px 16px 0}
-.wiz-back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--taupe);font-weight:700;padding:8px 2px}
-.wiz-progress{height:5px;background:var(--line-soft);border-radius:99px;margin:10px 0 6px;overflow:hidden}
-.wiz-progress i{display:block;height:100%;background:linear-gradient(270deg,var(--turq),var(--teal));border-radius:99px;transition:width .35s ease}
-.wiz-step{font-size:11px;color:var(--info);font-weight:800;padding:4px 2px}
-.wiz-q{font-size:20px;font-weight:800;margin:10px 0 4px}
-.wiz-hint{font-size:12px;color:var(--taupe);line-height:2;margin-bottom:16px}
-.tile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile{background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);border:1.5px solid var(--gborder);border-radius:var(--r-md);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:800;transition:.16s;box-shadow:var(--gshadow)}
-.tile:active{transform:scale(.96)}
-.tile .te{font-size:28px}
-.tile.opt{border-color:var(--yellow);background:rgba(255,248,225,.85);box-shadow:0 4px 14px rgba(255,180,0,.25)}
-.wiz-group-label{font-size:12.5px;font-weight:800;margin:16px 0 9px;display:flex;align-items:center;gap:7px}
-.wiz-group-label small{font-weight:500;color:var(--taupe);font-size:10px}
+/* Order summary */
+
+.summary-q{font-size:20px;font-weight:800;margin:10px 0 4px}
+.summary-hint{font-size:12px;color:var(--taupe);line-height:2;margin-bottom:16px}
+
 .svc-chip{display:inline-flex;align-items:center;gap:7px;padding:11px 15px;border-radius:14px;background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--gborder);font-size:12.5px;font-weight:700;transition:.15s}
 .svc-chip.on{background:var(--yellow);border-color:rgba(255,255,255,.6);color:var(--navy)}
 .svc-chip .sce{font-size:16px}
-.smart-note{display:flex;gap:9px;align-items:flex-start;background:rgba(255,244,208,.7);backdrop-filter:blur(14px);border:1.5px solid var(--yellow);border-radius:var(--r-md);padding:11px 13px;font-size:11px;line-height:1.9;color:var(--info);margin-bottom:14px}
-.wiz-foot{padding:14px 16px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(255,249,241,.92) 40%);backdrop-filter:blur(8px);position:sticky;bottom:0}
+
+.summary-foot{padding:14px 16px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(255,249,241,.92) 40%);backdrop-filter:blur(8px);position:sticky;bottom:0}
 
 /* ── Summary ── */
 .sum-row{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px dashed var(--line-soft);cursor:pointer}
@@ -388,7 +378,7 @@ button{cursor:pointer;border:none;background:none;color:inherit}
 .prof-stats .ps span{display:block;font-size:9.5px;color:var(--taupe);margin-top:3px}
 
 /* ── ممیزی زادروز: محیط اجرا و دسترس‌پذیری ── */
-button,.chip,.tile,.svc-tile,.theme-chip,.ex-card,.v-card,.tb,.mi,.sr-row,.order-card{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button,.chip,.svc-tile,.theme-chip,.ex-card,.v-card,.tb,.mi,.sr-row,.order-card{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 @media (pointer:coarse){
   .search-bar input,.c-inputrow input{font-size:16px}
 }
@@ -590,11 +580,11 @@ button:disabled{cursor:not-allowed;filter:saturate(.65)}
   #view-chat .c-msg{font-size:13px;max-width:68%}
   .c-inputrow{left:calc(50% - 132px);transform:translateX(-50%);width:min(980px,calc(100vw - 340px));max-width:none;padding:12px 18px 16px;background:rgba(255,249,241,.96);border:1px solid #EADFD3;border-radius:18px;bottom:16px;box-shadow:0 8px 28px rgba(56,68,90,.09)}
   .c-inputrow input{font-size:14px;background:#fff;border-color:#EADFD3}
-  #view-wizard .page,#view-package .page,#view-checkout .page{max-width:900px;margin:0 auto;padding:28px 36px}
-  #view-wizard .wiz-head{max-width:900px;margin:0 auto;padding:22px 36px 0}
-  #view-wizard .wiz-q{font-size:25px;margin:22px 0 8px}
-  #view-wizard .tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #view-wizard .wiz-foot{background:rgba(255,249,241,.96);border-top:1px solid #EADFD3;padding:16px 0 20px}
+  #view-summary .page,#view-package .page,#view-checkout .page{max-width:900px;margin:0 auto;padding:28px 36px}
+
+  #view-summary .summary-q{font-size:25px;margin:22px 0 8px}
+
+  #view-summary .summary-foot{background:rgba(255,249,241,.96);border-top:1px solid #EADFD3;padding:16px 0 20px}
   #view-package .pkg-hero{padding:26px}
   #view-package .pkg-total{font-size:30px}
   #view-checkout .page{max-width:700px}
@@ -633,8 +623,8 @@ button:disabled{cursor:not-allowed;filter:saturate(.65)}
 <style>:root{color-scheme:only light;--ink:#004847;--navy:#004847;--taupe:#476361;--yellow:#ffd166;--line:#dceae6;--coral:#ff5364;--sh-sm:0 3px 12px #003d3810}
 body,#app,.view{background:#faf6ee;color:#004847}
 button,input,textarea,select{font-family:inherit}
-.topbar,.tabbar,.c-inputrow,.wiz-foot,.cat-bar{background:#fff;border-color:#e4eeea}
-#app :is(.tb-title,.stn,.wiz-q,h2){color:#004847}
+.topbar,.tabbar,.c-inputrow,.summary-foot,.cat-bar{background:#fff;border-color:#e4eeea}
+#app :is(.tb-title,.stn,.summary-q,h2){color:#004847}
 #app :is(.btn-primary,.v-pick){background:#006c68;color:white;border:0;box-shadow:none}
 #app :is(.btn,.chip,.icon-btn,.svc-chip,.v-pick,.v-info){min-height:44px;white-space:normal;line-height:1.75}
 #app .icon-btn{min-width:44px}
@@ -680,28 +670,28 @@ button,input,textarea,select{font-family:inherit}
 #app .topbar :is(.icon-btn,.tb-title){color:#005652}
 #app .v-pick.on{background:#ffd166;color:#004847}
 @media(max-width:359px){#view-chat .services90{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><meta name="zadrooz-build" content="93"><style>
+</style><meta name="zadrooz-build" content="94"><style>
 /* Zadrooz customer views */
 :root{--surface:#fff;--paper:#fff6e9;--ink:#004847;--taupe:#466360;--ok:#006650;--danger:#a52742;--yellow:#ffd166;--line-soft:#e4eeeb;--sh-sm:0 3px 14px #003d3810}
 #app :is(button,input,textarea,select){font-family:Vazirmatn,Tahoma,sans-serif}
 #app :is(button,[role=button],a,input):focus-visible{outline:3px solid #006c68;outline-offset:3px}
 #app .view .page:after{display:none}
 #app .view.tabpad{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
-#app :is(.sheet,.team-row,.tile,.manager-card,.menu,.sr-panel,.card,.order-card,.overview-card,.notif,.c-sum,.prof-stats .ps){background:var(--surface);border:0;box-shadow:var(--sh-sm);border-radius:18px;backdrop-filter:none}
+#app :is(.sheet,.team-row,.manager-card,.menu,.sr-panel,.card,.order-card,.overview-card,.notif,.c-sum,.prof-stats .ps){background:var(--surface);border:0;box-shadow:var(--sh-sm);border-radius:18px;backdrop-filter:none}
 #app .sheet{border-radius:24px;overflow:auto;overscroll-behavior:contain;max-height:90dvh;scroll-padding-block:16px}
 body:has(.modal.on){overflow:hidden}
-#app :is(.btn,.chip,.tile,.mi,.wiz-back,.foot-links button,.theme-chip,.sheet button,.manager-card button,#allRead){min-height:44px;font-size:14px;line-height:1.75}
+#app :is(.btn,.chip,.mi,.foot-links button,.theme-chip,.sheet button,.manager-card button,#allRead){min-height:44px;font-size:14px;line-height:1.75}
 #app :is(.btn-primary,.c-inputrow .send){background:#006c68;color:#fff}
-#app :is(.tb-title,.wiz-q,.ev-hero h1,.sec h2,.v-name,.o-nm,.pkg-total,.sumline,.sum-row .sv){overflow-wrap:anywhere;line-height:1.7}
+#app :is(.tb-title,.summary-q,.ev-hero h1,.sec h2,.v-name,.o-nm,.pkg-total,.sumline,.sum-row .sv){overflow-wrap:anywhere;line-height:1.7}
 #app .tb-title{font-size:clamp(16px,4vw,18px)}
-#app :is(.sec-sub,.wiz-hint,.wiz-step,.wiz-group-label,.smart-note,.sedit,.sum-row .sk,.o-meta,.sheet .muted,.c-sum .r,.brk,.manager-card .rl,.tl .td,.team-row .tr,.notif .nd,.status-pill,.notif .n-time,.auto-steps .ns,.sheet p,.holdbar .ht,.nextcard span,.ev-hero .esp,#pkMeta,.pkg-total small,.pkg-desc){font-size:13px!important;line-height:1.8}
-#app :is(.sec-sub,.tag,.status-pill,.sedit,.muted,.o-meta,.tl .td,.sheet p,.manager-card .rl,.nextcard span,.notif .nd,.n-time,.wiz-hint,.smart-note,.team-row .tr,.sum-row .sk){font-size:13px!important;line-height:1.8}
-#app :is(.sum-row .sv,.sheet .btn,.order-card .o-nm,.team-row .tn,.notif .nt,.manager-card .nm,.tl .tt,.inc,.nextcard b,.c-sum .r,.wiz-group-label,.sumline,.auto-steps .ns){font-size:14px;line-height:1.85}
+#app :is(.sec-sub,.summary-hint,.sedit,.sum-row .sk,.o-meta,.sheet .muted,.c-sum .r,.brk,.manager-card .rl,.tl .td,.team-row .tr,.notif .nd,.status-pill,.notif .n-time,.auto-steps .ns,.sheet p,.holdbar .ht,.nextcard span,.ev-hero .esp,#pkMeta,.pkg-total small,.pkg-desc){font-size:13px!important;line-height:1.8}
+#app :is(.sec-sub,.tag,.status-pill,.sedit,.muted,.o-meta,.tl .td,.sheet p,.manager-card .rl,.nextcard span,.notif .nd,.n-time,.summary-hint,.team-row .tr,.sum-row .sk){font-size:13px!important;line-height:1.8}
+#app :is(.sum-row .sv,.sheet .btn,.order-card .o-nm,.team-row .tn,.notif .nt,.manager-card .nm,.tl .tt,.inc,.nextcard b,.c-sum .r,.sumline,.auto-steps .ns){font-size:14px;line-height:1.85}
 #app :is(.tag,.status-pill,.o-av,.tl-ic,.n-ic,.te2,.se,.manager-card .av){flex-shrink:0}
 #app .tag{font-size:12px!important;background:#fff0c8;color:#644200}
 #app :is(.ok,.tag.ok){color:#005d50;background:#e1f6ef}
 #app #view-splash{background:#fff4e6;gap:12px;justify-content:center;align-items:center}
-#app #view-splash>svg{width:min(116px,25vw,23vh)!important;height:auto!important;background:none!important;margin:0 auto!important;padding:0!important;box-shadow:none!important}
+
 #app #view-splash .splash-tag{color:#004847;font-size:16px}
 #app #view-splash .splash-foot{display:none}
 #view-splash img{display:block;width:min(165px,36vw,30vh);margin:0 auto;animation:enter91 .64s cubic-bezier(.16,.84,.27,1.14) both}
@@ -716,7 +706,7 @@ body:has(.modal.on){overflow:hidden}
 #app #svcGrid{gap:10px;grid-auto-rows:1fr}
 #app .svc-tile{padding:10px 4px;display:grid;align-content:center;justify-items:center}
 #app .svc-tile .stn{line-height:1.6}
-#app .v-card.sel,#app .tile.on{outline:2px solid #006c68;background:#e5f6f1}
+#app .v-card.sel{outline:2px solid #006c68;background:#e5f6f1}
 #app .v-card.sel .v-pick{background:#ffd166;color:#004847}
 #app .v-card .v-av,#app .v-card .v-img{flex-shrink:0}
 #app .v-card .v-info,#app .v-card .v-pick{font-size:14px!important;padding:8px 12px}
@@ -725,9 +715,9 @@ body:has(.modal.on){overflow:hidden}
 #app :is(.svc-chip,.services90) .brand3d{width:48px;height:48px;margin:0}
 #app :is(.svc-chip.on,.services90 [aria-pressed=true]){background:#e5f6f1;color:#004847;border-color:transparent;box-shadow:inset 0 0 0 2px #006c68}
 #app .c-inputrow{background:white;border-top:1px solid #e4efed}
-#app .wiz-foot{background:white;box-shadow:0 -4px 18px #003d3809;padding:12px 16px max(14px,env(safe-area-inset-bottom))}
-#app .wiz-foot button{min-height:48px}
-#app .wiz-foot button:disabled{background:#deebe7;color:#49635f}
+#app .summary-foot{background:white;box-shadow:0 -4px 18px #003d3809;padding:12px 16px max(14px,env(safe-area-inset-bottom))}
+#app .summary-foot button{min-height:48px}
+#app .summary-foot button:disabled{background:#deebe7;color:#49635f}
 #app .smart-note{background:#fff0c8;color:#67460d}
 #app .pkg-hero,#app #view-checkout .card,#app .contract-line,#app .contract-details,#app .auto-steps{background:#fffaf0;border:0;box-shadow:var(--sh-sm);border-radius:20px;overflow-wrap:anywhere}
 #app :is(.pkg-hero,#view-checkout .card,.auto-steps){padding:16px}
@@ -831,22 +821,18 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 #app{--unified-shadow:0 3px 12px #00484709,0 1px 2px #00484705}
 #app .view:not(#view-splash){background:#fff6eb}
 #app .view .page::after{content:none!important;display:none!important}
-#app .topbar,#app #view-wizard .wiz-head{background:#fff;border-bottom:1px solid #f0e9de;box-shadow:none;backdrop-filter:none}
+#app .topbar{background:#fff;border-bottom:1px solid #f0e9de;box-shadow:none;backdrop-filter:none}
 #app .topbar{height:66px}
 #app .topbar .tb-title{font-size:17px;font-weight:700;color:#004847}
-#app #view-wizard .wiz-head{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:10px 16px 0;max-width:none;margin:0}
-#app .wiz-head::before{content:'سفارش جشن';grid-area:1/2;font-size:17px;font-weight:700;color:#004847}
-#app #view-wizard .wiz-progress{grid-area:2/1/3/-1;margin:0;height:4px;background:#d9eee9}
-#app #view-wizard .wiz-progress i{background:#006c68}
-#app .wiz-head .wiz-step{grid-area:1/3;color:#005e5b;background:#e2f4f0;padding:4px 12px;border-radius:12px}
-#app .topbar .icon-btn,#app #view-wizard .wiz-back{height:44px;width:44px;padding:0;background:#f0f8f6;box-shadow:none;border:0;border-radius:14px;display:grid;place-items:center;color:#006c68}
-#app #view-wizard .wiz-back{grid-area:1/1}
-#app .topbar [data-action=goBack],#app #view-wizard .wiz-back,#app .c-inputrow button.send{font-size:0!important;display:flex;align-items:center;justify-content:center;gap:0}
-#app [data-action=goBack]::before,#app .wiz-back::before,#app button.send::before{content:'';width:12px;height:12px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-4px}
+
+#app .topbar .icon-btn{height:44px;width:44px;padding:0;background:#f0f8f6;box-shadow:none;border:0;border-radius:14px;display:grid;place-items:center;color:#006c68}
+
+#app .topbar [data-action=goBack],#app .c-inputrow button.send{font-size:0!important;display:flex;align-items:center;justify-content:center;gap:0}
+#app [data-action=goBack]::before,#app button.send::before{content:'';width:12px;height:12px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-4px}
 #app button.send::before{transform:rotate(-135deg);margin-left:4px}
-#app .wiz-foot:empty{display:none}
-#app .wiz-foot{border-radius:18px 18px 0 0}
-#app .wiz-q{margin-top:18px;font-size:19px}
+#app .summary-foot:empty{display:none}
+#app .summary-foot{border-radius:18px 18px 0 0}
+#app .summary-q{margin-top:18px;font-size:19px}
 #app :is(.btn,.bbtn,.v-pick,.v-info,.manager-card button,#confirm90){border-radius:14px!important;font-weight:700;box-shadow:none}
 #app .btn-block,#app #confirm90{min-height:50px;font-size:15px}
 #app .btn-primary,#app .v-pick:not(.on),#app .manager-card button,#app .empty91 button,#app #confirm90{background:#006c68!important;color:white!important}
@@ -858,11 +844,11 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 #app .grid6,#app #view-chat .services90,#app .chip-row:has(>.svc-chip){gap:10px}
 #app .card,#app .menu,#app .order-card,#app .notif,#app .v-card,#app .empty91,#app .manager-card,#app .c-sum,#app .team-row{border:1px solid #efeae2;border-radius:18px;box-shadow:var(--unified-shadow)}
 #app .notif.unread{border-inline-start:4px solid #ffbf33}
-#app #view-home .svc-tile,#app #view-chat .services90 button,#app .svc-chip,#app .tile,#app #view-chat .c-chips .chip{border-radius:16px;border:1px solid #efeae2;background:#fff;color:#004847;box-shadow:var(--unified-shadow);font-size:14px!important;font-weight:600}
+#app #view-home .svc-tile,#app #view-chat .services90 button,#app .svc-chip,#app #view-chat .c-chips .chip{border-radius:16px;border:1px solid #efeae2;background:#fff;color:#004847;box-shadow:var(--unified-shadow);font-size:14px!important;font-weight:600}
 #app #view-home .svc-tile,#app #view-chat .services90 button,#app .svc-chip{padding:10px 4px;min-height:110px;gap:6px;justify-content:center}
 #app :is(.svc-tile,.svc-chip,.services90) .brand3d{width:50px!important;height:50px!important;object-fit:contain}
 #app .svc-tile .stn{font-size:14px!important}
-#app #view-chat .services90 button[aria-pressed=true],#app .svc-chip.on,#app .tile.opt{background:#ebf8f4;box-shadow:inset 0 0 0 2px #006c68}
+#app #view-chat .services90 button[aria-pressed=true],#app .svc-chip.on{background:#ebf8f4;box-shadow:inset 0 0 0 2px #006c68}
 #app .c-a{background:#006c68;color:#fff;border:0;box-shadow:none;border-radius:18px 5px 18px 18px;padding:15px;font-weight:600}
 #app #view-chat .c-a{color:white!important;background:#006c68!important}
 #app .c-chips .chip{min-height:66px}
@@ -879,7 +865,7 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 #app #view-cat .banner.alt :is(p,h1){color:#004847!important}
 #app #view-cat .banner.alt .bbtn{color:white;background:#006c68}
 #app #view-cat .banner.alt .banner-art img{width:100%}
-@media(min-width:950px){#app #view-wizard .wiz-head{padding-inline:30px}#app .wiz-head .wiz-step{margin-left:10px}}
+
 
 #app .zEmpty .arc{width:100%;position:absolute;top:0;right:0}
 #app .zEmpty .scene{position:relative;height:301px}
@@ -897,10 +883,10 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 #app .topbar .tb-title:last-child{margin-left:54px}
 #app .topbar .tb-title:first-child{margin-right:54px}
 #app .stepBadge,#app .zCount{background:#e6f6f1;color:#00635e;border-radius:13px;padding:6px 11px;font-size:13px;font-weight:700}
-#app .zSteps,#app #view-wizard .wiz-head .zSteps{display:flex;gap:6px;height:5px;background:none}
-#app #view-wizard .wiz-head .zSteps{margin-bottom:-11px}
+#app .zSteps{display:flex;gap:6px;height:5px;background:none}
+
 #app .zSteps i{height:5px;flex:1;border-radius:10px;background:#e6e9df}
-#app #view-wizard .wiz-head .zSteps i:not(.done):not(.current){background:#e6e9df}
+
 #app .zSteps i.done{background:#00877c}
 #app .zSteps i.current{background:#ffc545}
 #app #view-chat .zQuestion,#app .prof-hero,#app .ev-hero{background:linear-gradient(115deg,#00877c,#00534f)!important;border-radius:24px;color:white;box-shadow:0 6px 14px #006c681a}
@@ -916,16 +902,15 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 #app .zHeading small{font-size:13px;color:#51716d;font-weight:500}
 #app .zArt{display:grid;place-items:center;width:64px;height:64px;border-radius:50%}
 #app .zArt svg{width:58px;height:58px;filter:drop-shadow(0 3px 2px #61241f13)}
-#app #view-chat .zTypes .chip,#app .zTypes .tile{position:relative;flex-direction:column;gap:8px;font-size:15px!important;min-height:124px;border-radius:21px}
+#app #view-chat .zTypes .chip{position:relative;flex-direction:column;gap:8px;font-size:15px!important;min-height:124px;border-radius:21px}
 #app .zTypes button:before{content:'‹';direction:ltr;position:absolute;left:12px;top:10px;color:#61958f;font:bold 20px Arial}
-#app #view-chat .zTypes .chip:last-child,#app .zTypes .tile:last-child{grid-column:1/-1;flex-direction:row;min-height:46px;padding:8px}
+#app #view-chat .zTypes .chip:last-child{grid-column:1/-1;flex-direction:row;min-height:46px;padding:8px}
 #app #view-chat .zServices.c-a{background:none!important;box-shadow:none;border:none;max-width:100%;padding:0;width:100%}
 #app .zHero,#app .doc91,#app #view-home .banner{background:linear-gradient(105deg,#ffcc59,#ffe49b);color:#004847}
 #app .zHero{border-radius:22px;margin:0 0 13px}
 #app .zHero .zCake{width:65px}
 #app .zHero span{font-size:13px}
-#app #wizBody>.zHero{margin-top:20px}
-#app #wizBody>.zHeading{margin-bottom:12px}
+
 #app .zHint{text-align:center;font-size:13px;color:#486560;margin:0 0 8px}
 #app #view-chat .services90,#app .chip-row:has(>.svc-chip){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #app #view-chat .services90 button,#app .svc-chip{position:relative;border-radius:20px;min-height:114px;gap:4px;padding:9px 4px;font-size:13px!important}
@@ -958,7 +943,7 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 #app .v-card.sel,#app .chip.on{border-color:#00756d;background:#effbf6}
 @media(min-width:600px){
  #app #view-chat .services90,#app .chip-row:has(>.svc-chip){grid-template-columns:repeat(3,minmax(0,1fr))}
- #app #view-chat .zTypes,#app .tile-grid.zTypes{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #app #view-chat .zTypes{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(min-width:1024px){
  #app .c-inputrow{bottom:16px;width:min(680px,calc(100vw - 380px))}
@@ -976,19 +961,19 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 /* Keep page containers stationary so fixed controls stay anchored. */
 @media (prefers-reduced-motion:no-preference){
   #app .view.on:not(#view-splash){animation:zFade .22s ease}
-  #app :is(.banner,.prof-hero,.ev-hero,.pkg-hero,.zEmpty,.zHero,.zQuestion,.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile){
+  #app :is(.banner,.prof-hero,.ev-hero,.pkg-hero,.zEmpty,.zHero,.zQuestion,.svc-tile,.svc-chip,.services90 button,.c-chips .chip){
     animation:zAppear .36s cubic-bezier(.2,.8,.25,1) backwards;
   }
-  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile){
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip){
     animation-delay:calc(90ms + var(--z-order,0) * 45ms);
   }
-  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):active{transform:scale(.97)}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip):active{transform:scale(.97)}
   #app :is(.svc-chip,.services90 button).zPicked::before{animation:zPop .28s ease-out}
-  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(2){--z-order:1}
-  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(3){--z-order:2}
-  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(4){--z-order:3}
-  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(5){--z-order:4}
-  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip,.zTypes .tile):nth-child(6){--z-order:5}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip):nth-child(2){--z-order:1}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip):nth-child(3){--z-order:2}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip):nth-child(4){--z-order:3}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip):nth-child(5){--z-order:4}
+  #app :is(.svc-tile,.svc-chip,.services90 button,.c-chips .chip):nth-child(6){--z-order:5}
   @keyframes zFade{from{opacity:0}}
   @keyframes zAppear{from{opacity:0;translate:0 12px}}
   @keyframes zPop{from{transform:scale(.3)}65%{transform:scale(1.18)}to{transform:scale(1)}}
@@ -1036,7 +1021,7 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
     <div class="sidebar-cta-art"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cake"></use></svg></div>
     <strong>جشن بعدی‌ات را بساز</strong>
     <p>از انتخاب خدمات تا پیشنهاد نهایی، قدم‌به‌قدم همراهت هستیم.</p>
-    <button data-action="startWizard">شروع برنامه‌ریزی <svg><use href="#i-arrow-left"></use></svg></button>
+    <button data-action="openChat">شروع برنامه‌ریزی <svg><use href="#i-arrow-left"></use></svg></button>
   </div>
   <div class="sidebar-foot">
     <span>از ایده تا اجرای یک تولد بی‌دغدغه</span>
@@ -1048,7 +1033,7 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
 <!-- ═══════ SPLASH ═══════ -->
 <div id="view-splash">
   <div class="confetti"></div><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjMwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyZWQiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZjg2OTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjQ0NWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iY3JlYW0iIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZWRjNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMjEwIiByeD0iNjYiIHJ5PSI3IiBmaWxsPSIjYmM3YzEzIiBvcGFjaXR5PSIuMjMiLz4KPHBhdGggZmlsbD0iI2ZmZmRmNCIgZD0iTTM3IDUwcTIgMTMgMTMgMTQtMTEgMi0xMyAxNC0yLTEyLTEzLTE0IDExLTIgMTMtMTRNMTk4IDEwMHExIDggOSA5LTggMS05IDEwLTEtOS05LTEwIDgtMSA5LTkiLz4KPGcgc3Ryb2tlPSIjMDA0ODQ3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik05NCAxNzVxMyAxOS05IDI5bTU4LTI5IDExIDI4Ii8+PHBhdGggZmlsbD0iIzAwODM3YyIgZD0iTTk0IDIwN0g3MXEtMS0xNCAxOS0xMFpNMTQ3IDIwN2gyM3EwLTEzLTE5LTEwWiIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNiAxMjAgMTM1KSI+CjxwYXRoIGQ9Ik01OSAxNDVRMjggMTUxIDIyIDEwN00xODAgMTQ0UTIwNSAxNTggMjE4IDEyOSIvPgo8cGF0aCBmaWxsPSIjZmZmOWVkIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yOSAxMTJRMTAgMTE2IDkgOTZxMC02IDctMS00LTE1IDQtMTBsNSAxMXE5LTEzIDggMFogTTIxMiAxMzRxLTctMTkgMC0xOWw1IDdxNi0xOSAxMC04bC0xIDhxMTItOCA3IDMtNyAxMi0yMSA5WiIvPgo8cGF0aCBmaWxsPSIjMDA4NTdlIiBkPSJNODAgODkgMTA4IDE0bDQ1IDcxWiIvPjxwYXRoIHN0cm9rZT0iI2ZmZjllOCIgc3Ryb2tlLXdpZHRoPSI4IiBkPSJNOTkgNDhsMTktN005MyA2OWwzNi0xMCIvPjxjaXJjbGUgZmlsbD0iI2ZmNTM2NCIgY3g9IjEwOCIgY3k9IjE2IiByPSIxMCIvPgo8cmVjdCB4PSI1MiIgeT0iODQiIHdpZHRoPSIxMzYiIGhlaWdodD0iOTUiIHJ4PSIyMCIgZmlsbD0idXJsKCNjcmVhbSkiLz4KPHBhdGggZmlsbD0idXJsKCNyZWQpIiBkPSJNNTIgMTEyUTQ2IDc1IDg0IDc1SDE1NVExOTIgNzUgMTg4IDExMFExODQgMTI0IDE3MSAxMTRRMTYzIDEwMyAxNTQgMTEyUTE0MyAxMjQgMTMzIDExMlExMjUgMTAzIDExNiAxMTVRMTA1IDEyNiA5NSAxMTJRODggMTAzIDgwIDExNFE2OSAxMjcgNTIgMTEyWiIvPgo8cGF0aCBzdHJva2U9IiNmZmY5ZWQiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTY5IDk0bDYtNG00NiA0IDctNW0zMyA1IDYgMyIvPjxwYXRoIHN0cm9rZT0iI2ZmZDE2NiIgZD0iTTk0IDkxbDcgNW00Mi04IDMgNiIvPgo8ZyBmaWxsPSIjMDAzZjQwIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSI5MyIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9Ijk1IiBjeT0iMTMzIiByPSIyLjYiIGZpbGw9IndoaXRlIi8+PGVsbGlwc2UgY3g9IjE0OCIgY3k9IjEzNyIgcng9IjciIHJ5PSIxMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEzMyIgcj0iMi42IiBmaWxsPSJ3aGl0ZSIvPjxnIGZpbGw9IiNmZjg5OTEiPjxlbGxpcHNlIGN4PSI3OSIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PGVsbGlwc2UgY3g9IjE2MiIgY3k9IjE0OSIgcng9IjkiIHJ5PSI1Ii8+PC9nPjwvZz4KPHBhdGggZmlsbD0iI2ZmNjM3NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTA5IDE0M1ExMjEgMTQ4IDEzMiAxNDNRMTI5IDE1OSAxMjAgMTU4UTExMSAxNTcgMTA5IDE0M1oiLz4KPHJlY3QgeD0iNDUiIHk9IjE2OCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMwMDk1OGMiLz4KPHBhdGggZmlsbD0iI2ZmNTM2NCIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTIwIDE3N3EtMzEtMjQtMjUgOCAxIDExIDI1LTIgMjcgMTUgMjUtNS0xLTE2LTI1LTFaIi8+PGNpcmNsZSBmaWxsPSIjZmZkMTY2IiBzdHJva2Utd2lkdGg9IjMiIGN4PSIxMjAiIGN5PSIxODAiIHI9IjciLz4KPC9nPjwvZz48L3N2Zz4=">
-  <svg viewBox="0 0 1270 1156" role="img" aria-label="زادروز" style="width:240px;height:218px;margin:0 auto;position:relative;background:#FFF9F1;border-radius:36px;padding:14px;box-sizing:content-box;display:block;flex:none"><use href="#zd-logo"></use></svg>
+
   <div class="splash-tag">پلتفرم هوشمند برگزاری تولد</div>
   <div class="splash-foot">تولدِ رویاهایت را به ما بسپار!<br>از ایده تا اجرای یک تولد بی‌دغدغه</div>
 </div>
@@ -1103,7 +1088,7 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
     <div class="sec"><h2>جشن‌های من</h2></div>
     <div id="homeOrders"></div>
     <div class="foot-links">
-      <button data-action="startWizard">سفارش سریع ۴ قدمی</button>
+
       <button data-action="navTo" data-arg="notifs">اعلان‌ها</button>
       <button data-action="toast" data-arg="پشتیبانی در این نسخه آزمایشی است.">پشتیبانی</button>
     </div>
@@ -1136,7 +1121,7 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
   <div id="catSections" style="padding-bottom:100px"></div>
   <div class="cat-bar" id="catBar"><div class="cb-in">
     <div class="cb-n" style="flex:1"><b id="cbCount">۰ گروه</b> انتخاب شد<br><span id="cbHint">از هر دسته، گروهی که می‌خواهید را انتخاب کنید</span></div>
-    <button class="btn btn-primary btn-sm" data-action="catContinue">ادامه و ثبت سفارش <span>←</span></button>
+    <button class="btn btn-primary btn-sm" data-action="catContinue">ادامه با دستیار <span>←</span></button>
   </div></div>
 </section>
 
@@ -1154,16 +1139,15 @@ dialog.policies[open]{display:flex;flex-direction:column;height:min(84vh,720px);
   </div>
 </section>
 
-<!-- ═══════ WIZARD (۴ قدم) ═══════ -->
-<section class="view" id="view-wizard">
-  <div class="wiz-head">
-    <button class="wiz-back" aria-label="بازگشت" data-action="wizBack">→</button>
-    <div class="wiz-progress zSteps" id="wizProg"></div>
-    <div class="wiz-step" id="wizStep">قدم ۱ از ۴</div>
+<!-- Order summary -->
+<section class="view" id="view-summary">
+  <div class="topbar">
+    <button class="icon-btn" aria-label="بازگشت" data-action="goBack">→</button>
+    <div class="tb-title">بررسی سفارش</div>
   </div>
   <div class="page" style="padding-top:4px">
-    <div id="wizBody"></div>
-    <div class="wiz-foot" id="wizFoot"></div>
+    <div id="summaryBody"></div>
+    <div class="summary-foot" id="summaryFoot"></div>
   </div>
 </section>
 
@@ -1475,13 +1459,7 @@ const SVC_PRICE = {
 };
 const SVC_ICON = Object.fromEntries(SVC_META.map(([n,e]) => [n, e]));
 
-/* بسته‌ی پیش‌فرض خدمات برای هر مراسم (پیش‌فرض هوشمند) — فقط کلید «تولد» در محدوده فعال (HIDE بقیه، ساختار حفظ شده) */
-const DEFAULTS_BY_TYPE = {
-  'تولد': ['طراحی دکور','کیک و شیرینی','غذا و فینگرفود','عکاسی و فیلم‌برداری'],
-  'عقد و نامزدی': ['طراحی دکور','گل‌آرایی','غذا و فینگرفود','عکاسی و فیلم‌برداری'],
-  'جشن عروسی': ['طراحی دکور','گل‌آرایی','غذا و فینگرفود','کیک و شیرینی','عکاسی و فیلم‌برداری','موسیقی و صدا'],
-  'مهمانی خصوصی': ['غذا و فینگرفود','طراحی دکور','موسیقی و صدا'],
-};
+
 /* دسته‌بندی‌های صفحه‌ی «تیم‌های زادروز» برای هر مراسم — فقط «تولد» فعال */
 const CAT_SECTIONS = {
   'تولد': ['طراحی دکور','غذا و فینگرفود','کیک و شیرینی','عکاسی و فیلم‌برداری','گل‌آرایی','موسیقی و صدا'],
@@ -1508,8 +1486,8 @@ const PACKAGES = [
 
 /* ═══ state ═══ */
 const state = {
-  wiz: { step: 0, type: null, btype: null, when: null, city: null, guests: null, budget: 'پیشنهاد سیستم', services: [], vendorSel: {} },
-  pendingVendor: null,   // از صفحه‌ی تیم همکار اکسپلور
+  orderDraft: null,
+
   catType: null, catSel: {},
   chat: null,
   orders: [],
@@ -1617,13 +1595,6 @@ function restoreState() {
       const until = Number(state.activeOrder.holdUntil || 0);
       state.holdLeft = state.paid ? 0 : (until ? Math.max(0, Math.ceil((until - Date.now()) / 1000)) : 48 * 3600);
       holdExpired = !state.paid && state.holdLeft <= 0;
-      state.wiz = {
-        step: 4, type: 'تولد', btype: state.activeOrder.btype || state.activeOrder.type,
-        when: state.activeOrder.when, date: state.activeOrder.date, city: state.activeOrder.city,
-        guests: state.activeOrder.guestsLabel, budget: state.activeOrder.budget,
-        style: state.activeOrder.style, services: [...(state.activeOrder.services || [])],
-        vendorSel: { ...state.activeOrder.vendorSel }
-      };
       state.pkgAlt = 'اصلی';
       state.pkg = buildPackage('اصلی');
       if (holdExpired && !state.activeOrder.paid) state.activeOrder.status = 'مهلت پیشنهاد پایان یافته';
@@ -1652,7 +1623,7 @@ function updateTabbar(v) {
       if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
   }
-  const homeFlow = ['cat','wizard','package','checkout','success'];
+  const homeFlow = ['cat','summary','package','checkout','success'];
   document.querySelectorAll('.sidebar-link').forEach(b => {
     const key = b.dataset.nav;
     const active = key === v || (homeFlow.includes(v) && key === 'home') || (v === 'event' && key === 'events');
@@ -1675,6 +1646,7 @@ function navTo(v) {
 function goBack() {
  const page=hist.pop()||'home';
  showView(page);
+ if(page==='chat')renderChat();
  if(page==='events')renderEvents();
  if(page==='profile')renderProfile();
 }
@@ -1695,7 +1667,7 @@ window.zadroozBack = function () {
   const modal = document.querySelector('.modal.on');
   if (modal) closeSheet(modal.id);
   else if (curView === 'home' || curView === 'splash') return false;
-  else if (curView === 'wizard') wizBack();
+
   else goBack();
   return true;
 };
@@ -1727,7 +1699,7 @@ document.addEventListener('click', e => {
     case 'currentEvent': openEvent(); break;
     case 'edPick': edPick(arg, extra, el); break;
     case 'edToggleSvc': edToggleSvc(arg); serviceFeedback(el, el.classList.toggle('on')); break;
-    case 'finishEdit': closeSheet('editSheet');renderSummary(); break;
+    case 'finishEdit': finishEdit(); break;
     case 'goBack': goBack(); break;
     case 'goCheckout': goCheckout(); break;
     case 'markAllRead': markAllRead(); break;
@@ -1742,14 +1714,10 @@ document.addEventListener('click', e => {
     case 'openSvc': openSvc(arg); break;
     case 'openVendorSheet': openVendorSheet(arg, Number(extra)); break;
     case 'pickAlt': pickAlt(arg); break;
-    case 'pickBType': pickBType(arg); break;
-    case 'pickBudget': pickBudget(arg); break;
-    case 'pickCity': pickCity(arg); break;
-    case 'pickGuests': pickGuests(arg); break;
-    case 'pickWhen': pickWhen(arg); break;
+
     case 'pkgOrder': pkgOrder(Number(arg)); break;
     case 'startVendor': closeSheet('vsSheet'); vsStartOrder(arg, Number(extra)); break;
-    case 'startWizard': startWizard(); break;
+
     case 'submitOrder': submitOrder(); break;
     case 'tabGo': tabGo(arg); break;
     case 'themeTap': themeTap(arg); break;
@@ -1757,12 +1725,10 @@ document.addEventListener('click', e => {
     case 'toggleBrk': toggleBrk(); break;
     case 'toggleChatService90': toggleChatService90(Number(arg)); break;
     case 'toggleContract': toggleContract(); break;
-    case 'toggleSvc': toggleSvc(arg, el); break;
+
     case 'toggleVendor': toggleVendor(arg, Number(extra)); break;
     case 'vendorChat': closeSheet('vsSheet');openChat(); break;
-    case 'wizBack': wizBack(); break;
-    case 'wizContinue': wizContinue(); break;
-    case 'wz': wz(arg); break;
+
   }
 });
 let lastSheetTrigger = null;
@@ -2008,20 +1974,16 @@ function updateCatBar() {
 function catContinue() {
   const sel = Object.keys(state.catSel);
   if (!sel.length) { toast('از هر دسته، حداقل یک تیم را انتخاب کنید'); return; }
-  state.wiz = {
-    step: 1, type: 'تولد', btype: null, when: null, city: null, guests: null,
-    budget: 'پیشنهاد سیستم', services: sel,
-    vendorSel: Object.fromEntries(sel.map(s => [s, state.catSel[s]])),
-  };
-  hist.push(curView); showView('wizard'); renderWiz();
-  toast('تیم‌های انتخابی‌تان در سفارش ثبت شد — ۳ قدم تا ثبت نهایی');
+  startTeamChat(state.catSel);
 }
-function catDefault() {
-  state.wiz = {
-    step: 1, type: 'تولد', btype: null, when: null, city: null, guests: null,
-    budget: 'پیشنهاد سیستم', services: null, vendorSel: {},
-  };
-  hist.push(curView); showView('wizard'); renderWiz();
+function startTeamChat(teams) {
+  const c = state.chat;
+  if (!c || c.stage >= CHAT_STAGES.length) resetConversation();
+  const vendorSel = {...state.chat.vendorSel, ...teams};
+  state.chat.vendorSel = vendorSel;
+  state.chat.chosen = [...new Set([...(state.chat.chosen || []), ...Object.keys(vendorSel)])];
+  openChat();
+  toast('خدمات تیم‌های انتخابی به گفتگو اضافه شد.');
 }
 
 /* ═══ چت دستیار هوشمند زادروز — تخصصی جشن تولد (§۷.۲: نوع، زمان، شهر، مهمان، بودجه، سبک و تم) ═══ */
@@ -2056,11 +2018,21 @@ function confirmChat90(){
  if(!c.chosen?.length)return toast('حداقل یک خدمت انتخاب کنید.');
  chatPick([...c.chosen],'');
 }
-function openChat() {
-  if (!state.chat || state.chat.stage >= CHAT_STAGES.length) {
-    state.chat = { stage: 0, ans: { type: 'تولد' }, log: [], typing: false };
+function discardOrderHistory() {
+  // Only the active conversation can own a review screen.
+  for (let i = hist.length - 1; i >= 0; i--) {
+    if (hist[i] === 'summary' || hist[i] === 'chat') hist.splice(i, 1);
   }
-  if (curView !== 'chat') hist.push(curView);
+  state.orderDraft = null;
+}
+function resetConversation() {
+  discardOrderHistory();
+  state.chat = {stage:0, ans:{type:'تولد'}, log:[], typing:false, chosen:[], vendorSel:{}};
+  $('chatInput').value = '';
+}
+function openChat() {
+  if (!state.chat || state.chat.stage >= CHAT_STAGES.length) resetConversation();
+  if (curView !== 'chat' && curView !== 'summary') hist.push(curView);
   showView('chat'); renderChat();
 }
 function chatStage() { return CHAT_STAGES[state.chat.stage]; }
@@ -2111,19 +2083,19 @@ function chatPick(v, e) {
   setTimeout(() => { c.typing = false; if (c === state.chat && curView === "chat") renderChat(); }, 180);
 }
 function chatReset() {
-  state.chat = { stage: 0, ans: { type: 'تولد' }, log: [], typing: false };
+  resetConversation();
   renderChat();
 }
 function chatSubmitOrder() {
   const a = state.chat.ans;
-  state.wiz = {
-    step: 4, type: a.type || 'تولد', btype: a.btype, when: a.when, city: a.city,
+  state.orderDraft = {
+    type: a.type || 'تولد', btype: a.btype, when: a.when, city: a.city,
     guests: a.guests === 'مطمئن نیستم — بعداً' ? null : a.guests,
     budget: a.budget, style: a.style,
-    services: [...(a.services || DEFAULTS_BY_TYPE[a.type || 'تولد'] || [])], vendorSel: {},
+    services: [...a.services], vendorSel: {...state.chat.vendorSel},
   };
-  hist.push(curView); showView('wizard'); renderWiz();
-
+  navTo('summary');
+  renderSummary();
 }
 function chatSendText() {
   const inp = $('chatInput');
@@ -2176,100 +2148,9 @@ function openVendorSheet(svc, vi) {
   openSheet('vsSheet');
 }
 function vsStartOrder(svc, vi) {
-  state.pendingVendor = { [svc]: vi };
-  startWizard();
-  toast(`${VENDORS[svc][vi].n} در سفارش شما ثبت شد — نوع جشن تولد را انتخاب کنید`);
+  startTeamChat({...state.catSel, [svc]: vi});
 }
 
-/* ═══ wizard — ۴ قدم، هر صفحه یک تصمیم ═══ */
-const STEP_LABELS = ['قدم ۱ از ۴','قدم ۲ از ۴','قدم ۳ از ۴','قدم ۴ از ۴','تأیید نهایی'];
-
-function startWizard() {
-  state.wiz = { step: 0, type: 'تولد', btype: null, when: null, city: null, guests: null, budget: 'پیشنهاد سیستم',
-    services: null, vendorSel: state.pendingVendor || {} };
-  state.pendingVendor = null;
-  hist.push(curView);
-  showView('wizard');
-  renderWiz();
-}
-function wizBack() {
-  if (state.wiz.step === 0) { goBack(); return; }
-  state.wiz.step--; renderWiz();
-}
-function wizContinue() {
-  const w = state.wiz;
-  if (w.step === 1 && (!w.when || !w.city)) { toast('هم روز و هم شهر را انتخاب کنید'); return; }
-  if (w.step === 3 && (!w.services || !w.services.length)) { toast('حداقل یک خدمت لازم است — پیش‌فرض ما را نگه دارید یا یکی انتخاب کنید'); return; }
-  w.step++;
-  renderWiz();
-}
-function renderWiz() {
-  const w = state.wiz;
-  $('wizProg').innerHTML = stageBar(w.step);
-  $('wizStep').textContent = STEP_LABELS[w.step];
-  const foot = $('wizFoot');
-  if (w.step === 0) {
-    const vs = Object.keys(w.vendorSel || {});
-    $('wizBody').innerHTML = `
-      <div class="wiz-q">چه جشن تولدی است؟</div>
-      <div class="wiz-hint">نوع جشن تولد را انتخاب کنید — بقیه را ما از همین می‌سازیم.</div>
-      ${vs.length ? `<div class="smart-note">✦ <span>تیم انتخابی شما (${esc(VENDORS[vs[0]][w.vendorSel[vs[0]]].n)}) حفظ می‌شود و در پیشنهاد نهایی قرار می‌گیرد.</span></div>` : ''}
-      <div class="tile-grid zTypes">${BDAY_TYPES.map(([t, e],i) =>
-        `<button class="tile ${w.btype === t ? 'opt' : ''}" data-action="pickBType" data-arg="${esc(t)}">${partyArt[i]||e}${t}</button>`).join('')}</div>`;
-    foot.innerHTML = '';
-  }
-  if (w.step === 1) {
-    $('wizBody').innerHTML = `
-      <div class="wiz-q">کی؟</div>
-      <div class="chip-row" style="margin-bottom:6px">${WHEN.map(([t, e]) =>
-        `<button class="chip ${w.when === t ? 'on' : ''}" data-action="pickWhen" data-arg="${esc(t)}">${e} ${t}</button>`).join('')}</div>
-      ${w.when === 'هنوز مطمئن نیستم' ? `
-        <div class="wiz-group-label">تاریخ دقیق (اختیاری)</div>
-        <div class="chip-row">${DATES.map(t =>
-          `<button class="chip ${w.date === t ? 'on' : ''}" data-action="wz" data-arg="${esc(t)}">${t}</button>`).join('')}</div>` : ''}
-      <div class="wiz-group-label">کجا؟</div>
-      <div class="chip-row">${CITIES.map(c =>
-        `<button class="chip ${w.city === c ? 'on' : ''}" data-action="pickCity" data-arg="${esc(c)}">${c}</button>`).join('')}</div>`;
-    foot.innerHTML = footBtn(w.when && w.city);
-  }
-  if (w.step === 2) {
-    $('wizBody').innerHTML = `
-      <div class="wiz-q">حدوداً چند مهمان؟</div>
-      <div class="wiz-hint">عدد دقیق لازم نیست؛ برای قیمت‌گذاری اولیه کافی است. بعداً می‌توانید تغییر دهید.</div>
-      <div class="chip-row">${GUESTS.map(g =>
-        `<button class="chip ${w.guests === g ? 'on' : ''}" data-action="pickGuests" data-arg="${esc(g)}">${g}</button>`).join('')}</div>
-      <div class="wiz-group-label">بودجه <small>— پیشنهاد سیستم انتخاب پیش‌فرض است</small></div>
-      <div class="chip-row">${BUDGETS.map(([b, e]) =>
-        `<button class="chip ${w.budget === b ? 'on' : ''}" data-action="pickBudget" data-arg="${esc(b)}">${e} ${b}</button>`).join('')}</div>`;
-    foot.innerHTML = footBtn(true);
-  }
-  if (w.step === 3) {
-    const def = DEFAULTS_BY_TYPE[w.type] || [];
-    if (!w.services) w.services = [...def];
-    $('wizBody').innerHTML = `
-      ${serviceIntro(w.services.length)}
-      <div class="chip-row">${SVC_META.map(([n, e]) =>
-        `<button class="svc-chip ${w.services.includes(n) ? 'on' : ''}" aria-pressed="${w.services.includes(n)}" data-action="toggleSvc" data-arg="${esc(n)}"><span class="sce">${serviceArt90[n]||e}</span>${n}</button>`).join('')}</div>`;
-    foot.innerHTML = '<p class="zHint">قبل از ثبت سفارش می‌تونی انتخاب‌هات رو تغییر بدی.</p>' + footBtn(true, 'بررسی سفارش');
-  }
-  if (w.step === 4) renderSummary();
-  window.scrollTo({ top: 0 });
-}
-function wz(t) { state.wiz.date = t; }
-function footBtn(enabled, label) {
-  return `<button class="btn btn-primary btn-block" style="${enabled ? '' : 'opacity:.45'}" data-action="wizContinue">${label || 'ادامه'} <span>←</span></button>`;
-}
-function pickBType(t) { state.wiz.btype = t; state.wiz.type = 'تولد'; state.wiz.services = null; setTimeout(() => { state.wiz.step = 1; renderWiz(); }, 260); }
-function pickWhen(t) { state.wiz.when = t; state.wiz.date = null; renderWiz(); }
-function pickCity(c) { state.wiz.city = c; if (state.wiz.when) { state.wiz.step = 2; setTimeout(renderWiz, 220); } else renderWiz(); }
-function pickGuests(g) { state.wiz.guests = g; state.wiz.step = 3; setTimeout(renderWiz, 220); }
-function pickBudget(b) { state.wiz.budget = b; renderWiz(); }
-function toggleSvc(n, el) {
-  const w = state.wiz, i = w.services.indexOf(n);
-  if (i >= 0) w.services.splice(i, 1); else w.services.push(n);
-  el.classList.toggle('on');
-  serviceFeedback(el, w.services.includes(n), $('wizBody'), w.services.length);
-}
 
 /* ═══ summary / confirm ═══ */
 const SUM_FIELDS = [
@@ -2277,22 +2158,25 @@ const SUM_FIELDS = [
   ['guests', 'تعداد مهمان', '👥'], ['budget', 'بودجه', '💰'], ['style', 'سبک و تم', '🎨'], ['services', 'خدمات', '🧰'], ['venue', 'محل برگزاری', '🏛'],
 ];
 function sumValue(k) {
-  const w = state.wiz;
+  const w = state.orderDraft;
   if (k === 'type') return w.btype || w.type;
   if (k === 'when') return w.when === 'هنوز مطمئن نیستم' ? (w.date || 'با مدیر جشن هماهنگ می‌شود') : w.when;
   if (k === 'city') return w.city;
   if (k === 'guests') return w.guests || 'حدوداً — مدیر جشن تکمیل می‌کند';
   if (k === 'budget') return w.budget;
   if (k === 'style') return w.style;
-  if (k === 'services') return (w.services || []).join('، ');
+  if (k === 'services') return w.services.map(s => {
+    const team = VENDORS[s]?.[w.vendorSel[s]];
+    return team ? s + ' (' + team.n + ')' : s;
+  }).join('، ');
   if (k === 'venue') return 'پیشنهاد مدیر جشن — رایگان و قابل تغییر تا ۷۲ ساعت قبل';
 }
-const EDITABLE = { type: BDAY_TYPES.map(c => c[0]), when: WHEN.map(t => t[0]).concat(['تاریخ دقیق می‌دهم']), city: CITIES, guests: GUESTS, budget: BUDGETS.map(b => b[0]), style: STYLES.map(s => s[0]) };
+const EDITABLE = { type: BDAY_TYPES.map(c => c[0]), when: WHEN.map(t => t[0]), city: CITIES, guests: GUESTS, budget: BUDGETS.map(b => b[0]), style: STYLES.map(s => s[0]) };
 function renderSummary() {
-  const w = state.wiz;
-  $('wizBody').innerHTML = `
-    <div class="wiz-q">یک نگاه به سفارش‌تان</div>
-    <div class="wiz-hint">هر چیزی که لازم باشد را ما در پشت صحنه تکمیل می‌کنیم؛ چیزی که می‌بینید چیزی است که از شما پرسیدیم.</div>
+  const w = state.orderDraft;
+  $('summaryBody').innerHTML = `
+    <div class="summary-q">یک نگاه به سفارش‌تان</div>
+    <div class="summary-hint">هر چیزی که لازم باشد را ما در پشت صحنه تکمیل می‌کنیم؛ چیزی که می‌بینید چیزی است که از شما پرسیدیم.</div>
     <div class="card">${SUM_FIELDS.filter(([k]) => k !== 'style' || w.style).map(([k, l, e]) => {
       const v = sumValue(k);
       const defer = k === 'venue' || (k === 'guests' && !w.guests) || (k === 'when' && !w.date && w.when === 'هنوز مطمئن نیستم');
@@ -2303,17 +2187,27 @@ function renderSummary() {
         <div class="sedit">${EDITABLE[k] || k === 'services' ? 'ویرایش' : ''}</div>
       </div>`;
     }).join('')}</div>`;
-  $('wizFoot').innerHTML = `<div class="policyLinks"><button type="button" class="policyLink" data-action="policy" data-arg="terms">قوانین سفارش</button><button type="button" class="policyLink" data-action="policy" data-arg="privacy">حریم خصوصی</button></div><button class="btn btn-primary btn-block" data-action="submitOrder">ثبت سفارش <span>←</span></button>
+  $('summaryFoot').innerHTML = `<div class="policyLinks"><button type="button" class="policyLink" data-action="policy" data-arg="terms">قوانین سفارش</button><button type="button" class="policyLink" data-action="policy" data-arg="privacy">حریم خصوصی</button></div><button class="btn btn-primary btn-block" data-action="submitOrder">ثبت سفارش <span>←</span></button>
     <div style="font-size:10.5px;color:var(--taupe);text-align:center;line-height:2;margin-top:9px">سفارش آزمایشی ذخیره می‌شود. رزرو واقعی انجام نمی‌شود.</div>`;
 }
-let edKey = null;
+let editDraft;
+function finishEdit() {
+  if (!editDraft.services.length) return toast('حداقل یک خدمت انتخاب کن.');
+  state.orderDraft = editDraft;
+  const { btype, when, city, guests, budget, style, services } = editDraft;
+  const c = state.chat;
+  Object.assign(c.ans, {btype, when, city, guests: guests || 'مطمئن نیستم — بعداً', budget, style, services:[...services]});
+  c.chosen = [...services];
+  closeSheet('editSheet');
+  renderSummary();
+}
 function openEdit(k) {
   if (k === 'venue') { toast('محل برگزاری را مدیر جشن با شما هماهنگ می‌کند'); return; }
-  edKey = k;
+  editDraft = {...state.orderDraft, services:[...state.orderDraft.services]};
   $('edTitle').textContent = 'ویرایش: ' + SUM_FIELDS.find(f => f[0] === k)[1];
   if (k === 'services') {
     $('edChips').innerHTML = SVC_META.map(([n, e]) =>
-      `<button class="svc-chip ${state.wiz.services.includes(n) ? 'on' : ''}" aria-pressed="${state.wiz.services.includes(n)}" data-action="edToggleSvc" data-arg="${esc(n)}"><span class="sce">${serviceArt90[n]||e}</span>${n}</button>`).join('');
+      `<button class="svc-chip ${state.orderDraft.services.includes(n) ? 'on' : ''}" aria-pressed="${state.orderDraft.services.includes(n)}" data-action="edToggleSvc" data-arg="${esc(n)}"><span class="sce">${serviceArt90[n]||e}</span>${n}</button>`).join('');
   } else {
     $('edChips').innerHTML = (EDITABLE[k] || []).map(v =>
       `<button class="chip ${sumValue(k) === v ? 'on' : ''}" data-action="edPick" data-arg="${esc(k)}" data-extra="${esc(v)}">${v}</button>`).join('');
@@ -2321,18 +2215,18 @@ function openEdit(k) {
   openSheet('editSheet');
 }
 function edToggleSvc(n) {
-  const s = state.wiz.services, i = s.indexOf(n);
+  const s = editDraft.services, i = s.indexOf(n);
   if (i >= 0) s.splice(i, 1); else s.push(n);
 }
 function edPick(k, v, el) {
   [...el.parentElement.children].forEach(c => c.classList.remove('on'));
   el.classList.add('on');
-  if (k === 'type') state.wiz.btype = v;
-  if (k === 'when') { state.wiz.when = v; state.wiz.date = null; }
-  if (k === 'city') state.wiz.city = v;
-  if (k === 'guests') state.wiz.guests = v;
-  if (k === 'budget') state.wiz.budget = v;
-  if (k === 'style') state.wiz.style = v;
+  if (k === 'type') editDraft.btype = v;
+  if (k === 'when') { editDraft.when = v; editDraft.date = null; }
+  if (k === 'city') editDraft.city = v;
+  if (k === 'guests') editDraft.guests = v;
+  if (k === 'budget') editDraft.budget = v;
+  if (k === 'style') editDraft.style = v;
 }
 
 /* ═══ package engine ═══ */
@@ -2354,20 +2248,20 @@ let submittingOrder = false;
 
 async function submitOrder() {
   if (submittingOrder) return;
-  const w = state.wiz;
-  if (!w.services || !w.services.length) { toast('حداقل یک خدمت لازم است — پیش‌فرض ما را نگه دارید یا یکی انتخاب کنید'); return; }
+  const w = state.orderDraft;
+  if (!w.services || !w.services.length) { toast('حداقل یک خدمت انتخاب کن.'); return; }
   let o = {
     code: 'ZDR-۱۴۰۵-' + fa(String(Math.floor(1000 + Math.random() * 9000))),
     type: w.btype || w.type, btype: w.btype, style: w.style,
     when: w.when, date: w.date, city: w.city,
     guestsLabel: w.guests || 'تکمیل توسط مدیر جشن', budget: w.budget,
     services: [...w.services], venue: 'پیشنهاد مدیر جشن',
-    vendorSel: Object.assign({}, w.vendorSel),
+    vendorSel: Object.fromEntries(Object.entries(w.vendorSel).filter(([s]) => w.services.includes(s))),
     manager: 'خانم صالحی', status: 'در انتظار پرداخت', paid: false,
     holdUntil: Date.now() + 48 * 3600 * 1000,
     dateLabel: w.when === 'هنوز مطمئن نیستم' ? (w.date || 'هماهنگی بعدی') : w.when,
   };
-  const button = $('wizFoot').querySelector('[data-action="submitOrder"]');
+  const button = $('summaryFoot').querySelector('[data-action="submitOrder"]');
   if (orderApi) {
     submittingOrder = true;
     if (button) button.disabled = true;
@@ -2394,7 +2288,13 @@ async function submitOrder() {
     }
   }
   state.orders = [o, ...state.orders.filter(order => order.code !== o.code)];
-  if (curView === 'wizard' && state.wiz === w && button?.isConnected) {
+  const currentDraft = state.orderDraft === w;
+  if (currentDraft) {
+    discardOrderHistory();
+    state.chat = null;
+    if (curView === 'chat') { resetConversation(); renderChat(); }
+  }
+  if (curView === 'summary' && currentDraft && button?.isConnected) {
     openOrderPackage(o);
   } else {
     persistState();
@@ -2415,7 +2315,8 @@ function openOrderPackage(order) {
   if (holdExpired) order.status = 'مهلت پیشنهاد پایان یافته';
   if (!state.paid && !holdExpired && !holdTimer) holdTimer = setInterval(tickHold, 1000);
   persistState();
-  navTo('package');
+  if (curView === 'summary') showView('package');
+  else navTo('package');
   renderPackage();
 }
 function fmtHold(t) {
