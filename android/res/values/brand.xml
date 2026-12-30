@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">زادروز</string>
+    <color name="launcher_background">#FFFFFF</color>
+</resources>

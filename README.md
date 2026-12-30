@@ -56,7 +56,7 @@ node backend/server.mjs
 ```sh
 adb reverse tcp:3000 tcp:3000
 adb install -r android/build/zadrooz-debug.apk
-adb shell am start -n ir.zadrooz.app.preview89.debug/ir.zadrooz.app.MainActivity
+adb shell am start -n ir.zadrooz.app.debug/ir.zadrooz.app.MainActivity
 ```
 
 ترافیک HTTP در این ساخت فقط برای 127.0.0.1 مجاز است. برای اتصال به سرور آزمایشی روی دامنهٔ خودتان از دستور زیر با نشانی HTTPS واقعی، بدون مسیر و بدون اسلش انتهایی استفاده کنید. در این حالت نیازی به adb reverse نیست و HTTP بسته است.
@@ -66,3 +66,15 @@ ZADROOZ_ORIGIN=https://staging.example.org ./android/build.sh
 ```
 
 ساخت آزمایشی با شناسهٔ جدا نصب می‌شود و جای نسخهٔ قبلی را نمی‌گیرد. کلید محلی و APK در `android/build/` تولید می‌شوند و نباید در Git قرار بگیرند. این کلید مختص تست است و برای انتشار مناسب نیست.
+
+### ساخت نسخهٔ انتشار بدون امضا
+
+شناسهٔ انتشار `ir.zadrooz.app` و شناسهٔ توسعه `ir.zadrooz.app.debug` است. نام هر دو «زادروز» است. نسخهٔ توسعه با شناسهٔ جدید، داده‌های نصب‌های قبلی با شناسهٔ preview را به ارث نمی‌برد. پیش از اولین انتشار، شناسه را با پنل فروشگاه تطبیق دهید.
+
+به جای دامنهٔ نمونه، مبدأ HTTPS واقعی سرور زادروز را وارد کنید. نشانی باید بدون مسیر و بدون اسلش پایانی باشد.
+
+```sh
+ZADROOZ_ORIGIN=https://staging.example.org ./android/build.sh release
+```
+
+این فرمان از R8 موجود در Build Tools 35.0.0 با قواعد `android/r8.pro` برای کوچک‌سازی، بهینه‌سازی و تغییر نام کد جاوا استفاده می‌کند. خروجی `android/build/zadrooz-release-unsigned.apk` امضا ندارد و مستقیماً قابل نصب نیست. پیش از ساخت بعدی، فایل `android/build/mapping.txt` را همراه همان خروجی در فضای خصوصی نگه دارید تا گزارش خطاهای همان نسخه قابل خواندن باشد. این فرایند محتوای وب روی سرور را تغییر نمی‌دهد.
