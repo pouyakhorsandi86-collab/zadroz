@@ -1396,6 +1396,15 @@ function goBack() {
  if(page==='events')renderEvents();
  if(page==='profile')renderProfile();
 }
+// Android delegates the back gesture to the existing web navigation.
+window.zadroozBack = function () {
+  const modal = document.querySelector('.modal.on');
+  if (modal) closeSheet(modal.id);
+  else if (curView === 'home' || curView === 'splash') return false;
+  else if (curView === 'wizard') wizBack();
+  else goBack();
+  return true;
+};
 let lastSheetTrigger = null;
 function openSheet(id) {
   const modal = $(id); if (!modal) return;

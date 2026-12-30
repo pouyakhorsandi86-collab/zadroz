@@ -89,7 +89,7 @@ createServer(async (req, res) => {
   const cookie = (req.headers.cookie || '').match(/(?:^|;\s*)zadroz_session=([^;]+)/)?.[1];
   const session = token.test(cookie || '') ? cookie : null;
   try {
-    if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
+    if (req.method === 'GET' && ['/', '/index.html', '/app', '/app/'].includes(pathname)) {
       if (!session) {
         res.setHeader('Set-Cookie', 'zadroz_session=' + randomBytes(32).toString('hex') +
           '; Path=/; HttpOnly; SameSite=Strict; Max-Age=2592000' + secure);
@@ -98,7 +98,7 @@ createServer(async (req, res) => {
       res.end(html);
       return;
     }
-    if (req.method === 'GET' && pathname === '/zadroz-config.js') {
+    if (req.method === 'GET' && ['/zadroz-config.js', '/app/zadroz-config.js'].includes(pathname)) {
       res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
       res.end('window.ZADROOZ_CONFIG = Object.freeze({ apiBase: "/api/v1" });');
       return;
