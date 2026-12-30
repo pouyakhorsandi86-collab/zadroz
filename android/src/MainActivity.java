@@ -42,6 +42,16 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
+        // WebView console messages can contain page text and URLs. Log fixed categories only.
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onConsoleMessage(ConsoleMessage message) {
+                if (message.messageLevel() == ConsoleMessage.MessageLevel.ERROR ||
+                        message.messageLevel() == ConsoleMessage.MessageLevel.WARNING) {
+                    android.util.Log.w("Zadrooz", "WEB_ERROR");
+                }
+                return true;
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest req) {
                 return !req.isForMainFrame() || !allowed(req);
@@ -86,6 +96,7 @@ public final class MainActivity extends Activity {
     }
 
     private void fail() {
+        if (!failed) android.util.Log.w("Zadrooz", "PAGE_LOAD_FAILED");
         failed = true;
         web.setVisibility(View.INVISIBLE);
         progress.setVisibility(View.GONE);

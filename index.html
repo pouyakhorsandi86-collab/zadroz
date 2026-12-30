@@ -886,7 +886,7 @@ body:has(.modal.on){overflow:hidden}
   </div>
   <div class="search-bar">
     <span class="search-icon"><svg class="ui-icon"><use href="#i-search"></use></svg></span>
-    <input id="searchInput" placeholder="جستجو در زادروز…">
+    <input id="searchInput" maxlength="100" placeholder="جستجو در زادروز…">
     <span class="city" data-action="toast" data-arg="انتخاب شهر در نسخه‌ی محصول فعال می‌شود">تهران ▾</span>
   </div>
   <div id="searchResults"></div>
@@ -959,7 +959,7 @@ body:has(.modal.on){overflow:hidden}
   </div>
   <div class="chat-body" id="chatBody" aria-live="polite"></div>
   <div class="c-inputrow">
-    <input id="chatInput" placeholder="پیام‌تان را بنویسید…" autocomplete="off">
+    <input id="chatInput" maxlength="150" placeholder="پیام‌تان را بنویسید…" autocomplete="off">
     <button class="send" data-action="chatSendText" aria-label="ارسال پیام">←</button>
   </div>
 </section>
@@ -1108,7 +1108,7 @@ body:has(.modal.on){overflow:hidden}
       <p class="muted" style="font-size:11.5px;line-height:2;margin-top:6px">این محیط به درگاه واقعی متصل نیست.<br>کد آزمایشی برای تکمیل جریان: <b style="color:var(--bronze)">۱۲۳۴</b></p>
     </div>
     <div class="otp-boxes" id="otpBoxes">
-      <input inputmode="numeric" autocomplete="one-time-code" aria-label="رقم اول"><input inputmode="numeric" autocomplete="one-time-code" aria-label="رقم دوم"><input inputmode="numeric" autocomplete="one-time-code" aria-label="رقم سوم"><input inputmode="numeric" autocomplete="one-time-code" aria-label="رقم چهارم">
+      <input inputmode="numeric" maxlength="4" autocomplete="one-time-code" aria-label="رقم اول"><input inputmode="numeric" maxlength="4" autocomplete="one-time-code" aria-label="رقم دوم"><input inputmode="numeric" maxlength="4" autocomplete="one-time-code" aria-label="رقم سوم"><input inputmode="numeric" maxlength="4" autocomplete="one-time-code" aria-label="رقم چهارم">
     </div>
     <div id="otpErr" style="display:none;text-align:center;color:var(--danger);font-size:11.5px;font-weight:700;margin-bottom:10px">کد نادرست است — دوباره تلاش کنید</div>
     <button class="btn btn-primary btn-block" id="otpConfirmBtn" data-action="confirmOtp">تأیید پرداخت آزمایشی</button>
@@ -1287,14 +1287,48 @@ const STORAGE_KEY = 'zadrooz-demo-state-v2' + (appEnvironment === 'development' 
 let paymentInProgress = false;
 const orderApi = window.ZADROOZ_CONFIG?.apiBase;
 
+// Do not forward exception details, URLs, storage contents or form values to logs.
+window.addEventListener('error', event => {
+  event.preventDefault();
+  console.warn('ZADROOZ_UI_ERROR');
+});
+window.addEventListener('unhandledrejection', event => {
+  event.preventDefault();
+  console.warn('ZADROOZ_ASYNC_ERROR');
+});
+
+function validOrder(o) {
+  if (!o || typeof o !== 'object' || typeof o.code !== 'string' || !o.code ||
+      !Array.isArray(o.services) || !o.services.length || o.services.length > SVC_META.length ||
+      !o.services.every(s => typeof s === 'string' && Object.hasOwn(VENDORS, s))) return false;
+  const vendors = o.vendorSel ?? {};
+  return typeof vendors === 'object' && !Array.isArray(vendors) &&
+    Object.entries(vendors).every(([s,i]) => Object.hasOwn(VENDORS,s) &&
+      Number.isInteger(i) && i >= 0 && i < VENDORS[s].length) &&
+    ['code','type','city','dateLabel','when','guestsLabel','status','manager','budget','style','btype','date']
+      .every(k => o[k] == null || (typeof o[k] === 'string' && o[k].length <= 200));
+}
+
 async function requestOrders(options) {
   const response = await fetch(orderApi + '/orders', {
     ...options,
     headers: options?.body ? { 'Content-Type': 'application/json' } : undefined,
     signal: AbortSignal.timeout(8000),
   });
-  if (!response.ok) throw new Error('Orders API: ' + response.status);
-  return response.json();
+  if (!response.ok) {
+    const id = response.headers.get('X-Request-Id');
+    const error = new Error('ORDER_REJECTED');
+    if (/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id)) {
+      error.reference = id;
+    }
+    throw error;
+  }
+  const data = await response.json();
+  if (options?.method === 'POST' ? !validOrder(data?.order)
+      : !Array.isArray(data?.orders) || !data.orders.every(validOrder)) {
+    throw new Error('INVALID_ORDER_RESPONSE');
+  }
+  return data;
 }
 
 async function loadServerOrders() {
@@ -1305,6 +1339,7 @@ async function loadServerOrders() {
     renderHome();
     if (curView === 'events') renderEvents();
   } catch {
+    console.warn('ZADROOZ_ORDER_LOAD_FAILED');
     toast('دریافت سفارش‌ها از سرور ممکن نبود. سفارش‌های ذخیره‌شده در این مرورگر نمایش داده می‌شوند.');
   }
 }
@@ -1319,7 +1354,7 @@ function persistState() {
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
   } catch (err) {
-    // Storage may be unavailable in private/file contexts; the in-memory flow remains usable.
+    console.warn('ZADROOZ_STORAGE_WRITE_FAILED');
   }
 }
 function restoreState() {
@@ -1327,9 +1362,11 @@ function restoreState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const saved = JSON.parse(raw);
-    if (Array.isArray(saved.orders)) state.orders = saved.orders;
-    if (Array.isArray(saved.notifs)) state.notifs = saved.notifs;
-    if (saved.past && typeof saved.past === 'object') state.past = saved.past;
+    if (Array.isArray(saved.orders)) state.orders = saved.orders.filter(validOrder);
+    if (Array.isArray(saved.notifs)) state.notifs = saved.notifs.filter(n =>
+      n && ['e','t','d','time'].every(k => typeof n[k] === 'string' && n[k].length <= 500));
+    if (saved.past && Object.keys(state.past).every(k =>
+      typeof saved.past[k] === 'string' && saved.past[k].length <= 500)) state.past = saved.past;
     state.activeOrder = state.orders.find(o => o.code === saved.activeOrderCode) || null;
     if (state.activeOrder) {
       state.paid = !!state.activeOrder.paid;
@@ -1341,14 +1378,14 @@ function restoreState() {
         when: state.activeOrder.when, date: state.activeOrder.date, city: state.activeOrder.city,
         guests: state.activeOrder.guestsLabel, budget: state.activeOrder.budget,
         style: state.activeOrder.style, services: [...(state.activeOrder.services || [])],
-        vendorSel: Object.assign({}, state.activeOrder.vendorSel || {})
+        vendorSel: { ...state.activeOrder.vendorSel }
       };
       state.pkgAlt = 'اصلی';
       state.pkg = buildPackage('اصلی');
       if (holdExpired && !state.activeOrder.paid) state.activeOrder.status = 'مهلت ظرفیت پایان یافته';
     }
   } catch (err) {
-    // Invalid or unavailable local storage must never prevent the demo from opening.
+    console.warn('ZADROOZ_STORAGE_READ_FAILED');
   }
 }
 
@@ -1635,7 +1672,7 @@ function renderProfile() {
 /* ═══ search — فقط خدمات و تیم‌های تولد (دسته‌های مراسم دیگر از تجربه‌ی فعال خارج شده‌اند) ═══ */
 function onSearch(q) {
   const panel = $('searchResults');
-  q = (q || '').trim();
+  q = (q || '').slice(0,100).normalize('NFC').trim();
   if (!q) { panel.innerHTML = ''; panel.className = ''; return; }
   const vs = [];
   for (const [svc, list] of Object.entries(VENDORS))
@@ -1805,7 +1842,11 @@ function chatSubmitOrder() {
 }
 function chatSendText() {
   const inp = $('chatInput');
-  const v = (inp.value || '').trim();
+  const v = inp.value.normalize('NFC').trim();
+  if (!v || state.chat?.typing) return;
+  if (v.length > 150 || /[<>\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/.test(v)) {
+    return toast('لطفاً یک پاسخ کوتاه و ساده بنویسید.');
+  }
   inp.value = '';
   const c = state.chat;
   if (!c) return;
@@ -2049,11 +2090,18 @@ async function submitOrder() {
       w.requestId ??= crypto.randomUUID();
       const { order } = await requestOrders({
         method: 'POST',
-        body: JSON.stringify({ ...o, requestId: w.requestId }),
+        body: JSON.stringify({
+          requestId: w.requestId, type: o.type, btype: o.btype, style: o.style,
+          when: o.when, date: o.date, city: o.city, guestsLabel: o.guestsLabel,
+          budget: o.budget, services: o.services,
+          vendorSel: Object.fromEntries(Object.entries(o.vendorSel).filter(([s]) => o.services.includes(s))),
+        }),
       });
       o = order;
-    } catch {
-      toast('ثبت سفارش در سرور تأیید نشد. دوباره تلاش کنید.');
+    } catch (error) {
+      console.warn('ZADROOZ_ORDER_SUBMIT_FAILED');
+      const ref = error?.reference ? ' کد پیگیری ' + error.reference.slice(0,8) : '';
+      toast('ثبت سفارش در سرور تأیید نشد. دوباره تلاش کنید.' + ref);
       return;
     } finally {
       submittingOrder = false;
@@ -2244,7 +2292,7 @@ function renderEvents() {
       <span class="status-pill ${o.paid?'':'due91'}" ><i></i>${esc(o.status)}</span>
     </div>`).join('');
   $('eventsBody').innerHTML = (rows||noOrders91()) + `<details class="sample91"><summary>نمونهٔ جشن برگزارشده</summary><div class="order-card" role="button" tabindex="0" data-action="openEvent" data-arg="past">
-    <div class="o-av">${state.past.icon}</div>
+    <div class="o-av">${esc(state.past.icon)}</div>
     <div style="min-width:0"><div class="o-nm">${esc(state.past.name)}</div>
     <div class="o-meta">${esc(state.past.date)} · ${esc(state.past.meta)}</div></div>
     <span class="status-pill" style="background:#DFF4EC;color:var(--ok)">✓ ${esc(state.past.status)}</span>
@@ -2311,7 +2359,7 @@ function runOfShow(past) {
 /* ═══ notifications ═══ */
 function renderNotifs() {
   $('notifList').innerHTML = state.notifs.map(n => `
-    <div class="notif ${n.unread ? 'unread' : ''}"><div class="n-ic">${n.e}</div>
+    <div class="notif ${n.unread ? 'unread' : ''}"><div class="n-ic">${esc(n.e)}</div>
     <div style="min-width:0"><div class="nt">${esc(n.t)}</div><div class="nd">${esc(n.d)}</div></div>
     <div class="n-time">${esc(n.time)}</div></div>`).join('');
   const unread = state.notifs.some(n => n.unread);

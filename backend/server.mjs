@@ -1,3 +1,4 @@
+import { recordFailure } from './diagnostics.mjs';
 import { contentPolicy, setSecurityHeaders } from './security.mjs';
 import { createServer } from 'node:http';
 import { randomBytes, randomUUID } from 'node:crypto';
@@ -48,12 +49,13 @@ async function parseOrder(req) {
   }
   let input;
   try {
-    input = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    input = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(Buffer.concat(chunks)));
   } catch {
     throw new RequestError(400, 'Invalid JSON');
   }
   if (!input || typeof input.requestId !== 'string' || !uuid.test(input.requestId) ||
-      !Array.isArray(input.services) || !input.services.length ||
+      !Array.isArray(input.services) || !input.services.length || input.services.length > services.size ||
+      new Set(input.services).size !== input.services.length ||
       !input.services.every(service => services.has(service))) {
     throw new RequestError(400, 'Invalid order');
   }
@@ -61,19 +63,25 @@ async function parseOrder(req) {
   for (const key of ['type', 'btype', 'style', 'when', 'date', 'city', 'guestsLabel', 'budget']) {
     const value = input[key];
     if (value == null) continue;
-    if (typeof value !== 'string' || value.length > 150) {
+    if (typeof value !== 'string' || value.length > 150 || !value.isWellFormed() ||
+        /[<>\p{Cc}\u2028-\u202e\u2066-\u2069]/u.test(value)) {
       throw new RequestError(400, 'Invalid order field: ' + key);
     }
-    order[key] = value.trim();
+    order[key] = value.normalize('NFC').trim();
   }
   if (!order.type || !order.when || !order.city) {
     throw new RequestError(400, 'Event type, date preference and city are required');
   }
-  order.services = [...new Set(input.services)];
+  order.services = input.services;
+  if (input.vendorSel !== undefined &&
+      (!input.vendorSel || typeof input.vendorSel !== 'object' || Array.isArray(input.vendorSel) ||
+       Object.keys(input.vendorSel).some(name => !order.services.includes(name)))) {
+    throw new RequestError(400, 'Invalid vendor selection');
+  }
   order.vendorSel = {};
   for (const service of order.services) {
-    const index = input.vendorSel?.[service];
-    if (index == null) continue;
+    if (!Object.hasOwn(input.vendorSel ?? {}, service)) continue;
+    const index = input.vendorSel[service];
     if (!Number.isInteger(index) || index < 0 || index > 2) {
       throw new RequestError(400, 'Invalid vendor selection');
     }
@@ -136,12 +144,13 @@ createServer(async (req, res) => {
     const result = insert.run(session, requestId, JSON.stringify(created));
     json(res, result.changes ? 201 : 200, { order: JSON.parse(find.get(session, requestId).payload) });
   } catch (error) {
-    if (error instanceof RequestError) {
-      json(res, error.status, { error: error.message });
-      return;
+    const expected = error instanceof RequestError;
+    const status = expected ? error.status : 500;
+    const requestId = recordFailure(pathname, status);
+    if (!res.headersSent && !res.destroyed) {
+      res.setHeader('X-Request-Id', requestId);
+      json(res, status, { error: expected ? error.message : 'Internal server error', requestId });
     }
-    console.error(error);
-    json(res, 500, { error: 'Internal server error' });
   }
 }).listen(port, host, function () {
   console.log('Zadroz listening on http://' + host + ':' + this.address().port);
