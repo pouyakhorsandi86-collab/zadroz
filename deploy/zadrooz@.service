@@ -1,0 +1,25 @@
+[Unit]
+Description=Zadrooz web and order API (%i)
+After=network.target
+
+[Service]
+Type=simple
+User=zadrooz-%i
+WorkingDirectory=/opt/zadrooz/%i/current
+StateDirectory=zadrooz-%i
+StateDirectoryMode=0700
+UMask=0077
+Environment=HOST=127.0.0.1
+Environment=ZADROOZ_ENV=%i
+Environment=ZADROOZ_DB=/var/lib/zadrooz-%i/zadroz.sqlite
+EnvironmentFile=-/etc/zadrooz/%i.env
+ExecStart=/usr/bin/env node backend/server.mjs
+Restart=on-failure
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

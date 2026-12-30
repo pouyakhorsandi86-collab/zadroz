@@ -1282,7 +1282,8 @@ const state = {
 };
 const hist = ['home'];
 let curView = 'home';
-const STORAGE_KEY = 'zadrooz-demo-state-v2';
+const appEnvironment = window.ZADROOZ_CONFIG?.environment || 'development';
+const STORAGE_KEY = 'zadrooz-demo-state-v2' + (appEnvironment === 'development' ? '' : '-' + appEnvironment);
 let paymentInProgress = false;
 const orderApi = window.ZADROOZ_CONFIG?.apiBase;
 

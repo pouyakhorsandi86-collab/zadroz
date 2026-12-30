@@ -1,17 +1,15 @@
 import { createServer } from 'node:http';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { mkdir, readFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
+import { readFile } from 'node:fs/promises';
+import { environment, defaultPort, cookieName, openDatabase } from './storage.mjs';
 
+process.umask(0o077);
 const host = process.env.HOST || '127.0.0.1';
-const port = Number(process.env.PORT ?? 3000);
-const dbPath = resolve(process.env.ZADROOZ_DB || 'data/zadroz.sqlite');
-const secure = process.env.ZADROOZ_SECURE_COOKIE === '1' ? '; Secure' : '';
+const port = Number(process.env.PORT ?? defaultPort);
+const secure = environment === 'production' || process.env.ZADROOZ_SECURE_COOKIE === '1' ? '; Secure' : '';
 const html = await readFile(new URL('../index.html', import.meta.url));
-await mkdir(dirname(dbPath), { recursive: true });
-const db = new DatabaseSync(dbPath);
-db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
+const db = openDatabase();
+const sessionPattern = new RegExp('(?:^|;\\s*)' + cookieName + '=([^;]+)');
 db.exec('CREATE TABLE IF NOT EXISTS orders (session TEXT NOT NULL, request_id TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY (session, request_id)) STRICT');
 const list = db.prepare('SELECT payload FROM orders WHERE session = ? ORDER BY rowid DESC');
 const find = db.prepare('SELECT payload FROM orders WHERE session = ? AND request_id = ?');
@@ -86,12 +84,12 @@ createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   const pathname = req.url.split('?')[0];
-  const cookie = (req.headers.cookie || '').match(/(?:^|;\s*)zadroz_session=([^;]+)/)?.[1];
+  const cookie = (req.headers.cookie || '').match(sessionPattern)?.[1];
   const session = token.test(cookie || '') ? cookie : null;
   try {
     if (req.method === 'GET' && ['/', '/index.html', '/app', '/app/'].includes(pathname)) {
       if (!session) {
-        res.setHeader('Set-Cookie', 'zadroz_session=' + randomBytes(32).toString('hex') +
+        res.setHeader('Set-Cookie', cookieName + '=' + randomBytes(32).toString('hex') +
           '; Path=/; HttpOnly; SameSite=Strict; Max-Age=2592000' + secure);
       }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -100,7 +98,7 @@ createServer(async (req, res) => {
     }
     if (req.method === 'GET' && ['/zadroz-config.js', '/app/zadroz-config.js'].includes(pathname)) {
       res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
-      res.end('window.ZADROOZ_CONFIG = Object.freeze({ apiBase: "/api/v1" });');
+      res.end('window.ZADROOZ_CONFIG = Object.freeze({ apiBase: "/api/v1", environment: ' + JSON.stringify(environment) + ' });');
       return;
     }
     if (req.method === 'GET' && pathname === '/api/v1/health') {

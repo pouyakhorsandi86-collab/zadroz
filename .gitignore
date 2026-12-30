@@ -12,3 +12,6 @@
 *password*.txt
 *encrypted-key-backup.zip
 keystore.properties
+
+*.sqlite
+*.sqlite-*

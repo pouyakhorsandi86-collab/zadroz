@@ -9,7 +9,7 @@ import { join } from 'node:path';
 test('Android and web share the UI and order API, with isolated guest sessions', {timeout:15000}, async t => {
   const dir = await mkdtemp(join(tmpdir(), 'zadroz-'));
   const child = spawn(process.execPath, ['backend/server.mjs'], {
-    env: { ...process.env, HOST:'127.0.0.1', PORT:'0', ZADROOZ_DB:join(dir,'test.sqlite'), ZADROOZ_SECURE_COOKIE:'0' },
+    env: { ...process.env, ZADROOZ_ENV:'development', HOST:'127.0.0.1', PORT:'0', ZADROOZ_DB:join(dir,'test.sqlite'), ZADROOZ_SECURE_COOKIE:'0' },
     stdio:['ignore','pipe','inherit'],
   });
   t.after(async () => {
